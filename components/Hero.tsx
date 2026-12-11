@@ -252,7 +252,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 1.3 }}
           className="text-sm font-medium tracking-widest text-gray-400 md:text-base"
         >
-          Karachi, Pakistan
+          Lahore, Pakistan
         </motion.p>
       </footer>
     </section>

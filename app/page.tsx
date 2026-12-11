@@ -4,7 +4,6 @@ import Services from "@/components/Services";
 import Projects from "@/components/Projects";
 import TechStack from "@/components/TechStack";
 import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import { getFeaturedProjects, getProjectCount } from "@/lib/projects";
 
@@ -20,7 +19,6 @@ export default function Home() {
       <Projects projects={featuredProjects} totalCount={totalCount} />
       <TechStack />
       <Process />
-      <Testimonials />
       <Contact />
     </main>
   );
