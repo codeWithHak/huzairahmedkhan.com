@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { VercelAnalytics } from "@/components/VercelAnalytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -104,6 +105,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <VercelAnalytics />
       </body>
     </html>
   );
