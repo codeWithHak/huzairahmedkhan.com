@@ -3,9 +3,7 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "2+", label: "Years Experience" },
-  { value: "10+", label: "Projects Delivered" },
-  { value: "5+", label: "Happy Clients" },
+  { value: "500+", label: "Students Trained in AI" },
   { value: "100%", label: "Remote Ready" },
 ];
 
@@ -42,7 +40,7 @@ export default function About() {
             <div className="space-y-5">
               <p className="text-lg leading-relaxed text-gray-300">
                 I&apos;m <span className="text-white font-semibold">Huzair Ahmed Khan</span>,
-                an Agentic AI Developer based in Karachi, Pakistan. I specialize in building
+                an Agentic AI Developer based in Lahore, Pakistan. I specialize in building
                 autonomous AI systems that don&apos;t just respond — they <span className="text-[#BFE600]">reason, plan,
                 and execute</span> complex workflows independently.
               </p>
