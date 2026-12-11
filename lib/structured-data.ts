@@ -50,7 +50,7 @@ const person = {
   image: absoluteUrl("/profile.png"),
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Karachi",
+    addressLocality: "Lahore",
     addressCountry: "PK",
   },
   knowsAbout: [
