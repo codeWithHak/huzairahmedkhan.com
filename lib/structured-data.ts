@@ -1,0 +1,133 @@
+// JSON-LD for search engines and AI answer engines.
+// Everything here must match what the page visibly says (Google's structured data rule).
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import type { Project } from "@/lib/projects";
+
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+export const SAME_AS = [
+  "https://www.linkedin.com/in/huzair-ahmed-khan/",
+  "https://github.com/codeWithHak",
+  "https://www.upwork.com/freelancers/~01655224ec78cdc162",
+  "https://x.com/HuzairK36769348",
+  "https://www.instagram.com/huzair.01/",
+  "https://www.facebook.com/profile.php?id=61587263753224",
+];
+
+// Same four services the Services section shows.
+export const SERVICES = [
+  {
+    name: "Agentic AI Systems",
+    description:
+      "AI that reasons, plans, and executes complex workflows autonomously, built with OpenAI Agents SDK, custom tool integrations, and production-grade error handling.",
+  },
+  {
+    name: "RAG Systems",
+    description:
+      "Chat with your data: custom embeddings with Pinecone, Chroma, or pgvector, semantic chunking, hybrid search, and citation-grounded responses.",
+  },
+  {
+    name: "Workflow Automation",
+    description:
+      "End-to-end automation pipelines: lead qualification bots, support agents, WhatsApp flows, and CRM sync.",
+  },
+  {
+    name: "MVP Development",
+    description:
+      "Idea to deployed prototype: FastAPI backends, Next.js frontends, and AI agents wired together, with full documentation for handoff.",
+  },
+];
+
+const person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: "Huzair Ahmed Khan",
+  jobTitle: "Agentic AI Developer",
+  description:
+    "Agentic AI developer who builds autonomous AI agents, RAG systems, and AI automation for businesses.",
+  url: SITE_URL,
+  image: absoluteUrl("/profile.png"),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Karachi",
+    addressCountry: "PK",
+  },
+  knowsAbout: [
+    "AI agents",
+    "Agentic AI",
+    "Multi-agent systems",
+    "Retrieval-augmented generation (RAG)",
+    "OpenAI Agents SDK",
+    "Workflow automation",
+    "Python",
+    "FastAPI",
+    "Next.js",
+  ],
+  sameAs: SAME_AS,
+};
+
+export function homeJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_URL,
+        name: "Huzair Ahmed Khan",
+        inLanguage: "en",
+        publisher: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profilepage`,
+        url: SITE_URL,
+        name: "Huzair Ahmed Khan | Agentic AI Developer",
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": PERSON_ID },
+      },
+      person,
+      ...SERVICES.map((service, i) => ({
+        "@type": "Service",
+        "@id": `${SITE_URL}/#service-${i + 1}`,
+        name: service.name,
+        description: service.description,
+        serviceType: service.name,
+        provider: { "@id": PERSON_ID },
+        areaServed: "Worldwide",
+        url: `${SITE_URL}/#services`,
+      })),
+    ],
+  };
+}
+
+export function projectJsonLd(project: Project) {
+  const url = absoluteUrl(`/projects/${project.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#work`,
+        name: project.title,
+        description: project.description,
+        url,
+        image: absoluteUrl(project.image),
+        dateCreated: project.date,
+        keywords: project.tags.join(", "),
+        creator: { "@id": PERSON_ID },
+        author: { "@type": "Person", "@id": PERSON_ID, name: "Huzair Ahmed Khan" },
+        ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Projects", item: absoluteUrl("/projects") },
+          { "@type": "ListItem", position: 3, name: project.title, item: url },
+        ],
+      },
+    ],
+  };
+}

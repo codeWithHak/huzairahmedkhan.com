@@ -20,12 +20,12 @@ export default function About() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
             &gt; About Me
-          </h2>
-          <h3 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          </p>
+          <h2 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             Building the Future of Work
-          </h3>
+          </h2>
         </motion.div>
 
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr]">

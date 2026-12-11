@@ -43,12 +43,12 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
             &gt; Testimonials
-          </h2>
-          <h3 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          </p>
+          <h2 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             What Clients Say
-          </h3>
+          </h2>
         </motion.div>
 
         {/* Carousel */}
