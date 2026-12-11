@@ -104,22 +104,6 @@ export const CASES: CaseStudy[] = [
       "More than half of lost members left because their employer stopped paying, not by choice. The first fix is a weekly coverage check before renewals. After the walkthrough, the CEO asked me to join the core team.",
     stack: ["Python", "HubSpot", "Salesforce", "Data analysis"],
   },
-  {
-    slug: "foodpanda-payout-check",
-    client: "Johnny & Jugnu, audit team",
-    title: "A 10-day payout check now runs in 45 minutes",
-    summary:
-      "I built a reconciliation engine for Johnny & Jugnu's audit team that checks every Foodpanda payout against the orders. A check that took 10 days now runs in 45 minutes.",
-    problem:
-      "The audit team checked every Foodpanda payout against the orders by hand, from spreadsheets that did not agree.",
-    built: [
-      "A reconciliation engine that matches each invoice to its orders to the exact rupee",
-      "Flags every wrong charge, with a claim sheet ready to send to Foodpanda",
-      "Builds the monthly P&L as an Excel workbook and one HTML page, with acceptance checks for each month",
-    ],
-    result: "A check that took 10 days now takes 45 minutes. Covered by 215 automated tests.",
-    stack: ["Python", "Data reconciliation", "Excel automation"],
-  },
 ];
 
 export const MORE_WORK = [
