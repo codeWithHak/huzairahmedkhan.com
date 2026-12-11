@@ -7,6 +7,7 @@ import { getAllProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects — Huzair Ahmed Khan",
   description: "AI agents, full-stack apps, and experiments.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
@@ -24,9 +25,9 @@ export default function ProjectsPage() {
             back
           </Link>
 
-          <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
             &gt; All Projects
-          </h2>
+          </p>
           <h1 className="mb-4 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             Everything I&apos;ve built
           </h1>

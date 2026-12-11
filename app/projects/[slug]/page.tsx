@@ -12,6 +12,7 @@ import {
 } from "@/lib/projects";
 import { mdxComponents } from "@/components/project/mdx-components";
 import HackathonBadge from "@/components/project/HackathonBadge";
+import { projectJsonLd } from "@/lib/structured-data";
 
 type Params = { slug: string };
 
@@ -30,6 +31,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} — Huzair Ahmed Khan`,
     description: project.description,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       title: project.title,
       description: project.description,
@@ -183,6 +185,10 @@ export default async function ProjectPage({
           )}
         </div>
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd(project)) }}
+      />
     </main>
   );
 }

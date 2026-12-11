@@ -10,6 +10,7 @@ import {
   SiteFooter,
   SiteHeader,
 } from "@/components/home/Sections";
+import { homeJsonLd } from "@/lib/structured-data";
 
 // Client-first homepage: offer, proof, process, FAQ. The earlier
 // components (Hero, About, Services, ...) stay in the repo for now and
@@ -27,6 +28,10 @@ export default function Home() {
         <AboutMe />
         <Faq />
         <FinalCta />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
+        />
       </main>
       <SiteFooter />
     </>

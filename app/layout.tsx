@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { VercelAnalytics } from "@/components/VercelAnalytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -18,8 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  // TODO: Change to https://huzairahmedkhan.com once custom domain is connected
-  metadataBase: new URL("https://huzairahmedkhan.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: "Huzair Ahmed Khan | Agentic AI Developer",
   description:
     "I don't build chatbots. I build AI employees — autonomous AI agents that reason, plan, and execute complex workflows independently.",
@@ -44,14 +45,13 @@ export const metadata: Metadata = {
   creator: "Huzair Ahmed Khan",
   publisher: "Huzair Ahmed Khan",
   alternates: {
-    // TODO: Change to https://huzairahmedkhan.com once custom domain is connected
-    canonical: "https://huzairahmedkhan.vercel.app",
+    canonical: "/",
   },
   openGraph: {
     title: "Huzair Ahmed Khan | Agentic AI Developer",
     description: "I don't build chatbots. I build AI employees.",
     type: "website",
-    url: "https://huzairahmedkhan.vercel.app",
+    url: SITE_URL,
     siteName: "Huzair Ahmed Khan",
     locale: "en_US",
     images: [
@@ -90,49 +90,6 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Huzair Ahmed Khan",
-      jobTitle: "Agentic AI Developer",
-      // TODO: Change to https://huzairahmedkhan.com once custom domain is connected
-      url: "https://huzairahmedkhan.vercel.app",
-      image: "https://huzairahmedkhan.vercel.app/profile.png",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Karachi",
-        addressCountry: "PK",
-      },
-      sameAs: [
-        "https://github.com/codeWithHak",
-        "https://www.linkedin.com/in/huzair-ahmed-khan/",
-        "https://www.facebook.com/profile.php?id=61587263753224",
-        "https://www.instagram.com/huzair.01/",
-        "https://x.com/HuzairK36769348",
-        "https://www.upwork.com/freelancers/~01655224ec78cdc162",
-      ],
-    },
-    {
-      "@type": "ProfessionalService",
-      name: "Huzair Ahmed Khan — AI Development Services",
-      url: "https://huzairahmedkhan.vercel.app",
-      provider: {
-        "@type": "Person",
-        name: "Huzair Ahmed Khan",
-      },
-      serviceType: [
-        "Agentic AI Development",
-        "RAG System Development",
-        "Multi-Agent System Architecture",
-        "AI Automation",
-      ],
-      areaServed: "Worldwide",
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -148,10 +105,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <VercelAnalytics />
       </body>
     </html>
   );
