@@ -17,13 +17,13 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
             &gt; Let&apos;s Talk
-          </h2>
-          <h3 className="mb-6 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          </p>
+          <h2 className="mb-6 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             Ready to Build Your AI Employee?
             <span className="cursor-blink text-[#BFE600]">_</span>
-          </h3>
+          </h2>
           <p className="mb-12 text-lg text-gray-400 max-w-2xl">
             Send me your automation challenge. I&apos;ll reply within 4 hours with a
             technical assessment, suggested approach, and honest timeline.

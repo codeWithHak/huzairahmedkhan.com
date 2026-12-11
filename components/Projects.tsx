@@ -29,12 +29,12 @@ export default function Projects({ projects, totalCount }: Props) {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <h2 className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
+          <p className="mb-4 text-sm font-medium uppercase tracking-widest text-[#BFE600] font-[family-name:var(--font-mono)]">
             &gt; Portfolio
-          </h2>
-          <h3 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          </p>
+          <h2 className="mb-12 text-3xl font-bold text-white md:text-4xl lg:text-5xl">
             Featured Projects
-          </h3>
+          </h2>
         </motion.div>
 
         {/* Featured Project — Full Width Hero */}

@@ -1,0 +1,39 @@
+// /llms.txt: a short Markdown guide to this site for AI agents and assistants
+// (proposal at https://llmstxt.org). Google Search ignores it; it costs nothing and
+// helps agents that read it. Built from the same data the pages show.
+import { getAllProjects } from "@/lib/projects";
+import { SITE_URL, absoluteUrl } from "@/lib/site";
+import { SAME_AS, SERVICES } from "@/lib/structured-data";
+
+export const dynamic = "force-static";
+
+export function GET() {
+  const projects = getAllProjects();
+  const lines = [
+    "# Huzair Ahmed Khan",
+    "",
+    "> Agentic AI developer. I build autonomous AI agents, RAG systems, and AI automation that reason, plan, and execute workflows for businesses.",
+    "",
+    `Website: ${SITE_URL}`,
+    "",
+    "## Services",
+    "",
+    ...SERVICES.map((s) => `- ${s.name}: ${s.description}`),
+    "",
+    "## Projects",
+    "",
+    ...projects.map(
+      (p) => `- [${p.title}](${absoluteUrl(`/projects/${p.slug}`)}): ${p.description}`
+    ),
+    "",
+    "## Contact and profiles",
+    "",
+    `- [Contact section](${SITE_URL}/#contact)`,
+    ...SAME_AS.map((url) => `- ${url}`),
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/markdown; charset=utf-8" },
+  });
+}

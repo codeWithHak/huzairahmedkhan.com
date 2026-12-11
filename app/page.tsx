@@ -6,6 +6,7 @@ import TechStack from "@/components/TechStack";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
 import { getFeaturedProjects, getProjectCount } from "@/lib/projects";
+import { homeJsonLd } from "@/lib/structured-data";
 
 export default function Home() {
   const featuredProjects = getFeaturedProjects(3);
@@ -20,6 +21,10 @@ export default function Home() {
       <TechStack />
       <Process />
       <Contact />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
+      />
     </main>
   );
 }

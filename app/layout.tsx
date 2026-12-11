@@ -89,48 +89,6 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      name: "Huzair Ahmed Khan",
-      jobTitle: "Agentic AI Developer",
-      url: SITE_URL,
-      image: absoluteUrl("/profile.png"),
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Karachi",
-        addressCountry: "PK",
-      },
-      sameAs: [
-        "https://github.com/codeWithHak",
-        "https://www.linkedin.com/in/huzair-ahmed-khan/",
-        "https://www.facebook.com/profile.php?id=61587263753224",
-        "https://www.instagram.com/huzair.01/",
-        "https://x.com/HuzairK36769348",
-        "https://www.upwork.com/freelancers/~01655224ec78cdc162",
-      ],
-    },
-    {
-      "@type": "ProfessionalService",
-      name: "Huzair Ahmed Khan — AI Development Services",
-      url: SITE_URL,
-      provider: {
-        "@type": "Person",
-        name: "Huzair Ahmed Khan",
-      },
-      serviceType: [
-        "Agentic AI Development",
-        "RAG System Development",
-        "Multi-Agent System Architecture",
-        "AI Automation",
-      ],
-      areaServed: "Worldwide",
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -146,10 +104,6 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
       </body>
     </html>
   );
