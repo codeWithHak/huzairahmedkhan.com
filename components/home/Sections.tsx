@@ -21,7 +21,7 @@ const bookingProps = BOOKING_IS_CALENDAR
   ? { href: BOOKING_HREF }
   : { href: BOOKING_HREF, target: "_blank", rel: "noopener noreferrer" };
 
-function BookButton({ label = "Book a 20-minute call" }: { label?: string }) {
+export function BookButton({ label = "Book a 20-minute call" }: { label?: string }) {
   return (
     <a
       {...bookingProps}
@@ -53,13 +53,13 @@ export function SiteHeader() {
         aria-label="Main"
         className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:px-12"
       >
-        <a href="#top" className="font-[family-name:var(--font-sans)] text-lg font-bold text-white">
+        <Link href="/" className="font-[family-name:var(--font-sans)] text-lg font-bold text-white">
           Huzair Ahmed Khan
-        </a>
+        </Link>
         <div className="flex items-center gap-6 text-sm text-gray-300">
-          <a href="#offer" className="hidden hover:text-white sm:inline">Offer</a>
-          <a href="#work" className="hidden hover:text-white sm:inline">Work</a>
-          <a href="#faq" className="hidden hover:text-white sm:inline">FAQ</a>
+          <Link href="/#offer" className="hidden hover:text-white sm:inline">Offer</Link>
+          <Link href="/#work" className="hidden hover:text-white sm:inline">Work</Link>
+          <Link href="/#faq" className="hidden hover:text-white sm:inline">FAQ</Link>
           <a
             {...bookingProps}
             data-cta="book-call-nav"
@@ -204,7 +204,15 @@ export function CaseStudies() {
                   <p className="leading-relaxed text-white">{c.result}</p>
                 </div>
               </div>
-              <p className="mt-6 font-[family-name:var(--font-mono)] text-xs text-gray-500">{c.stack.join(" · ")}</p>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="font-[family-name:var(--font-mono)] text-xs text-gray-500">{c.stack.join(" · ")}</p>
+                <Link
+                  href={`/work/${c.slug}`}
+                  className="text-sm font-medium text-[#BFE600] underline-offset-4 hover:underline"
+                >
+                  Read the case study<span className="sr-only">: {c.title}</span>
+                </Link>
+              </div>
             </article>
           ))}
         </div>
