@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Huzair Ahmed Khan | Agentic AI Developer",
+    name: "Huzair Ahmed Khan | Claude Connectors and AI Agents",
     short_name: "HAK",
     description:
-      "I don't build chatbots. I build AI employees — autonomous AI agents that reason, plan, and execute complex workflows independently.",
+      "I build production Claude connectors (MCP servers) and AI agents for software companies and AI agencies. A working demo on day 5. Live in 10 days.",
     start_url: "/",
     display: "standalone",
     background_color: "#000000",

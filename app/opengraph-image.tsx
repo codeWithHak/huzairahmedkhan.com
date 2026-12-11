@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Huzair Ahmed Khan — Agentic AI Developer";
+export const alt = "Huzair Ahmed Khan — Claude Connectors and AI Agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -64,7 +64,7 @@ export default function Image() {
             color: "#BFE600",
           }}
         >
-          Agentic AI Developer
+          Claude Connectors and AI Agents
         </div>
       </div>
     ),

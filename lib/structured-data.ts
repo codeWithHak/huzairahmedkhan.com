@@ -2,6 +2,7 @@
 // Everything here must match what the page visibly says (Google's structured data rule).
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import type { Project } from "@/lib/projects";
+import { FAQ, OFFER } from "@/lib/home-content";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -15,27 +16,12 @@ export const SAME_AS = [
   "https://www.facebook.com/profile.php?id=61587263753224",
 ];
 
-// Same four services the Services section shows.
+// The one service the homepage Offer section shows. Kept in sync with
+// lib/home-content.ts so the markup never says more than the page.
 export const SERVICES = [
   {
-    name: "Agentic AI Systems",
-    description:
-      "AI that reasons, plans, and executes complex workflows autonomously, built with OpenAI Agents SDK, custom tool integrations, and production-grade error handling.",
-  },
-  {
-    name: "RAG Systems",
-    description:
-      "Chat with your data: custom embeddings with Pinecone, Chroma, or pgvector, semantic chunking, hybrid search, and citation-grounded responses.",
-  },
-  {
-    name: "Workflow Automation",
-    description:
-      "End-to-end automation pipelines: lead qualification bots, support agents, WhatsApp flows, and CRM sync.",
-  },
-  {
-    name: "MVP Development",
-    description:
-      "Idea to deployed prototype: FastAPI backends, Next.js frontends, and AI agents wired together, with full documentation for handoff.",
+    name: OFFER.name,
+    description: OFFER.summary,
   },
 ];
 
@@ -43,9 +29,9 @@ const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Huzair Ahmed Khan",
-  jobTitle: "Agentic AI Developer",
+  jobTitle: "AI Engineer",
   description:
-    "Agentic AI developer who builds autonomous AI agents, RAG systems, and AI automation for businesses.",
+    "AI engineer in Lahore who builds production Claude connectors (MCP servers) and AI agents for software companies and AI agencies.",
   url: SITE_URL,
   image: absoluteUrl("/profile.png"),
   address: {
@@ -54,14 +40,16 @@ const person = {
     addressCountry: "PK",
   },
   knowsAbout: [
+    "Claude",
+    "Claude connectors",
+    "Model Context Protocol (MCP)",
+    "Remote MCP servers",
     "AI agents",
-    "Agentic AI",
-    "Multi-agent systems",
-    "Retrieval-augmented generation (RAG)",
-    "OpenAI Agents SDK",
-    "Workflow automation",
+    "OAuth and Microsoft Entra ID sign-in",
+    "Salesforce",
+    "HubSpot",
+    "SharePoint and Power Automate",
     "Python",
-    "FastAPI",
     "Next.js",
   ],
   sameAs: SAME_AS,
@@ -83,7 +71,7 @@ export function homeJsonLd() {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#profilepage`,
         url: SITE_URL,
-        name: "Huzair Ahmed Khan | Agentic AI Developer",
+        name: "Huzair Ahmed Khan | Claude Connectors and AI Agents",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
       },
@@ -96,8 +84,18 @@ export function homeJsonLd() {
         serviceType: service.name,
         provider: { "@id": PERSON_ID },
         areaServed: "Worldwide",
-        url: `${SITE_URL}/#services`,
+        url: `${SITE_URL}/#offer`,
       })),
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        url: `${SITE_URL}/#faq`,
+        mainEntity: FAQ.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
     ],
   };
 }

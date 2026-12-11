@@ -3,7 +3,8 @@
 // helps agents that read it. Built from the same data the pages show.
 import { getAllProjects } from "@/lib/projects";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
-import { SAME_AS, SERVICES } from "@/lib/structured-data";
+import { SAME_AS } from "@/lib/structured-data";
+import { CASES, FAQ, OFFER, STEPS } from "@/lib/home-content";
 
 export const dynamic = "force-static";
 
@@ -12,15 +13,31 @@ export function GET() {
   const lines = [
     "# Huzair Ahmed Khan",
     "",
-    "> Agentic AI developer. I build autonomous AI agents, RAG systems, and AI automation that reason, plan, and execute workflows for businesses.",
+    "> AI engineer in Lahore, Pakistan. I build production Claude connectors (MCP servers) and AI agents for software companies and AI agencies, so their customers can use their product from inside Claude.",
     "",
     `Website: ${SITE_URL}`,
     "",
-    "## Services",
+    `## Offer: ${OFFER.name}`,
     "",
-    ...SERVICES.map((s) => `- ${s.name}: ${s.description}`),
+    OFFER.summary,
     "",
-    "## Projects",
+    ...OFFER.includes.map((item) => `- ${item}`),
+    "",
+    `What I need from you: ${OFFER.needs.join(", ")}.`,
+    `Payment: ${OFFER.payment}`,
+    "",
+    "## How it works",
+    "",
+    ...STEPS.map((step) => `- ${step.when}, ${step.title}: ${step.body}`),
+    "",
+    "## Case studies",
+    "",
+    ...CASES.map((c) => `- [${c.title}](${absoluteUrl(`/work/${c.slug}`)}): ${c.summary}`),
+    "",
+    "## FAQ",
+    "",
+    ...FAQ.flatMap((item) => [`### ${item.q}`, "", item.a, ""]),
+    "## Earlier projects",
     "",
     ...projects.map(
       (p) => `- [${p.title}](${absoluteUrl(`/projects/${p.slug}`)}): ${p.description}`
@@ -28,7 +45,7 @@ export function GET() {
     "",
     "## Contact and profiles",
     "",
-    `- [Contact section](${SITE_URL}/#contact)`,
+    `- [Homepage, with booking and WhatsApp](${SITE_URL})`,
     ...SAME_AS.map((url) => `- ${url}`),
     "",
   ];
