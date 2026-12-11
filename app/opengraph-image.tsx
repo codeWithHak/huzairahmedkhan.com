@@ -43,7 +43,7 @@ export default function Image() {
               letterSpacing: "0.1em",
             }}
           >
-            huzairahmedkhan.com
+            huzair.si
           </span>
         </div>
         <div

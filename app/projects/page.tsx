@@ -7,6 +7,7 @@ import { getAllProjects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Projects — Huzair Ahmed Khan",
   description: "AI agents, full-stack apps, and experiments.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
