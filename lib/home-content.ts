@@ -60,6 +60,8 @@ export type CaseStudy = {
   slug: string;
   client: string;
   title: string;
+  /** One answer-first sentence, used as the page description and lede. */
+  summary: string;
   problem: string;
   built: string[];
   result: string;
@@ -71,6 +73,8 @@ export const CASES: CaseStudy[] = [
     slug: "jj-brain",
     client: "Johnny & Jugnu, a restaurant chain in Pakistan",
     title: "A remote Claude connector used across every department",
+    summary:
+      "I built JJ Brain, a remote Claude connector for Johnny & Jugnu. Department heads tell Claude what needs doing, and it becomes a tracked plan with an owner and a deadline, behind per-user Microsoft sign-in, role-based access and an audit trail.",
     problem:
       "Department heads turned meetings into plans by hand, then chased each owner for updates.",
     built: [
@@ -87,6 +91,8 @@ export const CASES: CaseStudy[] = [
     slug: "membership-crm-diagnostic",
     client: "A US AI consultancy, for a US membership organisation",
     title: "Found why members were leaving, across two CRMs",
+    summary:
+      "For a US AI consultancy, I joined the HubSpot and Salesforce data of a US membership organisation and found that more than half of lost members left because their employer stopped paying.",
     problem:
       "The organisation knew it was losing members but not why. The answer was split across HubSpot and Salesforce.",
     built: [
@@ -102,6 +108,8 @@ export const CASES: CaseStudy[] = [
     slug: "foodpanda-payout-check",
     client: "Johnny & Jugnu, audit team",
     title: "A 10-day payout check now runs in 45 minutes",
+    summary:
+      "I built a reconciliation engine for Johnny & Jugnu's audit team that checks every Foodpanda payout against the orders. A check that took 10 days now runs in 45 minutes.",
     problem:
       "The audit team checked every Foodpanda payout against the orders by hand, from spreadsheets that did not agree.",
     built: [
