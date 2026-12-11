@@ -1,5 +1,7 @@
 # Portfolio TODO
 
+> Update Dec 2026: the live domain is **www.huzair.si** (huzair.si redirects to www). All SEO URLs now come from `lib/site.ts`. The old huzairahmedkhan.com plan below is kept for history.
+
 ## After buying huzairahmedkhan.com domain
 
 1. **Connect domain to Vercel**

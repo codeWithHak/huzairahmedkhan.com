@@ -4,6 +4,18 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Send visitors and crawlers on the old Vercel address to the real domain,
+  // so Google and AI search only ever index www.huzair.si.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "huzairahmedkhan.vercel.app" }],
+        destination: "https://www.huzair.si/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
