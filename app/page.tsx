@@ -9,6 +9,7 @@ import {
   Offer,
   SiteFooter,
   SiteHeader,
+  TryWhozy,
 } from "@/components/home/Sections";
 import { homeJsonLd } from "@/lib/structured-data";
 
@@ -23,6 +24,7 @@ export default function Home() {
         <HomeHero />
         <ClientStrip />
         <Offer />
+        <TryWhozy />
         <CaseStudies />
         <HowItWorks />
         <AboutMe />
