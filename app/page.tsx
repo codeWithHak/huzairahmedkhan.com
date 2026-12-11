@@ -1,30 +1,39 @@
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Services from "@/components/Services";
-import Projects from "@/components/Projects";
-import TechStack from "@/components/TechStack";
-import Process from "@/components/Process";
-import Contact from "@/components/Contact";
-import { getFeaturedProjects, getProjectCount } from "@/lib/projects";
+import {
+  AboutMe,
+  CaseStudies,
+  ClientStrip,
+  Faq,
+  FinalCta,
+  HomeHero,
+  HowItWorks,
+  Offer,
+  SiteFooter,
+  SiteHeader,
+} from "@/components/home/Sections";
 import { homeJsonLd } from "@/lib/structured-data";
 
+// Client-first homepage: offer, proof, process, FAQ. The earlier
+// components (Hero, About, Services, ...) stay in the repo for now and
+// are removed in a later cleanup once this page is live.
 export default function Home() {
-  const featuredProjects = getFeaturedProjects(3);
-  const totalCount = getProjectCount();
-
   return (
-    <main id="main-content" className="min-h-screen bg-black grid-bg">
-      <Hero />
-      <About />
-      <Services />
-      <Projects projects={featuredProjects} totalCount={totalCount} />
-      <TechStack />
-      <Process />
-      <Contact />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
-      />
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main-content" className="min-h-screen bg-black">
+        <HomeHero />
+        <ClientStrip />
+        <Offer />
+        <CaseStudies />
+        <HowItWorks />
+        <AboutMe />
+        <Faq />
+        <FinalCta />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }}
+        />
+      </main>
+      <SiteFooter />
+    </>
   );
 }
