@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: `${c.title} | Case study by Huzair Ahmed Khan`,
     description: c.summary,
-    openGraph: { title: c.title, description: c.summary, type: "article" },
+    // Without this, the page inherits the homepage canonical from the layout.
+    alternates: { canonical: `/work/${c.slug}` },
+    openGraph: { title: c.title, description: c.summary, type: "article", url: `/work/${c.slug}` },
   };
 }
 
