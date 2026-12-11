@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Whozy from "@/components/home/Whozy";
 import {
   ABOUT,
   BOOKING_HREF,
@@ -164,6 +165,21 @@ export function Offer() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function TryWhozy() {
+  return (
+    <section aria-labelledby="whozy-title" className="scroll-mt-20 px-6 py-20 md:px-12" id="sketch">
+      <div className="mx-auto max-w-3xl">
+        <SectionHeading id="whozy-title" kicker="Try it" title="See what your connector could do" />
+        <p className="mb-8 text-lg leading-relaxed text-gray-300">
+          Tell Whozy about your product. It sketches the tools your customers could use from inside Claude, and the one
+          question I&apos;d ask before we start.
+        </p>
+        <Whozy />
       </div>
     </section>
   );
