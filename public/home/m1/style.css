@@ -68,9 +68,6 @@ h1 .g,h2 .g{color:var(--accent)}
 .ticket .th{border-bottom:1px dashed rgba(11,12,9,.35)}
 summary .pl{border:1px solid var(--edge)}
 .close{background:radial-gradient(60% 80% at 80% 50%,rgba(191,230,0,.12),transparent 70%),#050604}
-.sheet{background:#15170F;border:1px solid var(--edge);box-shadow:0 40px 100px rgba(0,0,0,.8)}
-.sheet input{background:#0F110B;border:1px solid var(--line);color:var(--ink)}
-.sheet input:focus{background:#0B0C09;border-color:var(--accent)}
 .mbar .btn.sec{background:#15170F}
 .hold svg{border-radius:50%;box-shadow:inset 0 0 0 3px rgba(242,244,236,.12)}
 /* centred hero (one section, portrait on top) */

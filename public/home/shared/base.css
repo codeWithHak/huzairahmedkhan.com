@@ -162,18 +162,6 @@ details p{padding:0 50px 22px 0;color:var(--t2);font-size:16.5px}
 .foot span{margin-left:auto}
 /* sticky phone bar */
 .mbar{display:none}
-/* booking sheet */
-.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(11,12,9,.5);display:none;align-items:center;justify-content:center;padding:16px}
-.sheet-bg.open{display:flex}
-.sheet{width:min(460px,100%);background:var(--surface);border:var(--bw) solid var(--edge);border-radius:24px;box-shadow:var(--hard-lg);padding:26px;animation:fin .3s var(--ease)}
-.sheet h3{font-size:24px;margin-bottom:6px}
-.sheet p{color:var(--t2);font-size:15px;margin-bottom:16px}
-.sheet label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
-.sheet input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft)}
-.sheet input:focus{outline:none;border-color:var(--ink);background:var(--surface)}
-.sheet .row2{display:flex;gap:10px;margin-top:20px}
-.sheet .row2 .btn{flex:1}
-.sheet .x{position:absolute}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
