@@ -1,0 +1,62 @@
+/* First screen: a headline, a button, and the product answering */
+.hero.hc{padding:clamp(98px,11.5vh,132px) 0 72px}
+.hero.hc h1{font-size:clamp(39px,min(5.3vw,9.2vh),82px);line-height:1.02;letter-spacing:-.045em;max-width:none;margin-bottom:clamp(24px,3.4vh,36px)}
+.hero.hc h1 .g{display:block}
+.show{position:relative;max-width:900px;margin:clamp(30px,4.6vh,48px) auto 0;padding:14px;border-radius:30px;background:var(--soft);box-shadow:0 0 0 1px rgba(242,244,236,.12),0 50px 110px -50px #000;text-align:left}
+.show.hit{animation:lit-show 1.2s var(--ease-out)}
+@keyframes lit-show{20%{box-shadow:0 0 0 1.5px var(--accent),0 50px 110px -50px #000}}
+.show-top{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 2px 12px 4px}
+.show-in{display:flex;gap:4px}
+.show-in button{appearance:none;border:0;background:none;color:var(--t3);font:500 16px var(--sans);min-height:44px;padding:0 14px;border-radius:12px;cursor:pointer;transition:color .3s,background-color .3s}
+.show-in button[aria-pressed=true]{color:var(--ink);background:var(--soft2)}
+.show-in button:focus-visible,.show-stage button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.show-ask{min-height:46px;display:flex;align-items:center;padding:0 18px;border-radius:23px 23px 6px 23px;background:var(--ink);color:var(--bg);font-size:19px;font-weight:500;white-space:nowrap}
+.show-ask.typing::after{content:"";width:2px;height:1.1em;margin-left:2px;background:var(--bg);animation:slcar 1s steps(2) infinite}
+.show-stage{position:relative;height:clamp(250px,calc(100svh - 595px),470px);border-radius:20px;overflow:hidden;background:#111309;clip-path:inset(49.8% 0 49.8% 0 round 20px);opacity:0;transition:clip-path .28s ease-in,opacity .2s .1s}
+.show-stage.open{clip-path:inset(0 0 0 0 round 20px);opacity:1;transition:clip-path .75s cubic-bezier(.2,.9,.2,1),opacity .1s}
+.show-stage svg{position:absolute;inset:0}
+.show .big{position:absolute;z-index:2;left:28px;top:24px;font-size:clamp(40px,5vw,68px);line-height:1;font-weight:700;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums;pointer-events:none}
+.show .big:has(+.cal){width:31%}
+.show-stage>*{transition:opacity .3s}.show-stage.old>*{opacity:.3}
+/* map */
+.m-block{fill:#1C1F15}.m-park{fill:#2B3410}
+.m-rest,.m-done{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.m-rest{stroke:#4A5130;stroke-width:5}.m-done{stroke:var(--accent);stroke-width:5}
+.m-van circle{fill:var(--ink)}.m-van .m-ring{fill:rgba(191,230,0,.3);animation:van 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes van{from{transform:scale(.5);opacity:1}to{transform:scale(1.5);opacity:0}}
+.m-home circle{fill:var(--accent)}.m-home path{fill:var(--bg)}
+.show-stage svg+.big{left:0;top:0;padding:22px 28px 20px;background:#111309;border-radius:0 0 22px 0}
+/* chart */
+.bars{position:absolute;inset:26px 26px 18px 34%;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,12px)}
+.bar{appearance:none;border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;cursor:pointer;color:var(--t3);font:500 14px var(--sans)}
+.bar i{display:block;flex:0 0 auto;height:calc((100% - 30px)*var(--h));border-radius:9px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .8s var(--ease-out),opacity .2s}
+.bar small{font-size:14px;text-align:center}
+.bars.up i{transform:none}
+.bars:has(.pick) .bar:not(.pick) i{opacity:.3}
+/* calendar */
+.cal{position:absolute;inset:18px 22px 22px 34%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto repeat(4,1fr);gap:8px}
+.cal .day{font-size:14px;color:var(--t3);text-align:center;padding-bottom:2px}
+.slot-full,.slot-free{border-radius:10px;border:0;background:#1C1F15}
+.slot-free{appearance:none;padding:0;background:none;box-shadow:inset 0 0 0 1.5px rgba(191,230,0,.5);color:var(--accent);font:500 15px var(--sans);cursor:pointer;transition:background-color .3s,color .2s,transform .35s var(--ease-out)}
+.slot-free:hover{background:rgba(191,230,0,.12)}
+.slot-free.booked{background:var(--accent);color:var(--on-accent);font-weight:600;animation:booked .5s var(--ease-out)}
+@keyframes booked{40%{transform:scale(1.09)}}
+/* one button on the first screen: the menu's own button waits until this one has scrolled away */
+.cap-nav .btn{transition:opacity .25s,max-width .35s var(--ease-out),padding .35s var(--ease-out),margin .35s var(--ease-out);max-width:160px;overflow:hidden;white-space:nowrap}
+.at-top .cap-nav .btn{max-width:0;padding:0;margin:0;border-width:0;opacity:0;visibility:hidden}
+@media (max-width:700px){
+ .hero.hc{padding:100px 0 44px}
+ .hero.hc h1{font-size:clamp(36px,11.2vw,50px);margin-bottom:24px}
+ .hero.hc .ctas .btn{padding:0 20px;min-height:58px}
+ .show{margin-top:28px;padding:10px;border-radius:26px}
+ .show-top{flex-direction:column;align-items:stretch;gap:10px;padding:0 0 10px}
+ .show-in button{flex:1}
+ .show-ask{align-self:flex-end;font-size:18px}
+ .show-stage{height:clamp(270px,calc(100svh - 530px),360px)}
+ .show .big{left:18px;top:16px;font-size:38px}
+ .show-stage svg+.big{padding:14px 18px}
+ .show .big:has(+.cal){width:auto}
+ .bars{inset:74px 16px 12px 16px}
+ .cal{inset:68px 12px 12px 12px;gap:6px}
+ .slot-free{font-size:14px}
+}

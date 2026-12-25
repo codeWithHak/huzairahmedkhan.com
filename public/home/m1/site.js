@@ -28,6 +28,9 @@ const mbar=$(".mbar"),state=new Map();
 const bar=new IntersectionObserver(es=>{es.forEach(e=>state.set(e.target,e.isIntersecting));mbar.classList.toggle("show",![...state.values()].some(Boolean))});
 [$(".hero"),$(".slot-cta"),$("[data-x=story]"),$(".start"),$(".close"),$(".foot")].forEach(s=>bar.observe(s));
 
+/* one booking button at a time on the first screen */
+new IntersectionObserver(([e])=>document.documentElement.classList.toggle("at-top",e.isIntersecting)).observe($(".hero .ctas"));
+
 /* the globe loads and plays only when it is close to the screen */
 const clips=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{rootMargin:"200px 0px"});
 if(!reduce)$$("[data-play]").forEach(v=>clips.observe(v));

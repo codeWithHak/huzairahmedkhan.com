@@ -38,6 +38,7 @@
  /* the page fades out behind the booking bar, so text never runs into it */
  .mbar::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:-34px;bottom:-12px;background:linear-gradient(transparent,rgba(5,6,4,.94) 46%);pointer-events:none}
  .mbar .btn.pri{box-shadow:none}
+ .mbar:not(.show)::before{opacity:0}
 }
 @media (max-width:360px){
  .sy-tabs button{font-size:13.5px}
