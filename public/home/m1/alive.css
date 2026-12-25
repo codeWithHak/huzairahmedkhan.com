@@ -1,6 +1,4 @@
-/* Living background (wires.js) and small interactions (alive.js) */
-body{position:relative}
-.wires{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+/* Small interactions (alive.js) */
 main .wrap,.foot .wrap{position:relative;z-index:1}
 .wall{z-index:1}
 /* a signal has reached the button */
@@ -27,12 +25,5 @@ main .wrap,.foot .wrap{position:relative;z-index:1}
  .faq{interpolate-size:allow-keywords}
  details::details-content{height:0;overflow:clip;transition:height .35s var(--ease-out),content-visibility .35s allow-discrete}
  details[open]::details-content{height:auto}
-}
-/* phone timeline: the line fills and the stops light up as you scroll */
-@media (max-width:900px) and (prefers-reduced-motion:no-preference){
- .js .route-steps{border-left-color:var(--dot)}
- .js .route-steps::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:var(--accent);transform:scaleY(var(--p,0));transform-origin:top}
- .js .route .st::before{border-color:var(--dot);box-shadow:none;transition:border-color .35s,box-shadow .35s}
- .js .route .st.lit::before{border-color:var(--accent);box-shadow:0 0 14px rgba(191,230,0,.5)}
 }
 @media (prefers-reduced-motion:reduce){.btn.hit::before{display:none}}

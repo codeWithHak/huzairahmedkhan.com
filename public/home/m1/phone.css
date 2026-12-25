@@ -4,10 +4,6 @@
 .start small b{display:block;font-size:17px;color:var(--ink)}
 .foot .fl{flex-wrap:wrap}
 .hero.hc .lede,.s .sub,.reach .big .lead,.start small{text-wrap:balance}
-@media (max-width:900px){
- .route{margin-top:28px}
- .route-art{display:none}
-}
 @media (max-width:700px){
  /* the menu stays at the top of the page instead of covering what you read */
  .top.cap{position:absolute;left:0;right:0}

@@ -235,6 +235,6 @@ else {
   const io = new IntersectionObserver(([e]) => {
     if (e.isIntersecting) { io.disconnect(); play(); }
   }, { threshold: 0.3 });
-  io.observe(section);
+  io.observe(section.querySelector(".world-stat") || section);
 }
 })();

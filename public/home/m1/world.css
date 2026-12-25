@@ -1,0 +1,41 @@
+/* The planet scene. The section stays in place while the normal page scroll plays it (world.js). */
+.reach.opp.world{padding:0;height:270vh;background:#050604;overflow:visible}
+.world-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--stat:1;--up:0px;--say:0;--ask:0;--sub:0;--fill:0%;--lit:0;--slot-y:56%}
+.world-pin canvas{position:absolute;inset:0;width:100%;height:100%}
+.world.opp .world-stat{display:block;margin:0;text-align:center;position:absolute;left:0;right:0;top:clamp(84px,14vh,150px);padding:0 24px;opacity:var(--stat);transform:translateY(var(--up));pointer-events:none}
+.world.opp .count{justify-content:center;font-size:clamp(112px,min(19vw,34vh),300px);letter-spacing:-.06em}
+.world.opp .count .t-reel-digit,.world.opp .count .t-reel-sep{color:var(--accent)}
+.world.opp .count small{font-size:.5em;color:var(--accent);letter-spacing:-.04em;margin-left:.02em}
+.world.opp .lead{font-size:clamp(21px,2.1vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--ink);margin:0 auto;max-width:22em;text-wrap:balance}
+.world.opp .src{display:block;margin-top:12px;font-size:15px;color:var(--t2)}
+.world-say{position:absolute;left:0;right:0;top:clamp(76px,10.5vh,112px);padding:0 24px;text-align:center;opacity:var(--say);transform:translateY(calc((1 - var(--say))*26px));pointer-events:none}
+.world-say h2{font-size:clamp(28px,min(3.3vw,5.6vh),50px);line-height:1.08;letter-spacing:-.035em;max-width:17em;margin:0 auto;text-wrap:balance}
+.world-say h2 .g{display:block;color:var(--accent);opacity:var(--ask);transform:translateY(calc((1 - var(--ask))*14px))}
+.world-slot{position:absolute;left:50%;top:var(--slot-y);transform:translate(-50%,-50%) scale(calc(.94 + .06*var(--ask) + .04*var(--lit)));opacity:var(--ask);padding:.12em .1em;font-size:clamp(46px,min(7.6vw,13vh),112px);font-weight:700;letter-spacing:-.045em;line-height:1.05;white-space:nowrap;pointer-events:none}
+.world-slot b{position:relative;display:inline-block;font-weight:700;color:transparent;-webkit-text-stroke:1.6px rgba(205,240,40,.9);filter:drop-shadow(0 0 calc(34px*var(--lit)) rgba(191,230,0,.55))}
+/* the same words, filled in as the lights arrive */
+.world-slot b::after{content:attr(data-t);position:absolute;inset:0;color:#CDF01E;-webkit-text-stroke:0;clip-path:inset(-10% calc(100% - var(--fill)) -10% -2%)}
+.world-foot{position:absolute;left:0;right:0;bottom:clamp(26px,6vh,64px);display:grid;justify-items:center;padding:0 24px;text-align:center}
+.world-foot>*{grid-area:1/1;align-self:center}
+.world.opp .sub{margin:0;max-width:34em;font-size:clamp(18px,1.5vw,22px);color:var(--ink);opacity:var(--sub);text-wrap:balance}
+.world.opp .slot-cta{margin:0;display:none}
+.world .got .slot-cta{display:flex;animation:cta-in .55s var(--ease-out)}
+@keyframes cta-in{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.world .slot-cta .btn{min-height:60px;padding:0 30px;font-size:18px}
+@media (max-width:999px){
+ .world-say{top:92px}
+ .world-say h2{font-size:clamp(27px,min(7.2vw,4.6vh),44px)}
+ .world-foot{bottom:92px}
+}
+@media (max-width:700px){.world-foot{bottom:84px}.world .got .slot-cta{bottom:0}.world-slot{font-size:clamp(40px,12.6vw,56px)}.world.opp .world-stat{top:104px}}
+@media (min-width:701px) and (max-width:999px){.world-foot{bottom:44px}}
+/* a phone turned sideways */
+@media (max-height:480px){.world-say{top:76px}.world-say h2{font-size:21px}.world-slot{font-size:44px}.world-foot{bottom:14px}.world .slot-cta .btn{min-height:46px;font-size:16px}.world.opp .world-stat{top:66px}}
+/* motion turned off: the number first, then the finished scene, nothing moves */
+.reach.opp.world.still{height:auto}
+.world.still .world-pin{position:relative}
+.world.still .world-stat{position:relative;top:auto;padding-top:110px;opacity:1;transform:none}
+.world.still .slot-cta{animation:none}
+html:not(.js) .reach.opp.world{height:auto}
+html:not(.js) .world-pin{--say:1;--ask:1;--fill:100%;--stat:0}
+html:not(.js) .world .slot-cta{display:flex}
