@@ -8,7 +8,7 @@
 // the first paint). With `live` one slab is drawn above the picture and moves between the places.
 // Between places only transform, opacity and colour change, so nothing is laid out again.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { TOOL, TOOLS, USER, type Story } from "./data";
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -254,9 +254,9 @@ export function Diagram({
 
       {boxes && on && (
         <div className="jr-over" aria-hidden="true">
-          <motion.div className="jr-slab" initial={false} animate={{ x: on.x, y: on.y }} transition={move}>
+          <m.div className="jr-slab" initial={false} animate={{ x: on.x, y: on.y }} transition={move}>
             <svg className="jr-slab-bg" width="2" height="2" aria-hidden="true">
-              <motion.rect
+              <m.rect
                 initial={false}
                 animate={{ width: on.w, height: on.h, rx: place === 4 ? 10 : 14 }}
                 transition={move}
@@ -272,7 +272,7 @@ export function Diagram({
                 {body[i]}
               </div>
             ))}
-          </motion.div>
+          </m.div>
         </div>
       )}
     </div>

@@ -38,9 +38,9 @@
 .hz .proof-note { margin-top: 16px; color: var(--ink-3); font-size: 14px; text-wrap: pretty; }
 
 .hz .proof-pair[data-state="armed"] .proof-before .proof-bar { transform: scaleX(0); }
-.hz .proof-pair[data-state="armed"] .proof-now { opacity: 0; }
-.hz .proof-pair[data-state="run"] .proof-before .proof-bar { animation: proof-grow 0.9s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
-.hz .proof-pair[data-state="run"] .proof-now { animation: proof-snap 0.12s 0.9s linear backwards; }
+.hz .proof-pair[data-state="armed"] .proof-now .proof-bar { opacity: 0; }
+.hz .proof-pair[data-state="run"] .proof-before .proof-bar { animation: proof-grow 0.8s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.hz .proof-pair[data-state="run"] .proof-now .proof-bar { animation: proof-snap 0.12s 0.8s linear backwards; }
 @keyframes proof-grow { from { transform: scaleX(0); } }
 @keyframes proof-snap { from { opacity: 0; } }
 

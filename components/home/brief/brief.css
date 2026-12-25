@@ -41,6 +41,7 @@
 .hz .btn.brief-copy { padding: 6px 16px; line-height: 1.15; text-wrap: balance; }
 .hz .brief-more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
 .hz .brief-wa { display: inline-flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
+.hz button.brief-wa { padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; text-decoration: underline; cursor: pointer; }
 .hz .brief-status { min-height: 22px; margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 22px; }
 .hz .brief-status:empty { min-height: 0; margin: 0; }
 .hz .brief-manual { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 2px solid var(--on-lime); border-radius: var(--r-s); background: var(--ink); color: var(--on-lime); font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; }

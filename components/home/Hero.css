@@ -97,7 +97,7 @@
 .hz .hero-under { margin-top: 16px; }
 .hz .hero-honest { max-width: 52ch; font-size: 14px; line-height: 1.5; color: var(--ink-3); }
 .hz .hero-under-btns { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
-.hz .hero-link { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.hz .hero-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; text-align: left; text-decoration: underline; text-decoration-color: var(--ink-3); text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
 @media (hover: hover) { .hz .hero-link:hover { text-decoration-color: var(--ink); } }
 
 .hz .hero-log[hidden] { display: none; }

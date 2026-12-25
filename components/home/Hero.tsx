@@ -1,9 +1,9 @@
 "use client";
 // The hero: a headline, a composer for the visitor's product name, and a chat with the real MCP App in it.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { animate, motion, useReducedMotion } from "framer-motion";
+import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowUp, Check, ChevronDown, CornerDownRight } from "lucide-react";
-import { OFFER } from "@/lib/home/content";
+import { ADD_TO_CLAUDE_URL, OFFER } from "@/lib/home/content";
 import { DEMO, KINDS, type Kind } from "@/lib/home/demo-data";
 import { MAX_NAME, useHome } from "./store";
 import { LiveApp, MAIN_TOOL, triedPhrase, type AppEvent } from "./hero/bridge";
@@ -27,7 +27,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const article = (label: string) => (/^[aeiou]/i.test(label) ? "an" : "a");
 
 export function Hero() {
-  const { name, product, named, setName, kind, setKind, addTried, bookingHref } = useHome();
+  const { name, product, named, linkedName, setName, kind, setKind, addTried, bookingHref } = useHome();
   const reduce = useReducedMotion();
 
   // `auto` is the first play: everything is already in the HTML and CSS staggers it in.
@@ -304,7 +304,7 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-head">
           <h1 id="hero-h">
-            <span>Your users ask Claude and ChatGPT.</span> <span className="lime">I make your product answer.</span>
+            <span>Your users ask Claude and ChatGPT.</span> <span className="lime">I make {linkedName ?? "your product"} answer.</span>
           </h1>
         </div>
 
@@ -402,6 +402,9 @@ export function Hero() {
                 >
                   {showLog ? "Hide the MCP messages" : "See the MCP messages"}
                 </button>
+                <a className="hero-link" href={ADD_TO_CLAUDE_URL} target="_blank" rel="noopener">
+                  Add it to your own Claude
+                </a>
               </div>
               <div id="hero-log" className="hero-log" hidden={!showLog}>
                 <MessageLog events={log} total={total} />
@@ -509,7 +512,7 @@ export function Hero() {
       </div>
 
       {fly ? (
-        <motion.span
+        <m.span
           key={run}
           className="hero-fly lime"
           aria-hidden="true"
@@ -520,7 +523,7 @@ export function Hero() {
           onAnimationComplete={onLand}
         >
           {fly.text}
-        </motion.span>
+        </m.span>
       ) : null}
     </section>
   );

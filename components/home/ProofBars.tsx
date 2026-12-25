@@ -13,6 +13,8 @@ export function ProofSeen({ className, children }: { className: string; children
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < window.innerHeight) return;
+    // Only the browser knows if this block is still below the fold.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setState("armed");
     let done: ReturnType<typeof setTimeout>;
     const seen = new IntersectionObserver(

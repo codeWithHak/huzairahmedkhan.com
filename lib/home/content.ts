@@ -5,6 +5,14 @@ export const BOOKING_URL = "https://cal.com/huzair/mcp-intro-call"; // 30 minute
 export const WHATSAPP_NUMBER = "923313391666";
 export const WHATSAPP_HELLO = "Hi Huzair, I found your site. I'd like to talk about an MCP App for our product.";
 
+// The live MCP server behind the app on the page, and Claude's own "add custom connector" screen with it filled in.
+export const MCP_URL = "https://www.huzair.si/mcp";
+export const ADD_TO_CLAUDE_URL = `https://claude.ai/customize/connectors?${new URLSearchParams({
+  modal: "add-custom-connector",
+  connectorName: "Huzair's demo app",
+  connectorUrl: MCP_URL,
+})}`;
+
 export const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/huzair-ahmed-khan/" },
   { label: "GitHub", href: "https://github.com/codeWithHak" },

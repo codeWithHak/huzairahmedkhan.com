@@ -15,7 +15,7 @@ const STEPS = 3;
 // Each step covers one or two places of the drawing. A step with two plays the second by itself.
 const FIRST = [0, 2, 3];
 const LAST = [1, 2, 4];
-const BEAT = [1100, 0, 1000];
+const BEAT = [900, 0, 550];
 // Scroll progress 0..1 maps to LEAD..STEPS, so the first step is already there when the drawing pins.
 const LEAD = 0.45;
 const HOLD = 0.08;

@@ -2,6 +2,7 @@
 // What the visitor has told the page, shared by every section.
 // Nothing here is sent anywhere until they open the booking page themselves.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { LazyMotion, domAnimation } from "framer-motion";
 import { BOOKING_URL, WHATSAPP_HELLO, WHATSAPP_NUMBER } from "@/lib/home/content";
 import { DEFAULT_PRODUCT, KINDS, type Kind } from "@/lib/home/demo-data";
 import { fmtLong, plan, startOptions } from "@/lib/home/dates";
@@ -21,6 +22,8 @@ type Home = {
   product: string;
   named: boolean;
   setName: (s: string) => void;
+  /** The name a shared link opened the page with, until they change it. */
+  linkedName: string | null;
   kind: Kind;
   setKind: (k: Kind) => void;
   /** Optional: the first thing their users should be able to ask. At most MAX_ASK characters. */
@@ -39,6 +42,8 @@ type Home = {
   brief: string[];
   bookingHref: string;
   whatsappHref: string;
+  /** Path and query that open this page about their product. */
+  sharePath: string;
 };
 
 const Ctx = createContext<Home | null>(null);
@@ -53,7 +58,11 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   const [start, setStartRaw] = useState<Date | null>(null);
   const [startPicked, setPicked] = useState(false);
   const [ready, setReady] = useState(false);
+  const [linked, setLinked] = useState("");
 
+  // The visitor's clock, saved brief and shared link exist only in the browser, so they load after
+  // the first render. That one extra render is the point here.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const opts = startOptions();
     let picked: Date | null = null;
@@ -67,13 +76,21 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
         picked = opts.find((o) => o.toDateString() === s.start) ?? null;
       }
     } catch {}
-    // The visitor's clock and saved brief exist only in the browser, so they load after the first render.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+    // A shared link such as /?for=Acme&type=helpdesk opens the page about that product.
+    const link = new URLSearchParams(window.location.search);
+    const from = cleanName(link.get("for") ?? "").trim();
+    if (from) {
+      setNameRaw(from);
+      setLinked(from);
+    }
+    const type = KINDS.find((k) => k.id === link.get("type"));
+    if (type) setKind(type.id);
     setOptions(opts);
     setStartRaw(picked ?? opts[0]);
     setPicked(!!picked);
     setReady(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     if (!ready) return;
@@ -114,10 +131,18 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
       named || said || tried.length || startPicked ? `${BOOKING_URL}?${params}` : BOOKING_URL;
     const hello = named || said || startPicked ? `${WHATSAPP_HELLO}\n\n${notes}` : WHATSAPP_HELLO;
     const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(hello)}`;
-    return { name, product, named, setName, kind, setKind, ask, setAsk, tried, addTried, start, startPicked, setStart, options, brief, bookingHref, whatsappHref };
-  }, [name, kind, ask, tried, start, startPicked, options, setName, setAsk, addTried, setStart]);
+    const sharePath = `/?${new URLSearchParams({ for: product, type: kind })}`;
+    const linkedName = linked && linked === product ? linked : null;
+    return { name, product, named, setName, linkedName, kind, setKind, ask, setAsk, tried, addTried, start, startPicked, setStart, options, brief, bookingHref, whatsappHref, sharePath };
+  }, [name, linked, kind, ask, tried, start, startPicked, options, setName, setAsk, addTried, setStart]);
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={value}>
+      <LazyMotion features={domAnimation} strict>
+        {children}
+      </LazyMotion>
+    </Ctx.Provider>
+  );
 }
 
 export function useHome() {

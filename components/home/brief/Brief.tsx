@@ -2,7 +2,7 @@
 // The visitor's brief: what they can fill in, the lines the page fills in for them, and the three ways out.
 // Used on the closing sheet ("close") and in the phone sheet ("sheet"). Empty parts are simply not shown.
 import { useRef } from "react";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { KINDS, type Kind } from "@/lib/home/demo-data";
 import { fmt, fmtLong, iso, plan } from "@/lib/home/dates";
 import { MAX_ASK, MAX_NAME, useHome } from "../store";
@@ -109,7 +109,7 @@ export function BriefLines({ at }: { at: Where }) {
       <ul className="brief-lines" aria-live="polite">
         <AnimatePresence initial={false}>
           {lines.map((l) => (
-            <motion.li
+            <m.li
               key={l.k}
               initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -117,7 +117,7 @@ export function BriefLines({ at }: { at: Where }) {
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             >
               {l.text}
-            </motion.li>
+            </m.li>
           ))}
         </AnimatePresence>
       </ul>
@@ -161,7 +161,7 @@ function BookButton({ magnetic }: { magnetic?: boolean }) {
     );
   }
   return (
-    <motion.a
+    <m.a
       ref={ref}
       className="btn brief-book"
       href={bookingHref}
@@ -171,14 +171,15 @@ function BookButton({ magnetic }: { magnetic?: boolean }) {
       onPointerMove={move}
       onPointerLeave={leave}
     >
-      <motion.span style={{ x: lx, y: ly }}>Book a free 30-minute call</motion.span>
-    </motion.a>
+      <m.span style={{ x: lx, y: ly }}>Book a free 30-minute call</m.span>
+    </m.a>
   );
 }
 
 export function BriefActions({ magnetic }: { magnetic?: boolean }) {
-  const { named, product, kind, brief, whatsappHref } = useHome();
+  const { named, product, kind, brief, whatsappHref, sharePath } = useHome();
   const { state, copy } = useCopy();
+  const link = useCopy();
   const label = KINDS.find((k) => k.id === kind)!.label;
   const prompt = briefPrompt({ named, product, label, brief });
 
@@ -190,6 +191,11 @@ export function BriefActions({ magnetic }: { magnetic?: boolean }) {
         <button type="button" className="btn ghost brief-copy" onClick={() => copy(prompt)}>
           Copy this brief for your own AI
         </button>
+        {named && (
+          <button type="button" className="brief-wa" onClick={() => link.copy(window.location.origin + sharePath)}>
+            {link.state === "copied" ? "Link copied" : link.state === "failed" ? "Copy was blocked" : `Copy a link to this page for ${product}`}
+          </button>
+        )}
         <a className="brief-wa" href={whatsappHref} target="_blank" rel="noopener">
           Or message me on WhatsApp
         </a>
