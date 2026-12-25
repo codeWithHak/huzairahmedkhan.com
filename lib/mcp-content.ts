@@ -91,7 +91,7 @@ export const MCP_APPS_PAGE: ServicePage = {
     "I build MCP Apps: your product's own screens, opening inside Claude and ChatGPT. What an MCP App is, when you need one, and how I build it.",
   h1: ["MCP Apps developer", "for screens inside the chat"],
   lede:
-    "I'm Huzair Ahmed Khan, and I build MCP Apps for Claude and ChatGPT. An MCP App is an MCP server that also sends a screen. When someone asks about their orders, they get your order table in the conversation and can click it, where a plain server would return text.",
+    "I'm Huzair Ahmed Khan, a freelance MCP Apps developer for Claude and ChatGPT, working remotely from Lahore, Pakistan. An MCP App is an MCP server that also sends a screen. When someone asks about their orders, they get your order table in the conversation and can click it, where a plain server would return text.",
   blocks: [
     {
       heading: "When a screen is worth building",
