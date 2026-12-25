@@ -1,0 +1,65 @@
+/* The demo: a field of records (find.js) */
+.seeit{overflow:hidden}
+.seeit .head{margin-bottom:0}
+.seeit .head h2{max-width:none}
+.seeit .head .sub{margin:16px auto 0;max-width:none}
+.seeit .head h2 .g{display:block}
+.find{margin-top:26px}
+.find-tabs{display:flex;justify-content:center;gap:6px;position:relative;z-index:2}
+.find-tabs button{appearance:none;border:0;background:none;color:var(--t2);font:500 17px var(--sans);min-height:46px;padding:0 20px;border-radius:12px;cursor:pointer;transition:color .16s,background-color .16s}
+.find-tabs button:hover{color:var(--ink)}
+.find-tabs button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.find-tabs button:focus-visible,.find-act:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.find-stage{position:relative;height:clamp(530px,61vh,680px);width:100vw;margin-left:calc(50% - 50vw);margin-top:14px}
+.find-stage canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent 30%,#000 62%,#000 88%,transparent);mask-image:linear-gradient(transparent 30%,#000 62%,#000 88%,transparent)}
+/* the question */
+.find-ask{position:absolute;left:0;right:0;top:14px;padding:0 20px;display:grid;justify-items:center;gap:8px;text-align:center;z-index:1}
+.find-who{display:flex;gap:8px;font-size:16px;color:var(--t3)}
+.find-who b{color:var(--ink);font-weight:500}
+.find-q{padding:14px 24px;border-radius:24px 24px 6px 24px;background:#20241A;color:var(--ink);font-size:clamp(18px,1.7vw,24px);font-weight:500;line-height:1.3;letter-spacing:-.015em;text-wrap:balance;box-shadow:0 24px 60px -20px #000}
+.find[data-step="0"] .find-q span{animation:find-word .3s calc(var(--i)*70ms) backwards}
+@keyframes find-word{from{opacity:0}}
+/* the count */
+.find-count{position:absolute;left:0;right:0;top:112px;padding:16px 20px;text-align:center;isolation:isolate;opacity:0;transition:opacity .14s;pointer-events:none}
+.find-count::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(900px,120%);height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(11,12,9,.93) 25%,rgba(11,12,9,.7) 60%,transparent)}
+.find:is([data-step="1"],[data-step="2"],[data-step="3"]) .find-count{opacity:1}
+.find-line{font-size:clamp(18px,1.6vw,23px);font-weight:500;color:var(--ink);letter-spacing:-.015em}
+.find-num{display:block;font-size:clamp(92px,min(11vw,18vh),190px);line-height:1;font-weight:700;letter-spacing:-.06em;color:var(--accent);font-variant-numeric:tabular-nums}
+.find-noun{font-size:clamp(20px,2vw,29px);font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+/* the answer */
+.find-ans{position:absolute;left:0;right:0;top:126px;padding:0 20px;display:grid;justify-items:center;visibility:hidden;perspective:1100px}
+.find[data-step="4"] .find-ans{visibility:visible}
+.find-a{display:flex;align-items:center;gap:12px;font-size:clamp(19px,1.9vw,27px);font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--ink);text-align:left;text-wrap:balance}
+.find-a svg{flex:none;width:30px;height:30px;color:#D97757;fill:currentColor}
+.find-cards{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,306px));gap:20px}
+.find-cards[data-n="2"]{grid-template-columns:repeat(2,minmax(0,306px))}
+.find-cards li{display:grid;gap:2px;padding:20px 22px 18px;border-radius:18px;background:linear-gradient(180deg,#28310B,#171C09);box-shadow:inset 0 0 0 1.5px rgba(205,240,30,.75),0 34px 70px -20px #000,0 0 60px -12px rgba(191,230,0,.42);text-align:left}
+.find-cards b{font-size:19px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.find-cards span{font-size:16px;color:#C3CAA9}
+.find-cards em{margin-top:14px;font-style:normal;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.035em;color:#D9F84A;font-variant-numeric:tabular-nums}
+.find-foot{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:28px}
+.find-done{padding:14px 22px;border-radius:14px;background:#0B0C09;font-size:18px;font-weight:500;color:var(--ink);text-align:center;text-wrap:balance}
+.find-note{margin-top:14px;padding:4px 14px;border-radius:10px;background:rgba(11,12,9,.86);font-size:16px;color:var(--t2);text-align:center;text-wrap:balance}
+.find[data-step="4"] :is(.find-a,.find-foot,.find-note){animation:find-in .55s cubic-bezier(.22,1,.36,1) backwards}
+.find[data-step="4"] .find-a{animation-delay:.16s}
+.find[data-step="4"] .find-foot{animation-delay:.75s}
+.find[data-step="4"] .find-note{animation-delay:.95s}
+@keyframes find-in{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:760px){
+ .find{margin-top:22px}
+ .find-tabs{gap:0;justify-content:space-between;max-width:420px;margin:0 auto}
+ .find-tabs button{font-size:15px;padding:0 11px;min-height:44px}
+ .find-stage{height:640px;margin-top:10px}
+ .find-ask{top:8px}
+ .find-stage canvas{-webkit-mask-image:linear-gradient(transparent 26%,#000 58%,#000 90%,transparent);mask-image:linear-gradient(transparent 26%,#000 58%,#000 90%,transparent)}
+ .find-q{padding:12px 18px;font-size:18px}
+ .find-count,.find-ans{top:136px}
+ .find-a{font-size:19px;max-width:20em}
+ .find-a svg{width:26px;height:26px}
+ .find-cards,.find-cards[data-n="2"]{width:100%;max-width:440px;grid-template-columns:1fr;gap:10px;margin-top:18px}
+ .find-cards li{grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding:13px 16px;border-radius:14px}
+ .find-cards b{font-size:17px}.find-cards span{grid-row:2;font-size:15px}
+ .find-cards em{grid-area:1/2/3/3;margin:0;font-size:22px}
+ .find-foot{margin-top:18px}.find-act{width:100%}.find-note{font-size:15px;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.find *{animation:none!important;transition:none!important}}

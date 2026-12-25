@@ -35,7 +35,8 @@ export function GET() {
     "",
     "## Contact and profiles",
     "",
-    `- [Contact section](${SITE_URL}/#contact)`,
+    `- [Book a call about an MCP App or MCP server](${SITE_URL})`,
+    `- [About, services and contact](${absoluteUrl("/hire")})`,
     ...SAME_AS.map((url) => `- ${url}`),
     "",
   ];

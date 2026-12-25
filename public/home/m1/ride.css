@@ -1,0 +1,72 @@
+/* The plug ride (ride.js). Without scripts it is a plain list of the four stops. */
+.ride-stops{list-style:none;margin:32px 0 0;padding:0 28px;display:grid;gap:28px}
+.ride-stops h3{font-size:clamp(26px,2.5vw,36px);line-height:1.08;margin-bottom:10px}
+.ride-stops h3 small{display:block;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--accent);margin-bottom:4px}
+.ride-stops h3{text-wrap:balance}
+.ride-stops p{color:var(--t2);font-size:17px;line-height:1.5;text-wrap:balance}
+.ride-svg,.ride-plug,.ride-box,.ride-tag,.ride-dot,.ride-nav{display:none}
+
+.ride.on .ride-svg,.ride.on .ride-plug,.ride.on .ride-tag,.ride.on .ride-dot{display:block}
+.ride.on .ride-view{position:relative;height:364px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ride-view::-webkit-scrollbar{display:none}
+.ride-view:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.ride.on .ride-world{position:relative;height:100%}
+.ride-svg{position:absolute;left:0;top:0;overflow:visible}
+.ride-svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ride-svg .rest{stroke:#33382A;stroke-width:3}
+.ride-svg .halo{stroke:rgba(191,230,0,.16);stroke-width:14}
+.ride-svg .line{stroke:var(--accent);stroke-width:4}
+.ride-dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--bg);border:3px solid #4A5130;transition:border-color .3s,box-shadow .3s}
+.ride-dot.lit{border-color:var(--accent);box-shadow:0 0 0 6px rgba(191,230,0,.14)}
+.ride-plug{position:absolute;left:0;top:0;z-index:1;max-width:none;height:auto;transform-origin:40.3% 80.5%;pointer-events:none;will-change:transform}
+.ride-tag{position:absolute;font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* the socket: a light wall plate that holds the two apps, and hides the prongs once the plug is in */
+.ride.on .ride-box{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;gap:calc(var(--b)*.1);border-radius:calc(var(--b)*.24);background:linear-gradient(160deg,#5B6050,#3A3E32);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 14px rgba(0,0,0,.3),0 24px 50px -24px #000;transition:background-color .4s,box-shadow .5s}
+.ride-box::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#FFFFFF,#DDE3CC);box-shadow:inset 12px 0 16px -12px rgba(40,52,0,.55),inset 0 -5px 12px rgba(80,96,30,.28);opacity:0;transition:opacity .35s}
+.ride-box::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.ride-box span{position:relative;display:grid;place-items:center;width:calc(var(--b)*.56);height:calc(var(--b)*.56);border-radius:calc(var(--b)*.145);background:#262A20;color:#7C836E;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:background-color .35s,color .35s,transform .6s var(--ease-out)}
+.ride-box span svg{width:62%;height:62%;fill:currentColor}
+.ride.plugged .ride-box{box-shadow:0 0 90px -6px rgba(191,230,0,.6),0 24px 50px -24px #000}
+.ride.plugged .ride-box::before{opacity:1}
+.ride.plugged .ride-box .app-c{background:#D97757;color:#fff}
+.ride.plugged .ride-box .app-g{background:#0B0C09;color:#fff;transition-delay:.12s}
+.ride.plugged .ride-box span{animation:app-on .6s var(--ease-out)}
+.ride.plugged .ride-box .app-g{animation-delay:.12s}
+.ride.plugged .ride-box::after{animation:ride-in .9s var(--ease-out)}
+@keyframes app-on{35%{transform:scale(1.12)}}
+@keyframes ride-in{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.2)}}
+
+/* after launch: the line climbs, and more customers stand under it */
+.ride-svg .area{fill:url(#grow)}
+.ride-svg .crowd path{fill:#2A2E21;transition:fill .35s}
+.ride-svg .crowd .lit path{fill:#86A104}
+.ride-svg .tip{fill:#33382A;transition:fill .25s}
+.ride-svg .tip.lit{fill:var(--accent)}
+
+.ride.on .ride-stops{margin:0;padding:0;display:block}
+.ride.on .ride-stops li{position:absolute;width:min(310px,74vw);transform:translate(-50%,0);text-align:center;opacity:.5;transition:opacity .4s;scroll-snap-align:center}
+.ride.on .ride-stops li.up{transform:translate(-50%,-100%)}
+.ride.on .ride-stops li:first-child{transform:none;text-align:left;scroll-snap-align:start;scroll-margin-left:100px}
+.ride.on .ride-stops li.lit{opacity:1}
+.ride.on .ride-stops li:last-child{width:min(400px,84vw)}
+
+/* stays in place while the page scrolls past it */
+#offer:has(.ride.pinned){padding-top:0}
+.ride.pinned .ride-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:clamp(88px,11vh,116px) 0 clamp(20px,4vh,44px)}
+.ride-pin>.wrap{width:100%}
+.ride.pinned .ride-view{flex:1;min-height:0;height:auto;margin-top:clamp(12px,3vh,34px);overflow-x:clip;overflow-y:visible;scroll-snap-type:none}
+.ride.pinned .ride-world{will-change:transform}
+
+.ride.pinned.tight .head .sub{display:none}
+.ride.pinned.tight .head h2{font-size:clamp(28px,5.4vh,40px)}
+/* phones: no menu on top, and the booking bar at the bottom needs its own room */
+@media (max-width:700px){.ride.pinned .ride-pin{padding:26px 0 100px}.ride.pinned .ride-view{margin-top:14px}}
+
+/* motion turned off: swipe, or tap a day */
+.ride.on:not(.pinned) .ride-view{margin-top:-14px;padding-top:40px;height:404px} /* the space on top keeps the glow from being cut */
+.ride.on:not(.pinned) .ride-nav{display:flex;gap:4px;width:max-content;max-width:calc(100% - 40px);margin:18px auto 0;padding:4px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.ride-nav button{appearance:none;border:0;background:none;color:var(--t2);font:500 14.5px var(--sans);min-height:44px;padding:0 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .25s,background-color .25s}
+.ride-nav button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.ride-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:700px){.ride-stops p{font-size:16px}}

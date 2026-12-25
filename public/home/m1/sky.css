@@ -1,0 +1,25 @@
+/* First screen: lime-lit clouds from the top. The picture shows at once; sky.js then makes it drift. */
+.hero.hc{background:linear-gradient(var(--bg) 60%,#050604 98%);border-bottom:0;isolation:isolate}
+.sky{position:absolute;z-index:-1;inset:0 0 auto;height:min(100%,1080px);overflow:hidden;pointer-events:none}
+.sky img,.sky canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sky canvas{opacity:0;transition:opacity 1.2s}
+.sky.moving canvas{opacity:1}
+/* keeps the words easy to read where they cross a cloud, and ends the sky softly */
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 32% at 50% 30%,rgba(11,12,9,.66),transparent),linear-gradient(transparent 62%,#050604 98%)}
+.hero.hc h1{font-size:clamp(39px,min(6.3vw,10.4vh),94px);line-height:.98;letter-spacing:-.052em}
+.hero.hc .wrap{max-width:1240px}
+/* the menu floats over the sky, so the clouds start at the very top of the page */
+@media (min-width:701px){
+ .top.cap{position:fixed;left:0;right:0;top:0}
+ .hero.hc{padding-top:clamp(116px,17.5vh,172px)}
+}
+.hero.hc h1 .g{color:var(--accent);padding-bottom:.08em}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ .hero.hc h1 .g{background:linear-gradient(180deg,#F3FFB8 8%,#D3F53C 46%,var(--accent) 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
+.hero .show{background:rgba(17,19,12,.84);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(226,247,150,.16),inset 0 1px 0 rgba(238,255,180,.3),0 50px 110px -40px #000}
+@media (max-width:700px){
+ .sky{height:min(100%,760px)}
+ .sky::after{background:linear-gradient(rgba(11,12,9,.1),rgba(11,12,9,.5) 34%,transparent 60%),linear-gradient(transparent 55%,#050604 98%)}
+ .hero.hc h1{font-size:clamp(38px,12vw,54px);line-height:1}
+}
