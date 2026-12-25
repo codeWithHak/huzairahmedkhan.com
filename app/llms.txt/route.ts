@@ -12,7 +12,7 @@ export function GET() {
   const lines = [
     "# Huzair Ahmed Khan",
     "",
-    "> Agentic AI developer. I build autonomous AI agents, RAG systems, and AI automation that reason, plan, and execute workflows for businesses.",
+    "> Agentic AI developer. I build MCP servers and MCP Apps for Claude and ChatGPT, autonomous AI agents, RAG systems, and AI automation that reason, plan, and execute workflows for businesses.",
     "",
     `Website: ${SITE_URL}`,
     "",
@@ -28,7 +28,8 @@ export function GET() {
     "",
     "## Contact and profiles",
     "",
-    `- [Contact section](${SITE_URL}/#contact)`,
+    `- [Book a call about an MCP App or MCP server](${SITE_URL})`,
+    `- [About, services and contact](${absoluteUrl("/hire")})`,
     ...SAME_AS.map((url) => `- ${url}`),
     "",
   ];

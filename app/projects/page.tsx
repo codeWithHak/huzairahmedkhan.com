@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       <section className="relative w-full px-6 py-24 md:px-12">
         <div className="mx-auto max-w-6xl">
           <Link
-            href="/"
+            href="/hire"
             className="group mb-12 inline-flex items-center gap-2 text-sm font-medium text-[#BFE600] font-[family-name:var(--font-mono)] transition-colors hover:text-[#d4f520]"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />

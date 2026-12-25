@@ -67,22 +67,48 @@ const person = {
   sameAs: SAME_AS,
 };
 
+const website = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: SITE_URL,
+  name: "Huzair Ahmed Khan",
+  inLanguage: "en",
+  publisher: { "@id": PERSON_ID },
+};
+
+// The homepage: the MCP App offer (content/home.html).
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      website,
+      person,
       {
-        "@type": "WebSite",
-        "@id": WEBSITE_ID,
+        "@type": "Service",
+        "@id": `${SITE_URL}/#mcp-app`,
+        name: "MCP App development",
+        serviceType: "MCP server and MCP App development",
+        description:
+          "An MCP App that puts your product inside Claude and ChatGPT, with sign-in as the user, approvals before anything is written, and an audit log.",
+        provider: { "@id": PERSON_ID },
+        audience: { "@type": "BusinessAudience", name: "Software companies with an API" },
+        areaServed: "Worldwide",
         url: SITE_URL,
-        name: "Huzair Ahmed Khan",
-        inLanguage: "en",
-        publisher: { "@id": PERSON_ID },
       },
+    ],
+  };
+}
+
+// /hire: the profile page.
+export function hireJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website,
       {
         "@type": "ProfilePage",
-        "@id": `${SITE_URL}/#profilepage`,
-        url: SITE_URL,
+        "@id": `${absoluteUrl("/hire")}#profilepage`,
+        url: absoluteUrl("/hire"),
         name: "Huzair Ahmed Khan | Agentic AI Developer",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
@@ -90,13 +116,13 @@ export function homeJsonLd() {
       person,
       ...SERVICES.map((service, i) => ({
         "@type": "Service",
-        "@id": `${SITE_URL}/#service-${i + 1}`,
+        "@id": `${absoluteUrl("/hire")}#service-${i + 1}`,
         name: service.name,
         description: service.description,
         serviceType: service.name,
         provider: { "@id": PERSON_ID },
         areaServed: "Worldwide",
-        url: `${SITE_URL}/#services`,
+        url: `${absoluteUrl("/hire")}#services`,
       })),
     ],
   };
