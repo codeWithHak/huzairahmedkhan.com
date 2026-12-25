@@ -1,6 +1,6 @@
 // JSON-LD for search engines and AI answer engines.
 // Everything here must match what the page visibly says (Google's structured data rule).
-import { STARTING_PRICE } from "@/lib/home/content";
+import { MCP_SERVER_PRICE_FROM } from "@/lib/mcp-content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import type { Project } from "@/lib/projects";
 
@@ -80,7 +80,7 @@ const website = {
   publisher: { "@id": PERSON_ID },
 };
 
-// The homepage: the MCP App offer (app/page.tsx).
+// The homepage: the MCP App offer (content/home.html).
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -101,7 +101,7 @@ export function homeJsonLd() {
         offers: {
           "@type": "Offer",
           name: "MCP server",
-          priceSpecification: { "@type": "PriceSpecification", minPrice: STARTING_PRICE, priceCurrency: "USD" },
+          priceSpecification: { "@type": "PriceSpecification", minPrice: MCP_SERVER_PRICE_FROM, priceCurrency: "USD" },
         },
       },
     ],

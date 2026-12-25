@@ -29,6 +29,7 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
           { key: "X-XSS-Protection", value: "1; mode=block" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
@@ -36,12 +37,6 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=()",
           },
         ],
-      },
-      {
-        // No page may be framed, except the live app's screen, which sends its own
-        // rule (frame-ancestors 'self' in app/mcp-view/route.ts).
-        source: "/((?!mcp-view$).*)",
-        headers: [{ key: "X-Frame-Options", value: "DENY" }],
       },
     ];
   },

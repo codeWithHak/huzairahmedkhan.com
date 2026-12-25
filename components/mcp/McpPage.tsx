@@ -11,7 +11,7 @@ import {
   type Faq,
   type ServicePage,
 } from "@/lib/mcp-content";
-import { BOOKING_URL } from "@/lib/home/content";
+import { BOOKING_URL } from "@/lib/site";
 
 // Server components only. The copy has to be in the HTML, because several AI
 // crawlers do not run JavaScript.

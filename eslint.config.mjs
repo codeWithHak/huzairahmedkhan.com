@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The prebuilt animation bundle
+    "public/home/m1/beam.js",
   ]),
 ]);
 
