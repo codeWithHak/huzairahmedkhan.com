@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowUp, Check, ChevronDown, CornerDownRight } from "lucide-react";
 import { ADD_TO_CLAUDE_URL, OFFER } from "@/lib/home/content";
-import { DEMO, KINDS, type Kind } from "@/lib/home/demo-data";
+import { DEMO, KINDS, leftLine, type Kind } from "@/lib/home/demo-data";
 import { MAX_NAME, useHome } from "./store";
 import { LiveApp, MAIN_TOOL, triedPhrase, type AppEvent } from "./hero/bridge";
 import { Elapsed } from "./hero/Elapsed";
@@ -26,6 +26,10 @@ const COULD_NOT_LOAD = "The live app couldn\u2019t load, so there is no answer t
 const EASE = [0.22, 1, 0.36, 1] as const;
 const article = (label: string) => (/^[aeiou]/i.test(label) ? "an" : "a");
 
+/** The record a tool call is about. */
+const recordId = (e: AppEvent) =>
+  (e.payload as { params?: { arguments?: { id?: string } } })?.params?.arguments?.id ?? "";
+
 export function Hero() {
   const { name, product, named, linkedName, setName, kind, setKind, addTried, bookingHref } = useHome();
   const reduce = useReducedMotion();
@@ -39,6 +43,8 @@ export function Hero() {
   const [log, setLog] = useState<AppEvent[]>([]);
   const [total, setTotal] = useState(0);
   const [expired, setExpired] = useState(false);
+  // Records the visitor approved in this run of the app.
+  const [approved, setApproved] = useState<string[]>([]);
   const [showLog, setShowLog] = useState(false);
   const [fly, setFly] = useState<Fly | null>(null);
   const [landed, setLanded] = useState(0);
@@ -60,6 +66,7 @@ export function Hero() {
   const seq = useRef(0);
   const stepRef = useRef(DONE);
   const recovering = useRef(false);
+  const approving = useRef("");
   // What callbacks fired later should see.
   const latest = useRef({ kind, product, expired, question: DEMO[kind].question });
   useEffect(() => {
@@ -106,6 +113,7 @@ export function Hero() {
       clearTimers();
       setAuto(false);
       setActs([]);
+      setApproved([]);
       setExpired(false);
       setFailed(false);
       setFly(null);
@@ -234,6 +242,10 @@ export function Hero() {
         }
         if (e.ok && e.dir === "from-server") return;
       }
+      if (e.tool === "approve_action") {
+        if (e.dir === "to-server") approving.current = recordId(e);
+        else if (e.ok && approving.current) setApproved((a) => [...a, approving.current]);
+      }
       // The app also says approvals out loud as a chat message; the server's own line already covers it.
       if (!e.summary || e.dir === "from-app") return;
       setActs((a) => [...a, { id, text: e.summary }]);
@@ -304,15 +316,15 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-head">
           <h1 id="hero-h">
-            <span>Your users ask Claude and ChatGPT.</span> <span className="lime">I make {linkedName ?? "your product"} answer.</span>
+            <span>Your users ask Claude and ChatGPT.</span> <span className={`lime${linkedName && linkedName.length > 18 ? " is-long" : ""}`}>I make {linkedName ?? "your product"} answer.</span>
           </h1>
         </div>
 
         <div className="hero-grid">
           <div className="hero-left">
             <p className="hero-sub">
-              I&rsquo;m Huzair Ahmed Khan, an MCP server and MCP Apps developer. I built the working app on this
-              page. Type your product&rsquo;s name to see it as yours.
+              I&rsquo;m Huzair Ahmed Khan, an MCP server and MCP Apps developer. I put products like yours inside
+              Claude and ChatGPT. Type your product&rsquo;s name and try it.
             </p>
 
             <form className={`hero-comp${fly ? " is-flying" : ""}`} onSubmit={submit}>
@@ -322,6 +334,7 @@ export function Hero() {
               <div className="hero-comp-field">
                 <input
                   id="hero-name"
+                  name="for"
                   ref={inputRef}
                   className="hero-comp-input"
                   value={name}
@@ -356,6 +369,7 @@ export function Hero() {
                     </span>
                     <select
                       className="hero-kind-select"
+                      name="type"
                       aria-label="Product type"
                       value={kind}
                       onChange={(e) => pickKind(e.target.value as Kind)}
@@ -380,7 +394,7 @@ export function Hero() {
                 Book a free 30-minute call
               </a>
               <p>
-                I build {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
+                You leave the call with the first tools I&rsquo;d build, dates and a fixed price. I build {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
               </p>
             </div>
 
@@ -403,7 +417,7 @@ export function Hero() {
                   {showLog ? "Hide the MCP messages" : "See the MCP messages"}
                 </button>
                 <a className="hero-link" href={ADD_TO_CLAUDE_URL} target="_blank" rel="noopener">
-                  Add it to your own Claude
+                  Add this demo to your own Claude
                 </a>
               </div>
               <div id="hero-log" className="hero-log" hidden={!showLog}>
@@ -465,8 +479,14 @@ export function Hero() {
                 />
               </div>
 
+              <div className="hero-tail">
               {failed ? (
                 <p className="hero-a is-failed">{COULD_NOT_LOAD}</p>
+              ) : approved.length ? (
+                <p className="hero-a is-done" key={approved.length}>
+                  <span className="vh">The assistant replies: </span>
+                  Approved. {leftLine(kind, approved)}
+                </p>
               ) : show(DONE) ? (
                 <p className="hero-a">
                   <span className="vh">The assistant replies: </span>
@@ -482,7 +502,15 @@ export function Hero() {
                 </p>
               )}
 
-              <div className="hero-acts" role="log" aria-label="What you did in the app">
+              {approved.length && !failed ? (
+                <div className="hero-next">
+                  <p>Your users could do this in {named ? product : "your product"}, without leaving the chat.</p>
+                  <a className="btn" href={bookingHref} target="_blank" rel="noopener">
+                    Book a free 30-minute call
+                  </a>
+                </div>
+              ) : null}
+              <div className="hero-acts" role="log" aria-label="What you did in the app" hidden={approved.length > 0 && !failed}>
                 {last ? (
                   <>
                     <p className={`hero-act${last.note ? " is-note" : ""}`} key={last.id}>
@@ -499,9 +527,10 @@ export function Hero() {
                 ) : failed ? null : (
                   <p className="hero-act is-hint">
                     <CornerDownRight size={15} strokeWidth={2} aria-hidden="true" />
-                    <span>Use the app. What you do is written back to the chat here.</span>
+                    <span>Open a {demo.noun.one}. What you do in the app shows up here.</span>
                   </p>
                 )}
+              </div>
               </div>
             </div>
             <p className="vh" aria-live="polite">

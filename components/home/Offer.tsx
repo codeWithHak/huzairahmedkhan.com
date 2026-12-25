@@ -47,7 +47,7 @@ function runs(from: number, to: number, workingOnly: boolean): Seg[] {
 }
 
 export function Offer() {
-  const { product, start, setStart, options, bookingHref } = useHome();
+  const { product, start, startPicked, setStart, options, bookingHref } = useHome();
   const [hot, setHot] = useState<Key | null>(null);
   const ready = !!start && options.length > 0;
 
@@ -254,7 +254,7 @@ export function Offer() {
               I need three things from you: {lower(OFFER.needs[0])}, {lower(OFFER.needs[1])} and {lower(OFFER.needs[2])}.
             </p>
             <a className="btn" href={bookingHref} target="_blank" rel="noopener">
-              Book a free 30-minute call
+              {startPicked && start ? `Book a call to start ${monthDay(start)}` : "Book a free 30-minute call"}
             </a>
             <p className="offer-cap">
               {OFFER.price} {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.

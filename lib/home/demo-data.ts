@@ -855,5 +855,17 @@ export const totalParts = (kind: Kind): [figure: string, rest: string] => {
   return [`${total.prefix}${sum.toLocaleString("en-US")}`, sum === 1 ? total.one : total.suffix];
 };
 
+const COUNT = ["No", "One", "Two", "Three", "Four", "Five"];
+
+/** What is left after some records were approved: "Four deals are left, $85,300 in total." */
+export const leftLine = (kind: Kind, approved: string[]) => {
+  const { records, total, noun } = DEMO[kind];
+  const left = records.filter((r) => !approved.includes(r.id));
+  if (!left.length) return `That was the last ${noun.one}.`;
+  const sum = left.reduce((n, r) => n + r.amount, 0);
+  const one = left.length === 1;
+  return `${COUNT[left.length]} ${one ? noun.one : noun.many} ${one ? "is" : "are"} left, ${total.prefix}${sum.toLocaleString("en-US")}${sum === 1 ? total.one : total.suffix}.`;
+};
+
 /** "$133,500 in total" */
 export const totalLine = (kind: Kind) => totalParts(kind).join("");

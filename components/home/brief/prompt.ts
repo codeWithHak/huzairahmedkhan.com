@@ -1,6 +1,6 @@
 // The visitor's brief, written as a prompt they can paste into their own assistant.
 export function briefPrompt(o: { named: boolean; product: string; label: string; brief: string[] }): string {
-  const who = o.named ? `I work on ${o.product}, a ${o.label} product.` : `I work on a ${o.label} product.`;
+  const who = o.named ? `I work on ${o.product}. Product type: ${o.label}.` : `I work on a software product. Type: ${o.label}.`;
   const it = o.named ? o.product : "our product";
   return [
     who,
@@ -16,6 +16,6 @@ export function briefPrompt(o: { named: boolean; product: string; label: string;
     "4. What should the user see in the conversation for each: a table, a chart or a form?",
     "5. What do we need to decide about sign-in and permissions, so each user only sees their own data?",
     "",
-    "Ask me about the product first if you need to. Then answer in plain language.",
+    "Ask me questions about the product first. Then answer in plain words.",
   ].join("\n");
 }

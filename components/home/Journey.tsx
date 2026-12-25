@@ -15,9 +15,12 @@ const STEPS = 3;
 // Each step covers one or two places of the drawing. A step with two plays the second by itself.
 const FIRST = [0, 2, 3];
 const LAST = [1, 2, 4];
-const BEAT = [900, 0, 550];
-// Scroll progress 0..1 maps to LEAD..STEPS, so the first step is already there when the drawing pins.
-const LEAD = 0.45;
+const BEAT = [900, 0, 150];
+// Where in the scroll each step starts and ends. The last one gets half: it has the most to show.
+const FROM = [0, 0.2, 0.5];
+const TO = [0.2, 0.5, 1];
+// Where a step button scrolls to.
+const STOP = [0.08, 0.34, 0.72];
 const HOLD = 0.08;
 
 export function Journey() {
@@ -27,6 +30,8 @@ export function Journey() {
   const [place, setPlace] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [seen, setSeen] = useState(false);
+  // The frame is about to let go: show the finished drawing.
+  const [rest, setRest] = useState(false);
   const [said, setSaid] = useState("");
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -53,9 +58,10 @@ export function Journey() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setPlace(FIRST[step]);
     if (FIRST[step] === LAST[step]) return;
+    if (rest) return setPlace(LAST[step]);
     const t = window.setTimeout(() => setPlace(LAST[step]), BEAT[step]);
     return () => window.clearTimeout(t);
-  }, [step, pinned, seen]);
+  }, [step, pinned, seen, rest]);
 
   const span = useCallback(() => {
     const t = track.current;
@@ -73,7 +79,10 @@ export function Journey() {
       raf = 0;
       const s = span();
       if (!s) return;
-      const at = LEAD + Math.min(1, Math.max(0, -s.top / s.total)) * (STEPS - LEAD);
+      const p = Math.min(1, Math.max(0, -s.top / s.total));
+      const i = p < TO[0] ? 0 : p < TO[1] ? 1 : 2;
+      const at = i + (p - FROM[i]) / (TO[i] - FROM[i]);
+      setRest(p > 0.96);
       setStep((cur) => {
         if (at >= cur + 1 + HOLD) return Math.min(STEPS - 1, Math.floor(at - HOLD));
         if (at < cur - HOLD) return Math.max(0, Math.floor(at + HOLD));
@@ -99,8 +108,7 @@ export function Journey() {
       const s = span();
       if (!s) return;
       const n = Math.min(STEPS - 1, Math.max(0, i));
-      const p = (n + 0.5 - LEAD) / (STEPS - LEAD);
-      window.scrollTo({ top: window.scrollY + s.top + Math.max(0, p) * s.total, behavior: "smooth" });
+      window.scrollTo({ top: window.scrollY + s.top + STOP[n] * s.total, behavior: "smooth" });
       setSaid(`Step ${n + 1} of ${STEPS}. ${story.steps[n].title}. ${story.steps[n].body}`);
     },
     [span, story],
@@ -128,7 +136,7 @@ export function Journey() {
       </div>
 
       <div className="jr-track" ref={track}>
-        <div className="jr-frame" ref={frame}>
+        <div className="jr-frame" ref={frame} data-rest={rest ? "" : undefined}>
           <div className="jr-in">
             <div className="jr-vis">
               <Diagram

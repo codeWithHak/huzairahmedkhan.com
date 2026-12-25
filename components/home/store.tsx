@@ -9,11 +9,13 @@ import { fmtLong, plan, startOptions } from "@/lib/home/dates";
 
 export const MAX_NAME = 24;
 export const MAX_ASK = 140;
-const cleanAsk = (s: string) => s.replace(/\s+/g, " ").replace(/^ /, "").slice(0, MAX_ASK);
+const cleanAsk = (s: string) => cut(s.replace(/\s+/g, " ").replace(/^ /, ""), MAX_ASK);
 const MAX_NOTES = 1000;
-export const cleanName = (s: string) => s.replace(/[^\p{L}\p{M}\p{N} .&'+-]/gu, "").slice(0, MAX_NAME);
+/** Cuts to a length without leaving half of a two-part character, which would break the booking link. */
+const cut = (s: string, max: number) => s.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+export const cleanName = (s: string) => cut(s.replace(/[^\p{L}\p{M}\p{N} .&'+-]/gu, ""), MAX_NAME);
 
-type Saved = { name: string; kind: Kind; start: string | null; tried: string[]; ask?: string };
+type Saved = { name: string; kind: Kind; start: string | null; tried: string[]; ask?: string; link?: string };
 
 type Home = {
   /** Raw typed text, may be empty. */
@@ -66,9 +68,11 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const opts = startOptions();
     let picked: Date | null = null;
+    let seenLink = "";
     try {
       const s = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Saved | null;
       if (s) {
+        seenLink = s.link ?? "";
         setNameRaw(cleanName(s.name ?? ""));
         if (KINDS.some((k) => k.id === s.kind)) setKind(s.kind);
         if (typeof s.ask === "string") setAskRaw(cleanAsk(s.ask));
@@ -77,7 +81,8 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
       }
     } catch {}
     // A shared link such as /?for=Acme&type=helpdesk opens the page about that product.
-    const link = new URLSearchParams(window.location.search);
+    // After that their own edits win, also on a reload.
+    const link = new URLSearchParams(window.location.search === seenLink ? "" : window.location.search);
     const from = cleanName(link.get("for") ?? "").trim();
     if (from) {
       setNameRaw(from);
@@ -85,6 +90,9 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     }
     const type = KINDS.find((k) => k.id === link.get("type"));
     if (type) setKind(type.id);
+    // What they typed before this script had loaded.
+    const early = document.querySelector<HTMLInputElement>("#hero-name")?.value;
+    if (early) setNameRaw(cleanName(early));
     setOptions(opts);
     setStartRaw(picked ?? opts[0]);
     setPicked(!!picked);
@@ -95,7 +103,7 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      const s: Saved = { name, kind, ask, tried, start: startPicked && start ? start.toDateString() : null };
+      const s: Saved = { name, kind, ask, tried, start: startPicked && start ? start.toDateString() : null, link: window.location.search };
       sessionStorage.setItem(KEY, JSON.stringify(s));
     } catch {}
   }, [ready, name, kind, ask, tried, start, startPicked]);
@@ -120,11 +128,11 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
       ...(ask.trim() ? [`First question: ${ask.trim()}`] : []),
       ...(tried.length ? [`Tried on the page: ${tried.join(", ")}`] : []),
       ...(start && startPicked
-        ? [`Preferred start: ${fmtLong(start)}, MCP server live by ${fmtLong(plan(start).live)}`]
+        ? [`Preferred start: ${fmtLong(start)}. MCP server live by ${fmtLong(plan(start).live)}`]
         : []),
     ];
     const said = !!ask.trim();
-    const notes = brief.join("\n").slice(0, MAX_NOTES);
+    const notes = cut(brief.join("\n"), MAX_NOTES);
     const params = new URLSearchParams({ notes });
     // Send the brief only when it says something about them.
     const bookingHref =

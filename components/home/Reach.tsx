@@ -169,7 +169,7 @@ export function Reach() {
                 I can&apos;t see inside {p}, so I can&apos;t answer that. Export the {demo.noun.many}, paste them in, and I&apos;ll
                 go through them with you.
               </p>
-              <p className="rc-act">The answer stays inside {p}.</p>
+              <p className="rc-act">The assistant can&apos;t reach {p}, so your user gets no answer.</p>
             </div>
             <div className="rc-side rc-yes">
               <p className="rc-tag">With your MCP App</p>
@@ -190,7 +190,7 @@ export function Reach() {
               </p>
               <p className="rc-say">{demo.answer(product)}</p>
               <p className="rc-act">
-                It opens on {p === product ? `${product}’s` : "your"} own screen. One click to {demo.action.label.toLowerCase()}.
+                The answer opens on {p === product ? `${product}’s` : "your"} own screen. Your user can {demo.action.label.toLowerCase()} in one click.
               </p>
             </div>
           </div>

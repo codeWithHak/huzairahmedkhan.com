@@ -514,7 +514,7 @@ const JS = `
     drawPane(true); focus($("main"));
     say(data.action.busy);
     callTool("draft_action", { kind: kind, id: r.id }).then(function (s) {
-      m.busy = false; m.draft = s.draft; m.text = s.draft.body; m.did = s.did; m.step = "draft";
+      m.busy = false; m.draft = s.draft; m.text = s.draft.body; m.did = s.did; m.step = "draft"; m.readyAt = Date.now();
       if (here()) { redraw(); say(data.action.title + " ready. You can edit it."); }
     }, function () {
       m.busy = false; m.error = true;
@@ -523,6 +523,8 @@ const JS = `
   }
   function approve(r) {
     var m = mem(r.id), here = guard(r), k = kind, area = $("pane").querySelector("textarea");
+    // The Approve button lands where Draft was. The second half of a double tap must not approve an unread draft.
+    if (Date.now() - m.readyAt < 700) return;
     if (!m.text.trim()) { focus(area); say("Write something first."); return; }
     m.busy = true; m.error = false;
     var edited = m.text !== m.draft.body;

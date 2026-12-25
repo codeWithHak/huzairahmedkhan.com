@@ -1,6 +1,6 @@
 /* Footer. On phones the bottom padding leaves room for the booking bar. */
 .hz .foot { border-top: 1px solid var(--line); padding-block: 44px calc(60px + env(safe-area-inset-bottom, 0px) + 28px); font-size: 16px; color: var(--ink-2); }
-.hz .foot-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 36px 20px; }
+.hz .foot-in { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 36px 16px; }
 .hz .foot-who { grid-column: 1 / -1; display: grid; justify-items: start; align-content: start; gap: 4px; }
 .hz .foot-name { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
 .hz .foot-book { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--ink); font-weight: 600; text-underline-offset: 5px; }

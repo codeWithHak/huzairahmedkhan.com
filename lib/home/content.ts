@@ -50,11 +50,11 @@ export const OFFER = {
   screens: "This date is for the MCP server. Your own screens get their date on the call.",
   included: [
     ["6 to 8 tools", "Built for the questions your users ask most."],
-    ["Sign-in as the user", "Each person sees only what your server lets them see."],
+    ["Each user signs in as themselves", "They see only what your server lets them see."],
     ["Drafts wait for approval", "A change is drafted first. A person approves it."],
     ["An audit log", "Every change is logged."],
     ["It runs in your cloud", "The code and the IP are yours from day one."],
-    ["Setup steps for your users", "Written so they can follow them alone."],
+    ["Setup steps for your users", "Written so they can follow them without help."],
     ["Two weeks of fixes", "If something I built breaks, I fix it."],
   ],
   milestones: [
@@ -88,7 +88,7 @@ export const PROOF = {
     client: "Johnny & Jugnu, a restaurant chain",
     body: "Department heads tell Claude what needs doing. It becomes a tracked plan with an owner and a deadline.",
     build:
-      "I built it alone: nine tools, Microsoft sign-in, access by role, and nothing saved until the person approves it. It's covered by 2,624 automated tests.",
+      "I built it alone: nine tools, Microsoft sign-in, access by role, and an approval step before any change. It's covered by 2,624 automated tests.",
     screens: "JJ Brain answers in text. The app at the top of this page shows the kind of screens I build.",
   },
   // Bars are drawn to scale from these numbers.

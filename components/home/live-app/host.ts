@@ -99,7 +99,7 @@ export function createHost(o: HostOptions) {
       const message: Rpc = { jsonrpc: "2.0", id: ++rpcId, method: "tools/call", params: { name, arguments: args } };
       emit({
         dir: "to-server", method: "tools/call", tool: name, ok: true, payload: message,
-        summary: again ? "Reconnected, and asked the server again" : "",
+        summary: again ? "Reconnected. Asking the server again." : "",
       });
       const t = performance.now();
       const base = { dir: "from-server" as const, method: "tools/call", tool: name };
@@ -123,7 +123,7 @@ export function createHost(o: HostOptions) {
         continue;
       }
       if (got.reply.error) {
-        emit({ ...base, ms: took, ok: false, payload: got.reply, summary: say ? "The server could not do that" : "" });
+        emit({ ...base, ms: took, ok: false, payload: got.reply, summary: say ? "The server refused that request. Nothing was changed." : "" });
         throw new RpcError(got.reply.error.code, got.reply.error.message);
       }
       const result = got.reply.result as ToolResult;

@@ -51,4 +51,6 @@
 @media (hover: hover) { .hz .btn.ghost:hover { background: color-mix(in srgb, currentColor 10%, transparent); } }
 .hz .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .hz *, .hz *::before, .hz *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
-html:has(.hz) { scroll-padding: 84px 0 76px; }
+/* Anchors and focus stay clear of the sticky header and, on small screens, the booking bar. */
+html:has(.hz) { scroll-padding: 12px 0 76px; }
+@media (min-width: 960px) { html:has(.hz) { scroll-padding-top: 84px; } }

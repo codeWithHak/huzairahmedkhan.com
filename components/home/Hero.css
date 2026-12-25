@@ -1,12 +1,13 @@
 /* Hero. The headline runs edge to edge. Under it: the composer, and the chat with the real MCP App.
    Phone first: headline, composer, then the chat edge to edge. From 960px two columns under the headline. */
-.hz .hero { position: relative; padding: 4px 0 0; scroll-margin-top: 64px; }
+.hz .hero { position: relative; padding: 10px 0 0; scroll-margin-top: 64px; }
 .hz .hero-head { container-type: inline-size; }
-.hz .hero h1 { font-size: clamp(32px, 10.4vw, 44px); font-size: calc(100cqi / 9.2); line-height: 0.95; letter-spacing: -0.05em; text-wrap: balance; }
+.hz .hero h1 { font-size: clamp(32px, 10.4vw, 44px); font-size: calc(100cqi / 9.2); line-height: 0.95; letter-spacing: -0.05em; text-wrap: balance; overflow-wrap: anywhere; }
 .hz .hero h1 span { display: block; }
 .hz .hero h1 .lime { padding-bottom: 0.08em; }
 
-.hz .hero-grid { display: flex; flex-direction: column; }
+/* reading-flow: on phones the keyboard follows what is seen, not the order in the HTML. */
+.hz .hero-grid { display: flex; flex-direction: column; reading-flow: flex-visual; }
 .hz .hero-left { display: contents; }
 .hz .hero-sub { order: 1; }
 .hz .hero-comp { order: 2; }
@@ -50,7 +51,7 @@
 .hz .hero-book p { margin-top: 12px; font-size: 16px; color: var(--ink-2); }
 
 /* The chat. Our own, plain: a title, a question, a tool call, the app, a reply. */
-.hz .hero-stage { margin: 20px calc(-1 * var(--gutter)) 0; padding: 14px var(--gutter) 20px; background: var(--bg-2); border-block: 1px solid var(--line); scroll-margin-top: 12px; }
+.hz .hero-stage { margin: 20px calc(-1 * var(--gutter)) 0; padding: 14px var(--gutter) 20px; background: var(--bg-2); border-block: 1px solid var(--line); }
 .hz .hero-title { display: flex; align-items: baseline; min-height: 28px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 28px; white-space: nowrap; overflow: hidden; }
 .hz .hero-title-name { display: inline-block; transform-origin: 0 60%; }
 .hz .hero-title-name.is-away { visibility: hidden; }
@@ -72,11 +73,16 @@
 .hz .hero-tool-ms { margin-left: auto; font-family: var(--font-mono), ui-monospace, monospace; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .hz .hero-app { margin-top: 12px; }
 .hz .hero-a { margin-top: 16px; max-width: 62ch; min-height: 4lh; font-size: 17px; line-height: 1.45; }
+/* The reply and what follows it share one height, so the page below never moves. */
+.hz .hero-tail { min-height: calc(28px + 4 * 1.45 * 17px + 72px); }
+.hz .hero-a.is-done { min-height: 0; animation: hero-in 0.3s var(--ease); }
+.hz .hero-next { display: grid; gap: 12px; margin-top: 10px; animation: hero-in 0.4s var(--ease) 0.25s backwards; }
+.hz .hero-next p { font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; text-wrap: pretty; }
 .hz .hero-a.is-failed { color: var(--warn); }
 .hz .hero-w { animation: hero-word 0.18s linear backwards; }
 .hz .hero-tool, .hz .hero-app, .hz .hero-a { transition: opacity 0.25s, transform 0.4s var(--ease); }
 .hz .hero-tool.is-wait { opacity: 0; transform: translateY(8px); transition: none; }
-.hz .hero-app.is-wait { opacity: 0.32; transform: translateY(10px); transition: opacity 0.2s, transform 0.2s; }
+.hz .hero-app.is-wait { opacity: 0.32; transition: opacity 0.2s; }
 .hz .hero-a.is-wait { visibility: hidden; }
 
 /* First play, without waiting for JavaScript. */
@@ -85,6 +91,7 @@
 .hz .hero-stage.is-auto .hero-app { animation: hero-in 0.5s var(--ease) 0.7s backwards; }
 
 /* What the visitor did in the app. Three lines high, always. */
+.hz .hero-acts[hidden] { display: none; }
 .hz .hero-acts { display: flex; flex-direction: column; height: 72px; margin-top: 12px; overflow: hidden; }
 .hz .hero-act { display: flex; gap: 8px; font-size: 16px; line-height: 24px; color: var(--ink-2); animation: hero-in 0.3s var(--ease) backwards; }
 .hz .hero-act.is-note { color: var(--ink); }
@@ -140,12 +147,15 @@
   .hz .hero-book p { margin-top: 0; }
   .hz .hero-stage { margin: 28px 0 0; padding: 22px 24px; border: 0; border-radius: var(--r-l); }
   .hz .hero-a { min-height: 3lh; }
+  .hz .hero-tail { min-height: calc(28px + 3 * 1.45 * 17px + 72px); }
+  .hz .hero-next { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; margin-top: 18px; }
 }
 
 @media (min-width: 960px) {
-  .hz .hero { padding-top: clamp(4px, 1.6svh, 20px); }
+  .hz .hero { padding-top: clamp(8px, 2.4svh, 32px); }
   .hz .hero h1 { font-size: 5.9vw; font-size: min(calc(100cqi / 15.95), 112px); }
   .hz .hero h1 span { white-space: nowrap; }
+  .hz .hero h1 .is-long { white-space: normal; }
   .hz .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 64px); align-items: start; margin-top: clamp(20px, 3.6svh, 40px); }
   .hz .hero-left { display: block; padding-top: 4px; }
   .hz .hero-sub { margin-top: 0; font-size: clamp(17px, 1.35vw, 20px); }
@@ -157,7 +167,9 @@
   .hz .hero-comp-row { padding: 0 10px 10px 22px; }
   .hz .hero-book { margin-top: clamp(18px, 3svh, 28px); padding-bottom: 0; }
   .hz .hero-under { margin-top: clamp(20px, 3.4svh, 32px); padding-top: clamp(14px, 2.4svh, 20px); border-top: 1px solid var(--line); }
-  .hz .hero-stage { margin-top: 0; padding: 22px 28px 24px; scroll-margin-top: 84px; }
+  .hz .hero-stage { margin-top: 0; padding: 22px 28px 24px; }
+  .hz .hero-under-btns { flex-direction: column; align-items: flex-start; }
+  .hz .hero-link { min-height: 36px; }
   .hz .hero-title { font-size: 22px; }
 }
 /* The composer stays beside the app while the chat scrolls past. */
@@ -166,10 +178,13 @@
 }
 @media (min-width: 1500px) {
   .hz .hero-stage { padding: 28px 36px; }
-  .hz .hero-q, .hz .hero-a { font-size: 19px; }
+  .hz .hero-q, .hz .hero-a, .hz .hero-next p { font-size: 19px; }
+  .hz .hero-tail { min-height: calc(28px + 3 * 1.45 * 19px + 72px); }
 }
 
-@media (scripting: none) { .hz .hero-tool-dot::before { animation: none; opacity: 0.6; } }
+@media (scripting: none) {
+  .hz .hero-comp, .hz .hero-under-btns, .hz .hero-acts { display: none; }
+  .hz .hero-tool-dot::before { animation: none; opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) {
   .hz .hero-stage *, .hz .hero-stage.is-auto * { animation-delay: 0s !important; }
   .hz .hero-comp-caret, .hz .hero-tool-dot::before { animation: none; }

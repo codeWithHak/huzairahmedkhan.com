@@ -47,4 +47,4 @@
 .hz .brief-manual { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 2px solid var(--on-lime); border-radius: var(--r-s); background: var(--ink); color: var(--on-lime); font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; }
 
 /* Without JavaScript the fields cannot be filled in, so only the promise and the booking link stay. */
-@media (scripting: none) { .hz .brief-fields, .hz .brief-plan, .hz .brief-copy { display: none; } }
+@media (scripting: none) { .hz .brief-fields, .hz .brief-plan, .hz .btn.brief-copy { display: none; } }
