@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   JJ_BRAIN,
+  MCP_COST_PAGE,
   MCP_UPDATED,
   MCP_WHATSAPP,
   SERVICE_PAGES,
   UPWORK_URL,
   type Block,
+  type Faq,
   type ServicePage,
 } from "@/lib/mcp-content";
 
@@ -77,6 +79,22 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   ));
 }
 
+function Questions({ faq }: { faq: Faq[] }) {
+  return (
+    <section className="mt-16">
+      <h2 className="mb-8 text-2xl font-bold text-white md:text-3xl">Questions people ask</h2>
+      <dl className="space-y-8">
+        {faq.map((item) => (
+          <div key={item.q}>
+            <dt className="mb-2 text-lg font-semibold text-white">{item.q}</dt>
+            <dd className="text-lg leading-relaxed text-gray-300">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 function Updated() {
   const date = new Date(`${MCP_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
@@ -116,17 +134,7 @@ export function McpServicePage({ page }: { page: ServicePage }) {
 
       <Blocks blocks={page.blocks} />
 
-      <section className="mt-16">
-        <h2 className="mb-8 text-2xl font-bold text-white md:text-3xl">Questions people ask</h2>
-        <dl className="space-y-8">
-          {page.faq.map((item) => (
-            <div key={item.q}>
-              <dt className="mb-2 text-lg font-semibold text-white">{item.q}</dt>
-              <dd className="text-lg leading-relaxed text-gray-300">{item.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <Questions faq={page.faq} />
 
       <section className="mt-16">
         <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Tell me what you want to connect</h2>
@@ -139,10 +147,44 @@ export function McpServicePage({ page }: { page: ServicePage }) {
               You can also read about{" "}
               <Link href={other.path} className="text-[#BFE600] underline underline-offset-4">
                 {other.name}
+              </Link>{" "}
+              or see{" "}
+              <Link href={MCP_COST_PAGE.path} className="text-[#BFE600] underline underline-offset-4">
+                what an MCP server costs
               </Link>
               .
             </>
           )}
+        </p>
+        <Actions />
+      </section>
+      <Updated />
+    </Shell>
+  );
+}
+
+export function McpCostPage() {
+  const page = MCP_COST_PAGE;
+  return (
+    <Shell>
+      <Headline parts={page.h1} />
+      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
+      <Actions />
+      <Blocks blocks={page.blocks} />
+      <Questions faq={page.faq} />
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Get a fixed price for yours</h2>
+        <p className="mb-8 text-lg leading-relaxed text-gray-300">
+          Send the product and one question your users should be able to ask it. You can also read about{" "}
+          {SERVICE_PAGES.map((service, i) => (
+            <span key={service.path}>
+              {i > 0 && " and "}
+              <Link href={service.path} className="text-[#BFE600] underline underline-offset-4">
+                {service.name}
+              </Link>
+            </span>
+          ))}
+          .
         </p>
         <Actions />
       </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JJ_BRAIN, MCP_UPDATED, type ServicePage } from "@/lib/mcp-content";
+import { JJ_BRAIN, MCP_COST_PAGE, MCP_UPDATED, type ServicePage } from "@/lib/mcp-content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { PERSON_ID, WEBSITE_ID, person } from "@/lib/structured-data";
 
@@ -64,6 +64,17 @@ export function serviceJsonLd(page: ServicePage) {
         provider: { "@id": PERSON_ID },
         areaServed: "Worldwide",
         url,
+        ...(page.priceFrom && {
+          offers: {
+            "@type": "Offer",
+            url,
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: page.priceFrom,
+              priceCurrency: "USD",
+            },
+          },
+        }),
       },
       {
         "@type": "FAQPage",
@@ -76,6 +87,28 @@ export function serviceJsonLd(page: ServicePage) {
       },
       person,
       breadcrumb(page.name, url),
+    ],
+  };
+}
+
+export function costJsonLd() {
+  const url = absoluteUrl(MCP_COST_PAGE.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": url,
+        headline: MCP_COST_PAGE.h1[0],
+        description: MCP_COST_PAGE.description,
+        url,
+        datePublished: MCP_UPDATED,
+        dateModified: MCP_UPDATED,
+        author: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      person,
+      breadcrumb(MCP_COST_PAGE.name, url),
     ],
   };
 }
