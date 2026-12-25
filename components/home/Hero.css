@@ -138,6 +138,7 @@
   .hz .hero-title { font-size: 18px; }
   .hz .hero-title-hint.is-named { display: none; }
 }
+@media (max-width: 359.98px) { .hz .hero-title-hint { display: none; } }
 @media (max-width: 389px) {
   .hz .hero-comp-send { margin-left: -10px; flex: 1 0 100%; }
 }
