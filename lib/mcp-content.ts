@@ -5,6 +5,8 @@
 // Facts about JJ Brain match the portfolio piece already public on Upwork.
 // Do not add a price, client or number here without Huzair's word.
 
+import { STARTING_PRICE } from "@/lib/home/content";
+
 export type Faq = { q: string; a: string };
 export type Block = { heading: string; paragraphs?: string[]; bullets?: string[]; note?: string };
 
@@ -70,7 +72,7 @@ export const MCP_SERVER_PAGE: ServicePage = {
     },
     {
       q: "How much does a custom MCP server cost?",
-      a: "I give a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A read-only server on one documented API is the smallest build.",
+      a: `My MCP servers start at $${STARTING_PRICE}. I give a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A read-only server on one documented API is the smallest build.`,
     },
     {
       q: "How long does it take to build an MCP server?",

@@ -37,6 +37,9 @@ export const REACH = {
 // Names that already work inside Claude or ChatGPT (connector directories, December 2026).
 export const ALREADY_IN = ["Salesforce", "HubSpot", "Shopify"];
 
+// For an MCP server, in US dollars. Huzair set it on December 25, 2026. An MCP App's own screens are priced on the call.
+export const STARTING_PRICE = 999;
+
 // The offer. Days are working days counted from the kickoff (day 0).
 // The 10 days are promised for the MCP server. An MCP App's own screens get their date on the call.
 export const OFFER = {
@@ -46,7 +49,7 @@ export const OFFER = {
   liveDay: 10,
   fixDays: 14, // calendar days after go-live
   needs: ["Your API docs", "A test account", "A 30-minute kickoff call"],
-  price: "Fixed price, agreed on the call before we start.",
+  price: "One fixed price, agreed on the call before we start.",
   screens: "This date is for the MCP server. Your own screens get their date on the call.",
   included: [
     ["6 to 8 tools", "Built for the questions your users ask most."],
@@ -108,6 +111,6 @@ export const FAQ = [
   { q: "Does it work in ChatGPT too?", a: "Yes. OpenAI built its Apps SDK for ChatGPT on MCP, so the same MCP App works there. The review steps differ, so we plan the ChatGPT part on the call." },
   { q: "How do you keep our customers' data safe?", a: "Each user signs in as themselves, and your server decides what they can see. Writes are drafted first and need approval. Every change is logged. The server runs in your cloud." },
   { q: "Why not build it ourselves?", a: "You can. If your team has the time, do it. If not, I build it while they stay on your roadmap, and you can try the MCP server on day 5." },
-  { q: "What does it cost?", a: "One fixed price, agreed on the call before we start. It depends on how many tools you need, whether they only read or also change data, and how many screens you want in the chat." },
+  { q: "What does it cost?", a: `An MCP server starts at $${STARTING_PRICE}. You get one fixed price on the call, before we start. It depends on how many tools you need, whether they only read or also change data, and how many screens you want in the chat.` },
   { q: "Who owns the code?", a: "You do. The code, the IP and the deployment are yours from day one." },
 ];

@@ -46,6 +46,7 @@
 .hz .offer-ask { display: grid; gap: 28px; margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--line-2); }
 .hz .offer-safe { font-size: clamp(19px, 5.75vw, 32px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; }
 .hz .offer-safe span { display: block; }
+.hz .offer-price { margin-bottom: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
 .hz .offer-needs { font-size: 17px; color: var(--ink-2); text-wrap: pretty; }
 .hz .offer-book .btn { width: 100%; margin-top: 18px; }
 .hz .offer-cap { margin-top: 14px; font-size: 14px; color: var(--ink-3); text-wrap: pretty; }

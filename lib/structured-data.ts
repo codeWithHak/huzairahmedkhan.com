@@ -1,5 +1,6 @@
 // JSON-LD for search engines and AI answer engines.
 // Everything here must match what the page visibly says (Google's structured data rule).
+import { STARTING_PRICE } from "@/lib/home/content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import type { Project } from "@/lib/projects";
 
@@ -97,6 +98,11 @@ export function homeJsonLd() {
         audience: { "@type": "BusinessAudience", name: "Software companies with an API" },
         areaServed: "Worldwide",
         url: SITE_URL,
+        offers: {
+          "@type": "Offer",
+          name: "MCP server",
+          priceSpecification: { "@type": "PriceSpecification", minPrice: STARTING_PRICE, priceCurrency: "USD" },
+        },
       },
     ],
   };

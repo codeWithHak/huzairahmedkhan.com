@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowUp, Check, ChevronDown, CornerDownRight } from "lucide-react";
-import { ADD_TO_CLAUDE_URL, OFFER } from "@/lib/home/content";
+import { ADD_TO_CLAUDE_URL, STARTING_PRICE } from "@/lib/home/content";
 import { DEMO, KINDS, leftLine, type Kind } from "@/lib/home/demo-data";
 import { MAX_NAME, useHome } from "./store";
 import { LiveApp, MAIN_TOOL, triedPhrase, type AppEvent } from "./hero/bridge";
@@ -399,7 +399,8 @@ export function Hero() {
                 Book a free 30-minute call
               </a>
               <p>
-                You leave the call with the first tools I&rsquo;d build, dates and a fixed price. I take on {OFFER.perMonth} builds a month. Next opening: {OFFER.nextOpening}.
+                MCP servers start at ${STARTING_PRICE}. You leave the call with the first tools I&rsquo;d build, dates and a
+                fixed price.
               </p>
             </div>
 

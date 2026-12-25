@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import NumberFlow from "@number-flow/react";
-import { OFFER } from "@/lib/home/content";
+import { OFFER, STARTING_PRICE } from "@/lib/home/content";
 import { addDays, fmtLong, iso, plan } from "@/lib/home/dates";
 import { useHome } from "./store";
 import "./Offer.css";
@@ -250,6 +250,7 @@ export function Offer() {
             <span>You try it on day {OFFER.demoDay}.</span>
           </p>
           <div className="offer-book">
+            <p className="offer-price">MCP servers start at ${STARTING_PRICE}.</p>
             <p className="offer-needs">
               I need three things from you: {lower(OFFER.needs[0])}, {lower(OFFER.needs[1])} and {lower(OFFER.needs[2])}.
             </p>
