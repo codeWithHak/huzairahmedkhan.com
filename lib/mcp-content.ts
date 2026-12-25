@@ -109,7 +109,7 @@ export const MCP_APPS_PAGE: ServicePage = {
       heading: "How I build an MCP App",
       paragraphs: [
         "The server comes first, with sign-in, permissions and tools that work as plain text. Then I add a screen to the tools that need one. MCP Apps are an official extension of the protocol: a tool points to an HTML page, and Claude or ChatGPT shows it in a sandboxed frame. An app without support for screens still gets the text answer.",
-        "My production MCP work so far is JJ Brain, a server that 11 department heads use in Claude. It answers in text. The sign-in, permissions and approval steps behind it are the same ones an MCP App needs.",
+        "You can try an MCP App I built on my homepage. It is a demo that runs on sample data. My production MCP work so far is JJ Brain, a server that 11 department heads use in Claude. It answers in text, and the sign-in, permissions and approval steps behind it are the same ones an MCP App needs.",
       ],
     },
   ],

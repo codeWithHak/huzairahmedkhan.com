@@ -9,6 +9,7 @@ import {
   type Block,
   type ServicePage,
 } from "@/lib/mcp-content";
+import { BOOKING_URL } from "@/lib/home/content";
 
 // Server components only. The copy has to be in the HTML, because several AI
 // crawlers do not run JavaScript.
@@ -50,6 +51,9 @@ function Actions() {
         className="clip-corner bg-[#BFE600] px-8 py-4 text-lg font-bold text-black transition-colors hover:bg-[#d4f520]"
       >
         Tell me what to connect
+      </a>
+      <a href={BOOKING_URL} {...external} className="font-medium text-white underline underline-offset-4 hover:text-[#BFE600]">
+        Book a 30-minute call
       </a>
       <a href={UPWORK_URL} {...external} className="font-medium text-white underline underline-offset-4 hover:text-[#BFE600]">
         Hire me on Upwork
