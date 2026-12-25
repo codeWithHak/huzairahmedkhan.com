@@ -2,14 +2,17 @@
 // What the visitor has told the page, shared by every section.
 // Nothing here is sent anywhere until they open the booking page themselves.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { BOOKING_URL } from "@/lib/home/content";
+import { BOOKING_URL, WHATSAPP_HELLO, WHATSAPP_NUMBER } from "@/lib/home/content";
 import { DEFAULT_PRODUCT, KINDS, type Kind } from "@/lib/home/demo-data";
 import { fmtLong, plan, startOptions } from "@/lib/home/dates";
 
 export const MAX_NAME = 24;
-export const cleanName = (s: string) => s.replace(/[^\p{L}\p{N} .&'+-]/gu, "").slice(0, MAX_NAME);
+export const MAX_ASK = 140;
+const cleanAsk = (s: string) => s.replace(/\s+/g, " ").replace(/^ /, "").slice(0, MAX_ASK);
+const MAX_NOTES = 1000;
+export const cleanName = (s: string) => s.replace(/[^\p{L}\p{M}\p{N} .&'+-]/gu, "").slice(0, MAX_NAME);
 
-type Saved = { name: string; kind: Kind; start: string | null; tried: string[] };
+type Saved = { name: string; kind: Kind; start: string | null; tried: string[]; ask?: string };
 
 type Home = {
   /** Raw typed text, may be empty. */
@@ -20,6 +23,9 @@ type Home = {
   setName: (s: string) => void;
   kind: Kind;
   setKind: (k: Kind) => void;
+  /** Optional: the first thing their users should be able to ask. At most MAX_ASK characters. */
+  ask: string;
+  setAsk: (s: string) => void;
   /** Things the visitor did in the live app, in plain words, newest last, no repeats. */
   tried: string[];
   addTried: (s: string) => void;
@@ -32,6 +38,7 @@ type Home = {
   /** The brief as plain sentences. */
   brief: string[];
   bookingHref: string;
+  whatsappHref: string;
 };
 
 const Ctx = createContext<Home | null>(null);
@@ -40,6 +47,7 @@ const KEY = "hz-brief-v1";
 export function HomeProvider({ children }: { children: React.ReactNode }) {
   const [name, setNameRaw] = useState("");
   const [kind, setKind] = useState<Kind>("crm");
+  const [ask, setAskRaw] = useState("");
   const [tried, setTried] = useState<string[]>([]);
   const [options, setOptions] = useState<Date[]>([]);
   const [start, setStartRaw] = useState<Date | null>(null);
@@ -54,10 +62,13 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
       if (s) {
         setNameRaw(cleanName(s.name ?? ""));
         if (KINDS.some((k) => k.id === s.kind)) setKind(s.kind);
+        if (typeof s.ask === "string") setAskRaw(cleanAsk(s.ask));
         if (Array.isArray(s.tried)) setTried(s.tried.slice(0, 8).map(String));
         picked = opts.find((o) => o.toDateString() === s.start) ?? null;
       }
     } catch {}
+    // The visitor's clock and saved brief exist only in the browser, so they load after the first render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOptions(opts);
     setStartRaw(picked ?? opts[0]);
     setPicked(!!picked);
@@ -67,12 +78,13 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!ready) return;
     try {
-      const s: Saved = { name, kind, tried, start: startPicked && start ? start.toDateString() : null };
+      const s: Saved = { name, kind, ask, tried, start: startPicked && start ? start.toDateString() : null };
       sessionStorage.setItem(KEY, JSON.stringify(s));
     } catch {}
-  }, [ready, name, kind, tried, start, startPicked]);
+  }, [ready, name, kind, ask, tried, start, startPicked]);
 
   const setName = useCallback((s: string) => setNameRaw(cleanName(s)), []);
+  const setAsk = useCallback((s: string) => setAskRaw(cleanAsk(s)), []);
   const setStart = useCallback((d: Date) => {
     setStartRaw(d);
     setPicked(true);
@@ -88,17 +100,22 @@ export function HomeProvider({ children }: { children: React.ReactNode }) {
     const label = KINDS.find((k) => k.id === kind)!.label;
     const brief = [
       named ? `Product: ${product} (${label})` : `Product type: ${label}`,
+      ...(ask.trim() ? [`First question: ${ask.trim()}`] : []),
       ...(tried.length ? [`Tried on the page: ${tried.join(", ")}`] : []),
       ...(start && startPicked
-        ? [`Preferred start: ${fmtLong(start)}, live by ${fmtLong(plan(start).live)}`]
+        ? [`Preferred start: ${fmtLong(start)}, MCP server live by ${fmtLong(plan(start).live)}`]
         : []),
     ];
-    const params = new URLSearchParams({ notes: brief.join("\n") });
+    const said = !!ask.trim();
+    const notes = brief.join("\n").slice(0, MAX_NOTES);
+    const params = new URLSearchParams({ notes });
     // Send the brief only when it says something about them.
     const bookingHref =
-      named || tried.length || startPicked ? `${BOOKING_URL}?${params}` : BOOKING_URL;
-    return { name, product, named, setName, kind, setKind, tried, addTried, start, startPicked, setStart, options, brief, bookingHref };
-  }, [name, kind, tried, start, startPicked, options, setName, addTried, setStart]);
+      named || said || tried.length || startPicked ? `${BOOKING_URL}?${params}` : BOOKING_URL;
+    const hello = named || said || startPicked ? `${WHATSAPP_HELLO}\n\n${notes}` : WHATSAPP_HELLO;
+    const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(hello)}`;
+    return { name, product, named, setName, kind, setKind, ask, setAsk, tried, addTried, start, startPicked, setStart, options, brief, bookingHref, whatsappHref };
+  }, [name, kind, ask, tried, start, startPicked, options, setName, setAsk, addTried, setStart]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

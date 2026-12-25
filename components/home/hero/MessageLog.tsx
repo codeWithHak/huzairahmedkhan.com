@@ -6,7 +6,7 @@ const DIR: Record<AppEvent["dir"], string> = {
   "to-app": "→ app",
   "from-app": "← app",
 };
-const ROWS = 8;
+const ROWS = 6;
 
 /** The real protocol messages, newest last. Fixed height, so opening a record never moves the page. */
 export function MessageLog({ events, total }: { events: AppEvent[]; total: number }) {

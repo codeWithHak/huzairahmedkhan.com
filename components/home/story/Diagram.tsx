@@ -1,10 +1,12 @@
 "use client";
-// One drawing, five states. The lime slab is the question itself: it starts in the chat composer,
+// One drawing, five places. The lime slab is the question itself: it starts in the chat composer,
 // becomes the tools/call message, picks up who is asking, comes back as rows, and opens as the app.
 // Every place it has been keeps a quiet imprint, so cause and effect stay on one screen.
+// The three steps of the section walk through these places (see Journey.tsx).
 //
 // Without `live` the drawing is a still frame (used for the stacked, reduced-motion version and for
-// the first paint). With `live` one slab is drawn above the picture and moves between the five places.
+// the first paint). With `live` one slab is drawn above the picture and moves between the places.
+// Between places only transform, opacity and colour change, so nothing is laid out again.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { TOOL, TOOLS, USER, type Story } from "./data";
@@ -33,9 +35,6 @@ function bodies(s: Story): ReactNode[] {
       {s.question}
     </span>,
     <span className="jr-rpc" key="rpc">
-      <span className="jr-rpc-a">
-        tools/call <b>{TOOL}</b>
-      </span>
       <span className="jr-rpc-b">
         <span>
           <i>method</i> &quot;tools/call&quot;
@@ -53,12 +52,9 @@ function bodies(s: Story): ReactNode[] {
       <span className="jr-id-a">
         {USER}, {s.role}
       </span>
-      <span className="jr-id-k">Can see {s.scope} only</span>
+      <span className="jr-id-k">Sees {s.scope} only</span>
     </span>,
     <span className="jr-rows" key="rows">
-      <span className="jr-one">
-        {USER}&apos;s {s.count} {s.noun.many}
-      </span>
       {s.shown.map((r) => (
         <span className="jr-row" key={r.id}>
           <span>{r.title}</span>
@@ -79,28 +75,43 @@ function bodies(s: Story): ReactNode[] {
   ];
 }
 
-export function Diagram({ story: s, step, live = false }: { story: Story; step: number; live?: boolean }) {
+const PLACES = 5;
+// p3 = the question is at place 3; a2 = it has reached place 2 (or gone further).
+const cls = (n: number) => `jr-stage p${n}${Array.from({ length: n }, (_, i) => ` a${i + 1}`).join("")}`;
+
+export function Diagram({
+  story: s,
+  place,
+  live = false,
+  label,
+}: {
+  story: Story;
+  /** 0 to 4: where the question is. */
+  place: number;
+  live?: boolean;
+  label: string;
+}) {
   const stage = useRef<HTMLDivElement>(null);
   const slots = useRef<(HTMLElement | null)[]>([]);
   const [boxes, setBoxes] = useState<Box[] | null>(null);
   const body = bodies(s);
 
-  // Where the slab sits at each step. Each place is laid out by CSS, so the drawing can be
+  // Where the slab sits at each place. Each one is laid out by CSS, so the drawing can be
   // different on a phone; this only reads the result, with transitions switched off.
   const measure = useCallback(() => {
     const el = stage.current;
     if (!el) return;
-    const keep = el.dataset.step ?? "1";
+    const keep = el.className;
     el.dataset.measure = "";
+    const b = el.getBoundingClientRect();
     const out: Box[] = [];
-    for (let i = 0; i < 5; i++) {
-      el.dataset.step = String(i + 1);
+    for (let i = 0; i < PLACES; i++) {
+      el.className = cls(i + 1);
       const a = slots.current[i]?.getBoundingClientRect();
-      const b = el.getBoundingClientRect();
       if (!a) return;
       out.push({ x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height });
     }
-    el.dataset.step = keep;
+    el.className = keep;
     // Settle the restored state while transitions are still off, or the bands would replay a move.
     el.getBoundingClientRect();
     delete el.dataset.measure;
@@ -125,35 +136,36 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
     return () => ro.disconnect();
   }, [live, measure, s.product, s.kind]);
 
-  // A new step moves the slab. A new measurement (resize, fonts) only places it.
-  const [seen, setSeen] = useState({ step, boxes, moved: false });
-  if (seen.step !== step || seen.boxes !== boxes) setSeen({ step, boxes, moved: seen.step !== step });
+  // A new place moves the slab. A new measurement (resize, fonts) only puts it where it belongs.
+  const [seen, setSeen] = useState({ place, boxes, moved: false });
+  if (seen.place !== place || seen.boxes !== boxes) setSeen({ place, boxes, moved: seen.place !== place });
   const moved = seen.moved;
 
-  const slot = (i: number, extra = "") => ({
-    className: `jr-slot jr-c${i + 1} jr-p${i + 1}${extra}`,
+  const slot = (i: number) => ({
+    className: `jr-slot jr-c${i + 1} jr-s${i + 1}`,
     ref: (n: HTMLElement | null) => {
       slots.current[i] = n;
     },
   });
 
-  const on = boxes?.[step];
+  const on = boxes?.[place];
   const move = moved ? { duration: MOVE_SECONDS, ease: spring } : { duration: 0 };
+  const ghosts = (n: number) => Array.from({ length: n }, (_, i) => <i key={i} />);
 
   return (
     <div
       ref={stage}
-      className="jr-stage"
-      data-step={step + 1}
+      className={cls(place + 1)}
       data-live={boxes ? "" : undefined}
       role="img"
-      aria-label={`Drawing of step ${step + 1} of 5: ${s.steps[step].title}.`}
+      aria-label={label}
       style={{ ["--jr-spring" as string]: SPRING_CSS }}
     >
       <div className="jr-zone jr-chat">
         <p className="jr-zt">
           <b>The chat</b>
-          <span>Claude or ChatGPT</span>
+          <span className="jr-za">Claude or ChatGPT</span>
+          <span className="jr-zb">{s.question}</span>
         </p>
         <div className="jr-composer">
           <div {...slot(0)}>{body[0]}</div>
@@ -162,8 +174,10 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
             <path d="M20 27V13M14 19l6-6 6 6" />
           </svg>
         </div>
-        <p className="jr-wait">Asking {s.p}</p>
         <div className="jr-app">
+          <span className="jr-ph">
+            <span>Waiting for {s.p}</span>
+          </span>
           <span className="jr-paper" />
           <div {...slot(4)}>{body[4]}</div>
           <div className="jr-list">
@@ -187,21 +201,27 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
       </div>
 
       <div className="jr-wire jr-w1">
-        <div {...slot(1)}>{body[1]}</div>
+        <span className="jr-chip">
+          tools/call <b>{TOOL}</b>
+        </span>
         <span className="jr-back">result + ui://</span>
       </div>
 
       <div className="jr-zone jr-server">
         <p className="jr-zt">
           <b>Your MCP server</b>
-          <span>In your cloud</span>
+          <span className="jr-za">In your cloud</span>
+          <span className="jr-zb">
+            {USER}, {s.role}
+          </span>
         </p>
+        <div {...slot(1)}>{body[1]}</div>
+        <div {...slot(2)}>{body[2]}</div>
         <p className="jr-tools">
           {TOOLS.map((t) => (
             <span key={t}>{t}</span>
           ))}
         </p>
-        <div {...slot(2)}>{body[2]}</div>
       </div>
 
       <div className="jr-wire jr-w2">
@@ -211,14 +231,16 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
       <div className="jr-zone jr-api">
         <p className="jr-zt">
           <b>Your API</b>
-          <span>Unchanged</span>
+          <span className="jr-za">Unchanged</span>
+          <span className="jr-zb">
+            {USER}&apos;s {s.count} {s.noun.many}
+          </span>
         </p>
+        <div className="jr-ghost jr-above">{ghosts(3)}</div>
         <div {...slot(3)}>{body[3]}</div>
-        <div className="jr-held">
+        <div className="jr-ghost jr-held">
           <span className="jr-held-t">{s.others} stay here</span>
-          <i />
-          <i />
-          <i />
+          {ghosts(9)}
         </div>
       </div>
 
@@ -236,7 +258,7 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
             <svg className="jr-slab-bg" width="2" height="2" aria-hidden="true">
               <motion.rect
                 initial={false}
-                animate={{ width: on.w, height: on.h, rx: step === 4 ? 10 : 14 }}
+                animate={{ width: on.w, height: on.h, rx: place === 4 ? 10 : 14 }}
                 transition={move}
               />
             </svg>
@@ -244,7 +266,7 @@ export function Diagram({ story: s, step, live = false }: { story: Story; step: 
               <div
                 key={i}
                 className={`jr-slot jr-c${i + 1} jr-ride`}
-                data-on={i === step ? "" : undefined}
+                data-on={i === place ? "" : undefined}
                 style={{ width: b.w, height: b.h }}
               >
                 {body[i]}

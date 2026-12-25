@@ -1,4 +1,4 @@
-.hz .faq { padding-block: 56px 112px; }
+.hz .faq { padding-block: var(--gap) 0; }
 .hz .faq-list { margin-top: 32px; interpolate-size: allow-keywords; }
 .hz .faq details { border-top: 1px solid var(--line-2); }
 .hz .faq details:last-child { border-bottom: 1px solid var(--line-2); }
@@ -20,7 +20,6 @@
   .hz .faq details p { font-size: 19px; padding-bottom: 36px; }
 }
 @media (min-width: 1000px) {
-  .hz .faq { padding-block: 120px 176px; }
   .hz .faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; }
   .hz .faq h2 { position: sticky; top: 112px; font-size: clamp(44px, 4.6vw, 64px); }
   .hz .faq-list { margin-top: 0; }

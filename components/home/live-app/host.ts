@@ -7,6 +7,8 @@ const PROTOCOL = "2026-01-26";
 const TOOLS = ["list_attention", "get_record", "draft_action", "approve_action"];
 const LINK_HOSTS = ["www.huzair.si", "huzair.si", "cal.com"];
 const TIMEOUT = 12_000;
+/** How long the screen may take to load and say hello. */
+const HANDSHAKE = 8_000;
 const MAX_NAME = 24;
 
 type Json = Record<string, unknown>;
@@ -30,6 +32,10 @@ export type HostOptions = {
   onSignIn: () => void;
   onResume: () => void;
   onLive: () => void;
+  /** The screen itself never arrived (true), or it did after all (false). */
+  onStuck: (stuck: boolean) => void;
+  /** These rows are already on the page as HTML, so the app should not animate them in. */
+  painted: boolean;
   onHeight: (px: number) => void;
 };
 
@@ -63,20 +69,27 @@ export function createHost(o: HostOptions) {
       "mcp-protocol-version": "2025-11-25",
     };
     if (o.expired()) headers["x-demo-session"] = "expired";
-    const res = await fetch("/mcp", {
-      method: "POST",
-      headers,
-      body: JSON.stringify(message),
-      credentials: "omit",
-      signal: AbortSignal.any
-        ? AbortSignal.any([abort.signal, AbortSignal.timeout(TIMEOUT)])
-        : abort.signal,
-    });
-    const raw = await res.text();
-    const json = res.headers.get("content-type")?.includes("event-stream")
-      ? raw.split("\n").filter((l) => l.startsWith("data:")).pop()!.slice(5)
-      : raw;
-    return { status: res.status, reply: JSON.parse(json) as Rpc };
+    const call = new AbortController();
+    const stop = () => call.abort();
+    const timer = setTimeout(stop, TIMEOUT);
+    abort.signal.addEventListener("abort", stop, { once: true });
+    try {
+      const res = await fetch("/mcp", {
+        method: "POST",
+        headers,
+        body: JSON.stringify(message),
+        credentials: "omit",
+        signal: call.signal,
+      });
+      const raw = await res.text();
+      const json = res.headers.get("content-type")?.includes("event-stream")
+        ? raw.split("\n").filter((l) => l.startsWith("data:")).pop()!.slice(5)
+        : raw;
+      return { status: res.status, reply: JSON.parse(json) as Rpc };
+    } finally {
+      clearTimeout(timer);
+      abort.signal.removeEventListener("abort", stop);
+    }
   }
 
   /** One tool call. If the sign-in has expired it waits for the visitor and then asks again. */
@@ -102,7 +115,7 @@ export function createHost(o: HostOptions) {
       if (dead) throw new Gone();
       const took = ms();
       if (got.status === 401) {
-        emit({ ...base, ms: took, ok: false, payload: got.reply, summary: "The sign-in expired, so the server said no" });
+        emit({ ...base, ms: took, ok: false, payload: got.reply, summary: "The sign-in expired, so the server refused the request." });
         o.onSignIn();
         await new Promise<void>((resolve) => waiting.push(resolve));
         if (dead || stale()) throw new Gone();
@@ -170,6 +183,18 @@ export function createHost(o: HostOptions) {
     // The app reports its size once it has drawn. If that never comes, show it anyway.
     setTimeout(goLive, 400);
   }
+  /** Ask for the same list again. With an expired sign-in this gets a real 401, and the app keeps its place. */
+  async function recheck() {
+    if (!answered || !current || dead) return;
+    const mine = run;
+    const stale = () => mine !== run;
+    try {
+      const result = await callTool("list_attention", { ...current }, true, stale);
+      if (!stale()) notify("ui/notifications/tool-result", result as Json);
+    } catch {
+      // The failure is already in the chat, and the app still shows what it had.
+    }
+  }
   function goLive() {
     if (live || dead) return;
     live = true;
@@ -204,10 +229,13 @@ export function createHost(o: HostOptions) {
             platform: "web",
             locale: navigator.language,
             containerDimensions: { width: frame.clientWidth, maxHeight: 640 },
+            alreadyPainted: o.painted && !answered,
           },
         });
       case "ui/notifications/initialized":
         ready = true;
+        clearTimeout(handshake);
+        o.onStuck(false);
         return void show();
       case "ui/notifications/size-changed":
         if (typeof p.height === "number") o.onHeight(Math.min(640, Math.max(320, Math.round(p.height))));
@@ -253,7 +281,21 @@ export function createHost(o: HostOptions) {
   }
 
   window.addEventListener("message", onMessage);
-  frame.src = "/mcp-view";
+  /** Load the screen. A blocked frame gives no error of its own, so silence is the only sign. */
+  let handshake: ReturnType<typeof setTimeout> | undefined;
+  function load() {
+    clearTimeout(handshake);
+    const t = performance.now();
+    handshake = setTimeout(() => {
+      emit({
+        dir: "from-server", method: "resources/read", tool: "list_attention", ok: false,
+        ms: Math.round(performance.now() - t), summary: "The app's screen did not load.",
+      });
+      o.onStuck(true);
+    }, HANDSHAKE);
+    frame.src = "/mcp-view";
+  }
+  load();
   o.mount.append(frame);
 
   return {
@@ -266,6 +308,8 @@ export function createHost(o: HostOptions) {
       wanted = { kind, product: short(product) };
       void show();
     },
+    recheck,
+    retry: load,
     /** Signed in again: every call that was waiting is sent once more. */
     resume() {
       o.onResume();
@@ -273,11 +317,10 @@ export function createHost(o: HostOptions) {
       waiting = [];
       calls.forEach((go) => go());
     },
-    focus: () => frame.focus({ preventScroll: true }),
-    hasFocus: () => document.activeElement === frame,
     destroy() {
       if (ready) send("ui/resource-teardown", { id: "teardown", method: "ui/resource-teardown", params: {} });
       dead = true;
+      clearTimeout(handshake);
       abort.abort();
       waiting.forEach((go) => go());
       waiting = [];

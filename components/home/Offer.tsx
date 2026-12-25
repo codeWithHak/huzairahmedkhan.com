@@ -6,35 +6,29 @@ import { addDays, fmtLong, iso, plan } from "@/lib/home/dates";
 import { useHome } from "./store";
 import "./Offer.css";
 
-const WEEKS = 9; // today's week through the end of the latest plan; fixed so the height never changes
+const WEEKS = 7; // the first open Monday's week through the end of the latest plan; fixed so the height never changes
 const DAY = 86_400_000;
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 const daysBetween = (a: Date, b: Date) => Math.round((b.getTime() - a.getTime()) / DAY);
-const mondayOf = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 const wd = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short" });
 const mon = (d: Date) => d.toLocaleDateString("en-US", { month: "short" });
 const monthDay = (d: Date) => d.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 type Key = (typeof OFFER.milestones)[number]["key"];
+const KEYS = OFFER.milestones.map((m) => m.key);
 
-// Shown until the visitor's clock is known, and as the small tag afterwards.
-const STEP: Record<Key, { tag: string; before: string; mark: string }> = {
-  kickoff: { tag: "Day 0", before: "A Monday", mark: "Kickoff" },
-  demo: { tag: `Day ${OFFER.demoDay}`, before: "A week in", mark: "You try it" },
-  live: { tag: `Day ${OFFER.liveDay}`, before: "Two weeks in", mark: "It goes live" },
-  fixes: { tag: "Fixes until", before: "Two weeks more", mark: "Fixes end" },
+// What each date is called. `before` stands in for the date until the visitor's clock is known (and without JavaScript).
+const STEP: Record<Key, { name: string; before: string; mark: string }> = {
+  kickoff: { name: "Kickoff", before: "A Monday", mark: "Kickoff" },
+  demo: { name: "You try it", before: `Day ${OFFER.demoDay}`, mark: "You try it" },
+  live: { name: "It goes live", before: `Day ${OFFER.liveDay}`, mark: "Goes live" },
+  fixes: { name: "Fixes until", before: "Two weeks more", mark: "Fixes end" },
 };
 
-const INCLUDED = [
-  ["6 to 8 tools", "Shaped around what your users ask most."],
-  ["Sign-in as the user", "Each person sees only what your server lets them see."],
-  ["Drafts wait for approval", "A change is drafted first. A person approves it."],
-  ["An audit log", "Every change is logged."],
-  ["It runs in your cloud", "The code and the IP are yours from day one."],
-  ["Setup steps for your users", "Written so they can follow them alone."],
-  ["Two weeks of fixes", "I stay on after it goes live."],
-] as const;
+// The day each line of OFFER.included lands on, in the same order as that list.
+const LANDS: Key[] = ["kickoff", "demo", "live", "live", "live", "live", "fixes"];
 
 type Seg = { row: number; from: number; to: number };
 
@@ -59,9 +53,7 @@ export function Offer() {
 
   const cal = useMemo(() => {
     if (!start || !options.length) return null;
-    const today = addDays(new Date(), 0);
-    const first = mondayOf(today);
-    const todayAt = daysBetween(first, today);
+    const first = options[0];
     let monthDue = true;
     const cells = Array.from({ length: WEEKS * 7 }, (_, i) => {
       const d = addDays(first, i);
@@ -69,11 +61,12 @@ export function Offer() {
       const weekend = i % 7 > 4;
       const month = monthDue && !weekend ? mon(d) : null;
       if (month) monthDue = false;
-      return { key: iso(d), n: d.getDate(), weekend, past: i < todayAt, today: i === todayAt, month };
+      return { key: iso(d), n: d.getDate(), weekend, month, opt: options.find((o) => iso(o) === iso(d)) ?? null };
     });
     const p = plan(start);
     const at = { kickoff: 0, demo: daysBetween(start, p.demo), live: daysBetween(start, p.live), fixes: daysBetween(start, p.fixesEnd) };
     return {
+      today: new Date(),
       cells,
       p,
       at,
@@ -84,25 +77,42 @@ export function Offer() {
     };
   }, [start, options]);
 
+  // Which way the plan last moved, so the leading edge of the sweep goes first.
+  const [down, setDown] = useState(true);
+  const pick = (o: Date) => {
+    if (cal) {
+      const to = Math.round(daysBetween(options[0], o) / 7);
+      if (to !== cal.shift) setDown(to > cal.shift);
+    }
+    setStart(o);
+  };
+
   const dates: Record<Key, Date> | null = cal
     ? { kickoff: cal.p.kickoff, demo: cal.p.demo, live: cal.p.live, fixes: cal.p.fixesEnd }
     : null;
-  const opening = options[0]?.toLocaleDateString("en-US", { month: "long" }) ?? "January";
-  const hover = (k: Key | null) => ({
-    onPointerEnter: () => setHot(k),
+  const hover = (k: Key) => ({
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setHot(k),
     onPointerLeave: () => setHot(null),
   });
+  // Each piece of the plan moves on its own, a beat after the one ahead of it.
+  const lag = (row: number) => (cal ? (down ? cal.rows - 1 - row : row) : 0);
+  const today = cal?.today;
+
+  // Keep any name inside the headline: its longest word, and a scale for long names.
+  const longest = Math.max(7, ...product.split(/\s+/).map((w) => w.length + 2));
+  const fit = { "--w": longest, "--k": Math.min(1, 58 / (45 + product.length)).toFixed(3) } as React.CSSProperties;
 
   return (
     <section id="offer" className="offer" aria-labelledby="offer-title">
       <div className="wrap">
-        <h2 id="offer-title">
+        <h2 id="offer-title" style={fit}>
           Pick a Monday.{" "}
           <span className="lime">
-            {product} is live{" "}
+            {product}&rsquo;s MCP server is live{" "}
             {cal ? <>by {monthDay(cal.p.live)}.</> : "two weeks later."}
           </span>
         </h2>
+        <p className="offer-plain">{OFFER.screens}</p>
 
         <div className="offer-plan">
           <div className={`offer-cal${ready ? " is-ready" : ""}`}>
@@ -110,15 +120,15 @@ export function Offer() {
               <legend>Start on</legend>
               <div className="offer-opts">
                 {(options.length ? options : [null, null, null]).map((o, i) => (
-                  <label key={o ? iso(o) : i} className="offer-opt">
+                  <label key={i} className="offer-opt">
                     <input
                       type="radio"
                       name="offer-start"
                       className="vh"
                       disabled={!o}
                       checked={!!o && !!start && iso(o) === iso(start)}
-                      onChange={() => o && setStart(o)}
-                      onClick={() => o && setStart(o)}
+                      onChange={() => o && pick(o)}
+                      onClick={() => o && pick(o)}
                     />
                     <span>
                       <small>Monday</small>
@@ -127,9 +137,10 @@ export function Offer() {
                   </label>
                 ))}
               </div>
+              <p className="offer-today">{today ? `Today is ${wd(today)}, ${mon(today)} ${today.getDate()}` : "\u00a0"}</p>
             </fieldset>
 
-            <div className="offer-grid" aria-hidden="true" data-hot={hot ?? undefined}>
+            <div className="offer-grid" aria-hidden="true">
               <div className="offer-head">
                 {WEEKDAYS.map((w, i) => (
                   <span key={w} className={i > 4 ? "is-off" : undefined}>
@@ -138,14 +149,14 @@ export function Offer() {
                 ))}
               </div>
               <div className="offer-days">
-                {(cal?.cells ?? Array.from({ length: WEEKS * 7 }, (_, i) => ({ key: String(i), n: 0, weekend: i % 7 > 4, past: false, today: false, month: null }))).map((c) => (
+                {(cal?.cells ?? Array.from({ length: WEEKS * 7 }, (_, i) => ({ key: String(i), n: 0, weekend: i % 7 > 4, month: null, opt: null }))).map((c) => (
                   <span
                     key={c.key}
-                    className={`offer-day${c.weekend ? " is-off" : ""}${c.past ? " is-past" : ""}${c.today ? " is-today" : ""}`}
+                    className={`offer-day${c.weekend ? " is-off" : ""}${c.opt ? " is-opt" : ""}`}
+                    onClick={c.opt ? () => pick(c.opt!) : undefined}
                   >
                     {c.n > 0 && <b>{c.n}</b>}
                     {c.month && <i>{c.month}</i>}
-                    {c.today && <i>Today</i>}
                   </span>
                 ))}
 
@@ -153,20 +164,23 @@ export function Offer() {
                   <>
                     <div className="offer-bands" style={{ "--shift": cal.shift, "--rows": cal.rows } as React.CSSProperties}>
                       {cal.build.map((s) => (
-                        <span key={`b${s.row}`} className="offer-build" style={{ gridRow: s.row + 1, gridColumn: `${s.from + 1} / ${s.to + 2}` }} />
+                        <span key={`b${s.row}`} className="offer-build" style={{ gridRow: s.row + 1, gridColumn: `${s.from + 1} / ${s.to + 2}`, "--lag": lag(s.row) } as React.CSSProperties} />
                       ))}
                       {cal.fix.map((s) => (
-                        <span key={`f${s.row}`} className="offer-fix" style={{ gridRow: s.row + 1, gridColumn: `${s.from + 1} / ${s.to + 2}` }} />
+                        <span key={`f${s.row}`} className="offer-fix" style={{ gridRow: s.row + 1, gridColumn: `${s.from + 1} / ${s.to + 2}`, "--lag": lag(s.row) } as React.CSSProperties} />
                       ))}
                     </div>
                     <div className="offer-marks" style={{ "--shift": cal.shift, "--rows": cal.rows } as React.CSSProperties}>
                       {OFFER.milestones.map((m) => {
                         const i = cal.at[m.key];
+                        const row = Math.floor(i / 7);
+                        const opt = options.find((o) => iso(o) === iso(dates![m.key]));
                         return (
                           <span
                             key={m.key}
-                            className={`offer-mark is-${m.key}${hot === m.key ? " is-hot" : ""}`}
-                            style={{ gridRow: Math.floor(i / 7) + 1, gridColumn: (i % 7) + 1 }}
+                            className={`offer-mark is-${m.key}${hot === m.key ? " is-hot" : ""}${opt && m.key !== "kickoff" ? " is-opt" : ""}`}
+                            style={{ gridRow: row + 1, gridColumn: (i % 7) + 1, "--lag": lag(row) } as React.CSSProperties}
+                            onClick={opt ? () => pick(opt) : undefined}
                             {...hover(m.key)}
                           >
                             <b>
@@ -188,72 +202,62 @@ export function Offer() {
             </p>
           </div>
 
-          <ol className="offer-steps" data-hot={hot ?? undefined}>
-            {OFFER.milestones.map((m) => {
-              const d = dates?.[m.key];
-              return (
-                <li
-                  key={m.key}
-                  className={`offer-step is-${m.key}${hot === m.key ? " is-hot" : ""}`}
-                  tabIndex={0}
-                  {...hover(m.key)}
-                  onFocus={() => setHot(m.key)}
-                  onBlur={() => setHot(null)}
-                >
-                  <p className="offer-when">
-                    <span className="offer-tag">{STEP[m.key].tag}</span>
-                    {d ? (
-                      <time className="lime" dateTime={iso(d)} aria-label={fmtLong(d)}>
-                        {wd(d)}, {mon(d)} <NumberFlow value={d.getDate()} />
-                      </time>
-                    ) : (
-                      <span className="offer-soon">{STEP[m.key].before}</span>
-                    )}
-                  </p>
-                  <h3>{m.title}</h3>
-                  <p className="offer-body">{m.body}</p>
-                  {m.key !== "fixes" && (
-                    <p className="offer-gap">
-                      <span className="offer-ticks" aria-hidden="true">
-                        {m.key === "live"
-                          ? Array.from({ length: 14 }, (_, i) => <i key={i} className="is-fix" />)
-                          : WEEKDAYS.map((w, i) => <i key={w} className={i > 4 ? "is-off" : undefined} />)}
-                      </span>
-                      {m.key === "live" ? "Then 14 days of fixes." : "5 working days. The weekend is skipped."}
+          <div className="offer-gets">
+            <h3>What you get with the MCP server</h3>
+            <ol className="offer-steps" data-hot={hot ?? undefined}>
+              {KEYS.map((k) => {
+                const d = dates?.[k];
+                return (
+                  <li
+                    key={k}
+                    className={`offer-step is-${k}${hot === k ? " is-hot" : ""}`}
+                    tabIndex={0}
+                    {...hover(k)}
+                    onFocus={() => setHot(k)}
+                    onBlur={() => setHot(null)}
+                    onClick={() => setHot((h) => (h === k ? null : k))}
+                  >
+                    <p className="offer-when">
+                      <span className="offer-tag">{STEP[k].name}</span>
+                      {d ? (
+                        <time className="lime" dateTime={iso(d)} aria-label={fmtLong(d)}>
+                          {wd(d)}, {mon(d)} <NumberFlow value={d.getDate()} />
+                        </time>
+                      ) : (
+                        <span className="offer-soon">{STEP[k].before}</span>
+                      )}
                     </p>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </div>
-        <p className="offer-plain">These dates are a plan. We confirm them on the call.</p>
-
-        <div className="offer-deal">
-          <div className="offer-in">
-            <h3>What you get</h3>
-            <dl>
-              {INCLUDED.map(([t, d]) => (
-                <div key={t}>
-                  <dt>{t}</dt>
-                  <dd>{d}</dd>
-                </div>
-              ))}
-            </dl>
+                    <ul>
+                      {OFFER.included.map(([t, body], i) =>
+                        LANDS[i] === k ? (
+                          <li key={t}>
+                            <b>{t}</b>
+                            <span>{body}</span>
+                          </li>
+                        ) : null,
+                      )}
+                    </ul>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
-          <div className="offer-ask">
-            <h3>What I need from you</h3>
-            <ul>
-              {OFFER.needs.map((n) => (
-                <li key={n}>{n}</li>
-              ))}
-            </ul>
-            <p className="offer-price">{OFFER.price}</p>
+        </div>
+
+        <div className="offer-ask">
+          <p className="offer-safe">
+            <span>It runs in your cloud.</span> <span>The code is yours from day one.</span>{" "}
+            <span>You try it on day {OFFER.demoDay}.</span>
+          </p>
+          <div className="offer-book">
+            <p className="offer-needs">
+              I need three things from you: {lower(OFFER.needs[0])}, {lower(OFFER.needs[1])} and {lower(OFFER.needs[2])}.
+            </p>
             <a className="btn" href={bookingHref} target="_blank" rel="noopener">
               Book a free 30-minute call
             </a>
             <p className="offer-cap">
-              {OFFER.perMonth} MCP Apps a month. Next opening: {opening}.
+              {OFFER.price} {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
             </p>
           </div>
         </div>

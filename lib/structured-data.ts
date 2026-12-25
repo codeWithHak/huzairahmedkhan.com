@@ -79,7 +79,7 @@ const website = {
   publisher: { "@id": PERSON_ID },
 };
 
-// The homepage: the MCP App offer (content/home.html).
+// The homepage: the MCP App offer (app/page.tsx).
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",

@@ -18,7 +18,11 @@ type Call = { start: number | null; ms: number | null; ok: boolean };
 
 // Steps of one played conversation: 0 question, 1 tool call running, 2 app on screen, 3 reply.
 const DONE = 3;
-const FLIGHT = 0.66;
+const FLIGHT = 0.58;
+const TYPE = 0.4;
+/** How long the chat waits for the app's first answer before it says so. */
+const PATIENCE = 8000;
+const COULD_NOT_LOAD = "The live app couldn\u2019t load, so there is no answer to show.";
 const EASE = [0.22, 1, 0.36, 1] as const;
 const article = (label: string) => (/^[aeiou]/i.test(label) ? "an" : "a");
 
@@ -39,12 +43,15 @@ export function Hero() {
   const [fly, setFly] = useState<Fly | null>(null);
   const [landed, setLanded] = useState(0);
   const [said, setSaid] = useState("");
+  const [failed, setFailed] = useState(false);
+  // How much of the question is typed so far. Null: all of it.
+  const [typed, setTyped] = useState<number | null>(null);
+  const [typeRun, setTypeRun] = useState(0);
   // The app shows this kind. It changes when the new call goes out, not while the old screen is leaving.
   const [app, setApp] = useState<{ key: number; kind: Kind }>({ key: 0, kind });
 
   const stageRef = useRef<HTMLDivElement>(null);
   const appRef = useRef<HTMLDivElement>(null);
-  const actsRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const mirrorRef = useRef<HTMLSpanElement>(null);
   const titleRef = useRef<HTMLSpanElement>(null);
@@ -52,10 +59,11 @@ export function Hero() {
   const wantFlight = useRef(false);
   const seq = useRef(0);
   const stepRef = useRef(DONE);
+  const recovering = useRef(false);
   // What callbacks fired later should see.
-  const latest = useRef({ kind, product, expired });
+  const latest = useRef({ kind, product, expired, question: DEMO[kind].question });
   useEffect(() => {
-    latest.current = { kind, product, expired };
+    latest.current = { kind, product, expired, question: DEMO[kind].question };
   });
 
   const demo = DEMO[kind];
@@ -75,14 +83,23 @@ export function Hero() {
   }, []);
   useEffect(() => clearTimers, [clearTimers]);
 
-  /** The call went out: show the tool line. The app remounts and asks the server again. */
+  /** The app's first screen did not arrive. Stop the clock and say so; the reply is not played. */
+  const fail = useCallback(() => {
+    setCall((c) => (c.ms != null && !c.ok ? c : { start: c.start, ms: c.start == null ? 0 : performance.now() - c.start, ok: false }));
+    setFailed(true);
+    setSaid(COULD_NOT_LOAD);
+    go(DONE);
+  }, [go]);
+
+  /** The call goes out: show the tool line. The app asks the server for the kind on screen now. */
   const begin = useCallback((reload: boolean) => {
     go(1);
-    setApp((a) => ({ key: a.key + (reload ? 1 : 0), kind: latest.current.kind }));
+    // From here the app follows the chosen kind. If that is the kind it already shows, nothing
+    // would be asked, so it starts again instead.
+    setApp((a) => ({ key: a.key + (reload || a.kind === latest.current.kind ? 1 : 0), kind: latest.current.kind }));
     setCall({ start: performance.now(), ms: null, ok: true });
-    // If the server never answers, the app shows its own error. Don't leave the chat hanging.
-    later(() => stepRef.current < DONE && go(DONE), 6000);
-  }, [go, later]);
+    later(() => stepRef.current < DONE && fail(), PATIENCE);
+  }, [fail, go, later]);
 
   const replay = useCallback(
     (withFlight: boolean, reload: boolean) => {
@@ -90,11 +107,20 @@ export function Hero() {
       setAuto(false);
       setActs([]);
       setExpired(false);
+      setFailed(false);
+      setFly(null);
+      recovering.current = false;
       setCall({ start: null, ms: null, ok: true });
+      // While the old screen leaves, the app keeps the kind it is showing.
+      if (stepRef.current !== 0) setApp((a) => ({ ...a, kind: latest.current.kind }));
       go(0);
+      setTyped(0);
       wantFlight.current = withFlight && !reduce;
       setRun((r) => r + 1);
-      if (!wantFlight.current) later(() => begin(reload), reduce ? 0 : 420);
+      if (!wantFlight.current) {
+        setTypeRun((n) => n + 1);
+        later(() => begin(reload), reduce ? 0 : TYPE * 1000 + 20);
+      }
     },
     [begin, clearTimers, go, later, reduce],
   );
@@ -146,8 +172,39 @@ export function Hero() {
   const onLand = useCallback(() => {
     setFly(null);
     setLanded((n) => n + 1);
-    begin(true);
-  }, [begin]);
+    setTypeRun((n) => n + 1);
+    later(() => begin(true), TYPE * 1000 - 100);
+  }, [begin, later]);
+
+  // The question is typed into the chat.
+  useEffect(() => {
+    if (typeRun === 0) return;
+    const len = latest.current.question.length;
+    const c = animate(0, len, {
+      duration: reduce ? 0 : TYPE,
+      ease: "linear",
+      onUpdate: (v) => setTyped(Math.max(1, Math.round(v))),
+      onComplete: () => setTyped(null),
+    });
+    return () => c.stop();
+  }, [typeRun, reduce]);
+
+  // A blinking caret promises that typing works. On a keyboard, a letter typed anywhere lands in the composer.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      if (e.key.length !== 1 || !/[\p{L}\p{N}]/u.test(e.key)) return;
+      const at = document.activeElement;
+      if (at && at !== document.body && at !== document.documentElement) return;
+      const input = inputRef.current;
+      if (!input || input.value) return;
+      const r = input.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) return;
+      input.focus({ preventScroll: true });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const onEvent = useCallback(
     (e: AppEvent) => {
@@ -155,11 +212,19 @@ export function Hero() {
       const id = ++seq.current;
       setLog((l) => [...l, { ...e, id }].slice(-24));
       setTotal((n) => n + 1);
+      // Only a call that works after Reconnect counts as having seen the recovery.
+      if (recovering.current && e.dir === "from-server") {
+        recovering.current = false;
+        if (e.ok) addTried("saw a sign-in expire and recover");
+      }
       if (e.tool === MAIN_TOOL) {
         if (e.dir === "to-server") setCall({ start: performance.now(), ms: null, ok: true });
         if (e.dir === "from-server") {
           setCall((c) => ({ start: c.start, ms: e.ms ?? 0, ok: e.ok }));
-          if (stepRef.current === 1) {
+          // A 401 while the sign-in is expired is the demo working. Anything else: the app has no first screen.
+          if (!e.ok && !latest.current.expired) fail();
+          if (e.ok) setFailed(false);
+          if (e.ok && stepRef.current === 1) {
             later(() => go(2), 320);
             later(() => {
               go(DONE);
@@ -172,11 +237,10 @@ export function Hero() {
       // The app also says approvals out loud as a chat message; the server's own line already covers it.
       if (!e.summary || e.dir === "from-app") return;
       setActs((a) => [...a, { id, text: e.summary }]);
-      if (!e.ok && latest.current.expired) addTried("saw a sign-in expire and recover");
       const phrase = triedPhrase(e, latest.current.kind);
       if (phrase) addTried(phrase);
     },
-    [addTried, go, later],
+    [addTried, fail, go, later],
   );
 
   const submit = (ev: React.FormEvent) => {
@@ -193,223 +257,266 @@ export function Hero() {
     setName("");
     inputRef.current?.focus();
   };
-  // Expiry is real: the next call the app makes gets a 401 from the server, and waits for Reconnect.
-  const toggleExpiry = () => {
-    if (expired) return setExpired(false);
-    setExpired(true);
-    setActs((a) => [...a, { id: ++seq.current, text: "Their sign-in just expired. Open anything in the app to see what happens.", note: true }]);
-    // Bring the app and the line under it into view together.
-    const top = appRef.current?.getBoundingClientRect().top ?? 0;
-    const bottom = actsRef.current?.getBoundingClientRect().bottom ?? 0;
-    if (top < 0 || bottom > window.innerHeight) {
-      actsRef.current?.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: top < 0 ? "center" : "end" });
-    }
+  // On a phone the keyboard covers the chat. Lift the page so the name is seen arriving in it.
+  const onFocus = () => {
+    if (window.matchMedia("(min-width: 960px)").matches) return;
+    later(() => {
+      const form = inputRef.current?.form;
+      const target = appRef.current;
+      const vv = window.visualViewport;
+      if (!form || !target || document.activeElement !== inputRef.current) return;
+      const floor = (vv ? vv.offsetTop + vv.height : window.innerHeight) - 8;
+      const want = target.getBoundingClientRect().top + 60 - floor;
+      const room = form.getBoundingClientRect().top - (vv?.offsetTop ?? 0) - 8;
+      const by = Math.min(want, room);
+      if (by > 4) window.scrollBy({ top: by, behavior: reduce ? "instant" : "smooth" });
+    }, 380);
   };
+  // The Reconnect dialog opens inside the app. Bring it into view, clear of the header and the booking bar.
+  const toDialog = useCallback(
+    (d: Element) => {
+      const r = d.getBoundingClientRect();
+      if (r.top < 76 || r.bottom > window.innerHeight - 84)
+        d.scrollIntoView({ block: "center", behavior: reduce ? "instant" : "smooth" });
+    },
+    [reduce],
+  );
+  // Expiry is real: the app asks the server again at once, gets a 401, and waits for Reconnect.
+  const expire = () => {
+    if (!expired) return setExpired(true);
+    const d = appRef.current?.querySelector("[role=dialog]");
+    if (d) toDialog(d);
+  };
+  const onReconnect = useCallback(() => {
+    recovering.current = true;
+    setExpired(false);
+  }, []);
 
   const last = acts[acts.length - 1];
   const prev = acts[acts.length - 2];
   const older = Math.max(0, acts.length - 2);
   const show = (n: number) => auto || step >= n;
   const kindLabel = KINDS.find((k) => k.id === kind)!.label;
+  const q = demo.question;
 
   return (
-    <section className="hero" aria-labelledby="hero-h">
-      <div className="hero-grid">
-        <div className="hero-left">
-          <div className="hero-copy">
-            <h1 id="hero-h">
-              Your users ask Claude and ChatGPT first. <span className="lime">I make your product answer.</span>
-            </h1>
-            <p className="hero-sub">
-              I build MCP Apps: your own screens, data and actions, working inside the chat. Here&rsquo;s one. Put
-              your name on it.
-            </p>
-          </div>
-
-          <form className={`hero-comp${fly ? " is-flying" : ""}`} onSubmit={submit}>
-            <label className="vh" htmlFor="hero-name">
-              Your product&rsquo;s name
-            </label>
-            <div className="hero-comp-field">
-              <input
-                id="hero-name"
-                ref={inputRef}
-                className="hero-comp-input"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your product’s name"
-                maxLength={MAX_NAME}
-                autoComplete="off"
-                autoCapitalize="words"
-                autoCorrect="off"
-                spellCheck={false}
-                enterKeyHint="go"
-              />
-              <span className="hero-comp-mirror" ref={mirrorRef} aria-hidden="true">
-                {name}
-              </span>
-              {named ? (
-                <button type="button" className="hero-comp-reset" onClick={reset}>
-                  Reset
-                </button>
-              ) : (
-                <span className="hero-comp-caret" aria-hidden="true" />
-              )}
-            </div>
-            <div className="hero-comp-row">
-              <label className="hero-kind">
-                <span className="hero-kind-pre">It&rsquo;s {article(kindLabel)}</span>
-                <span className="hero-kind-pick">
-                  <span className="hero-kind-now" aria-hidden="true">
-                    {kindLabel}
-                    <ChevronDown size={16} strokeWidth={2.2} />
-                  </span>
-                  <select
-                    className="hero-kind-select"
-                    aria-label="Product type"
-                    value={kind}
-                    onChange={(e) => pickKind(e.target.value as Kind)}
-                  >
-                    {KINDS.map((k) => (
-                      <option key={k.id} value={k.id}>
-                        {k.label}
-                      </option>
-                    ))}
-                  </select>
-                </span>
-              </label>
-              <button type="submit" className="hero-comp-send">
-                Put it in the chat
-                <ArrowUp size={18} strokeWidth={2.4} aria-hidden="true" />
-              </button>
-            </div>
-          </form>
-
-          <div className="hero-book">
-            <a className="btn" href={bookingHref} target="_blank" rel="noopener">
-              Book a free 30-minute call
-            </a>
-            <p>I build {OFFER.perMonth} MCP Apps a month. Next opening: January.</p>
-          </div>
+    <section className="hero" id="hero" aria-labelledby="hero-h">
+      <div className="wrap">
+        <div className="hero-head">
+          <h1 id="hero-h">
+            <span>Your users ask Claude and ChatGPT.</span> <span className="lime">I make your product answer.</span>
+          </h1>
         </div>
 
-        <div className={`hero-stage${auto ? " is-auto" : ""}`} id="app" ref={stageRef}>
-          <p className="hero-title">
-            <span
-              key={landed}
-              ref={titleRef}
-              className={`hero-title-name lime${fly ? " is-away" : ""}${landed ? " is-landed" : ""}`}
-            >
-              {product}
-            </span>
-            <span className="hero-title-rest">, inside the chat</span>
-          </p>
-
-          <div className="hero-chat">
-            <p className="hero-q" key={run}>
-              <span className="vh">A user asks: </span>
-              {demo.question}
+        <div className="hero-grid">
+          <div className="hero-left">
+            <p className="hero-sub">
+              I&rsquo;m Huzair Ahmed Khan, an MCP server and MCP Apps developer. I built the working app on this
+              page. Type your product&rsquo;s name to see it as yours.
             </p>
 
-            <p className={`hero-tool${show(1) ? "" : " is-wait"}`}>
-              <span className={`hero-tool-dot${call.ms != null ? " is-done" : ""}${call.ok ? "" : " is-bad"}`} aria-hidden="true">
-                {call.ms != null && call.ok ? <Check size={13} strokeWidth={3} /> : null}
-              </span>
-              <span>
-                <span className="vh">The assistant calls the tool </span>
-                <code>{MAIN_TOOL}</code> on the MCP server
-              </span>
-              <span className="hero-tool-ms">
-                <Elapsed start={call.start} ms={call.ms} />
-              </span>
-            </p>
+            <form className={`hero-comp${fly ? " is-flying" : ""}`} onSubmit={submit}>
+              <label className="vh" htmlFor="hero-name">
+                Your product&rsquo;s name
+              </label>
+              <div className="hero-comp-field">
+                <input
+                  id="hero-name"
+                  ref={inputRef}
+                  className="hero-comp-input"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  onFocus={onFocus}
+                  placeholder="Your product’s name"
+                  maxLength={MAX_NAME}
+                  autoComplete="off"
+                  autoCapitalize="words"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="go"
+                />
+                <span className="hero-comp-mirror" ref={mirrorRef} aria-hidden="true">
+                  {name}
+                </span>
+                {named ? (
+                  <button type="button" className="hero-comp-reset" onClick={reset}>
+                    Reset
+                  </button>
+                ) : (
+                  <span className="hero-comp-caret" aria-hidden="true" />
+                )}
+              </div>
+              <div className="hero-comp-row">
+                <label className="hero-kind">
+                  <span className="hero-kind-pre">It&rsquo;s {article(kindLabel)}</span>
+                  <span className="hero-kind-pick">
+                    <span className="hero-kind-now" aria-hidden="true">
+                      {kindLabel}
+                      <ChevronDown size={16} strokeWidth={2.2} />
+                    </span>
+                    <select
+                      className="hero-kind-select"
+                      aria-label="Product type"
+                      value={kind}
+                      onChange={(e) => pickKind(e.target.value as Kind)}
+                    >
+                      {KINDS.map((k) => (
+                        <option key={k.id} value={k.id}>
+                          {k.label}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                </label>
+                <button type="submit" className="hero-comp-send">
+                  Put it in the chat
+                  <ArrowUp size={18} strokeWidth={2.4} aria-hidden="true" />
+                </button>
+              </div>
+            </form>
 
-            <div className={`hero-app${show(2) ? "" : " is-wait"}`} ref={appRef}>
-              <LiveApp
-                key={app.key}
-                product={product}
-                kind={auto ? kind : app.kind}
-                expired={expired}
-                onEvent={onEvent}
-                onReconnect={() => setExpired(false)}
-              />
+            <div className="hero-book">
+              <a className="btn" href={bookingHref} target="_blank" rel="noopener">
+                Book a free 30-minute call
+              </a>
+              <p>
+                I build {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
+              </p>
             </div>
 
-            {show(DONE) ? (
-              <p className="hero-a">
-                <span className="vh">The assistant replies: </span>
-                {words.map((x, i) => (
-                  <span key={i} className="hero-w" style={{ animationDelay: `${x.d}s` }}>
-                    {x.w}{" "}
-                  </span>
-                ))}
+            <div className="hero-under">
+              <p className="hero-honest">
+                The app and the MCP server are real and running now. The chat replies are scripted, and the data
+                is made up.
               </p>
-            ) : (
-              <p className="hero-a is-wait" aria-hidden="true">
-                {answer}
-              </p>
-            )}
-
-            <div className="hero-acts" ref={actsRef} role="log" aria-label="What you did in the app">
-              {last ? (
-                <>
-                  <p className={`hero-act${last.note ? " is-note" : ""}`} key={last.id}>
-                    <CornerDownRight size={15} strokeWidth={2} aria-hidden="true" />
-                    <span>{last.text}</span>
-                  </p>
-                  {prev ? (
-                    <p className="hero-act is-old">
-                      Before that: {prev.text}
-                      {older > 0 ? ` (and ${older} more)` : ""}
-                    </p>
-                  ) : null}
-                </>
-              ) : (
-                <p className="hero-act is-hint">
-                  <CornerDownRight size={15} strokeWidth={2} aria-hidden="true" />
-                  <span>Use the app. What you do is written back to the chat here.</span>
-                </p>
-              )}
+              <div className="hero-under-btns">
+                <button type="button" className="hero-link" onClick={expire}>
+                  What if a user&rsquo;s sign-in expires?
+                </button>
+                <button
+                  type="button"
+                  className="hero-link"
+                  onClick={() => setShowLog((s) => !s)}
+                  aria-expanded={showLog}
+                  aria-controls="hero-log"
+                >
+                  {showLog ? "Hide the MCP messages" : "See the MCP messages"}
+                </button>
+              </div>
+              <div id="hero-log" className="hero-log" hidden={!showLog}>
+                <MessageLog events={log} total={total} />
+              </div>
             </div>
           </div>
-          <p className="vh" aria-live="polite">
-            {said}
-          </p>
 
-          <div className="hero-under">
-            <p className="hero-honest">
-              The app and the server are real and running now. The chat replies are scripted, and the data is made
-              up.
-            </p>
-            <div className="hero-under-btns">
-              <button type="button" className="hero-link" onClick={toggleExpiry} aria-pressed={expired}>
-                {expired ? "Sign them back in" : "What happens when their sign-in expires?"}
-              </button>
-              <button
-                type="button"
-                className="hero-link"
-                onClick={() => setShowLog((s) => !s)}
-                aria-expanded={showLog}
-                aria-controls="hero-log"
+          <div className={`hero-stage${auto ? " is-auto" : ""}`} id="app" ref={stageRef}>
+            <p className="hero-title">
+              <span
+                key={landed}
+                ref={titleRef}
+                className={`hero-title-name lime${fly ? " is-away" : ""}${landed ? " is-landed" : ""}`}
               >
-                {showLog ? "Hide the messages" : "See the messages"}
-              </button>
+                {product}
+              </span>
+              <span className="hero-title-rest">, inside the chat</span>
+            </p>
+
+            <div className="hero-chat">
+              <p className={`hero-q${typed === 0 ? " is-wait" : ""}`} key={typeRun}>
+                <span className="vh">A user asks: </span>
+                {typed == null ? (
+                  q
+                ) : (
+                  <>
+                    {q.slice(0, typed)}
+                    <span className="hero-q-rest">{q.slice(typed)}</span>
+                  </>
+                )}
+              </p>
+
+              <p className={`hero-tool${show(1) ? "" : " is-wait"}`}>
+                <span
+                  className={`hero-tool-dot${call.ms != null ? " is-done" : ""}${call.ok ? "" : " is-bad"}`}
+                  aria-hidden="true"
+                >
+                  {call.ms != null && call.ok ? <Check size={13} strokeWidth={3} /> : null}
+                </span>
+                <span>
+                  <span className="vh">The assistant calls the tool </span>
+                  <code>{MAIN_TOOL}</code> on the MCP server
+                </span>
+                <span className="hero-tool-ms">
+                  <Elapsed start={call.start} ms={call.ms} />
+                </span>
+              </p>
+
+              <div className={`hero-app${show(2) ? "" : " is-wait"}`} ref={appRef}>
+                <LiveApp
+                  key={app.key}
+                  product={product}
+                  kind={step === 0 ? app.kind : kind}
+                  expired={expired}
+                  onEvent={onEvent}
+                  onReconnect={onReconnect}
+                  onBlocked={toDialog}
+                />
+              </div>
+
+              {failed ? (
+                <p className="hero-a is-failed">{COULD_NOT_LOAD}</p>
+              ) : show(DONE) ? (
+                <p className="hero-a">
+                  <span className="vh">The assistant replies: </span>
+                  {words.map((x, i) => (
+                    <span key={i} className="hero-w" style={{ animationDelay: `${x.d}s` }}>
+                      {x.w}{" "}
+                    </span>
+                  ))}
+                </p>
+              ) : (
+                <p className="hero-a is-wait" aria-hidden="true">
+                  {answer}
+                </p>
+              )}
+
+              <div className="hero-acts" role="log" aria-label="What you did in the app">
+                {last ? (
+                  <>
+                    <p className={`hero-act${last.note ? " is-note" : ""}`} key={last.id}>
+                      <CornerDownRight size={15} strokeWidth={2} aria-hidden="true" />
+                      <span>{last.text}</span>
+                    </p>
+                    {prev ? (
+                      <p className="hero-act is-old">
+                        Before that: {prev.text}
+                        {older > 0 ? ` (and ${older} more)` : ""}
+                      </p>
+                    ) : null}
+                  </>
+                ) : failed ? null : (
+                  <p className="hero-act is-hint">
+                    <CornerDownRight size={15} strokeWidth={2} aria-hidden="true" />
+                    <span>Use the app. What you do is written back to the chat here.</span>
+                  </p>
+                )}
+              </div>
             </div>
-            <div id="hero-log" className="hero-log" hidden={!showLog}>
-              <MessageLog events={log} total={total} />
-            </div>
+            <p className="vh" aria-live="polite">
+              {said}
+            </p>
           </div>
         </div>
       </div>
 
       {fly ? (
         <motion.span
+          key={run}
           className="hero-fly lime"
           aria-hidden="true"
           style={{ left: fly.x, top: fly.y, fontSize: fly.size, lineHeight: `${fly.line}px` }}
           initial={{ x: 0, y: 0, scale: 1 }}
-          animate={{ x: [0, 0, fly.dx], y: [0, -12, fly.dy], scale: [1, 1.08, fly.scale] }}
-          transition={{ duration: FLIGHT, times: [0, 0.2, 1], ease: ["easeOut", EASE] }}
+          animate={{ x: [0, 0, fly.dx], y: [0, -10, fly.dy], scale: [1, 1.08, fly.scale] }}
+          transition={{ duration: FLIGHT, times: [0, 0.18, 1], ease: ["easeOut", EASE] }}
           onAnimationComplete={onLand}
         >
           {fly.text}

@@ -22,6 +22,7 @@ import { VIEW_HTML } from "@/lib/home/mcp-view";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 10;
 
 const MAX_BODY = 8 * 1024;
 const MAX_NAME = 24;
@@ -45,7 +46,7 @@ const id = z
   .describe("A record id returned by list_attention, e.g. marrowby.");
 
 const cleanProduct = (s?: string) =>
-  [...(s ?? "").replace(/[^\p{L}\p{N} .&'+-]/gu, "")].slice(0, MAX_NAME).join("").trim() ||
+  [...(s ?? "").replace(/[^\p{L}\p{M}\p{N} .&'+-]/gu, "")].slice(0, MAX_NAME).join("").trim() ||
   DEFAULT_PRODUCT;
 
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -273,15 +274,21 @@ export async function POST(req: Request) {
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY)
     return rpcError(413, -32600, "Request too large");
   const body = await req.text();
-  if (body.length > MAX_BODY) return rpcError(413, -32600, "Request too large");
+  if (Buffer.byteLength(body) > MAX_BODY) return rpcError(413, -32600, "Request too large");
+
+  let message: { id?: unknown } | null;
+  try {
+    message = JSON.parse(body);
+  } catch {
+    return rpcError(400, -32700, "The body is not valid JSON");
+  }
+  // One small batch could ask for the whole screen hundreds of times, so batches are refused.
+  if (Array.isArray(message))
+    return rpcError(400, -32600, "Batches are not supported. Send one message per request.");
 
   // The homepage uses this to show what a real expired sign-in looks like.
   if (req.headers.get("x-demo-session") === "expired") {
-    let rpcId: unknown = null;
-    try {
-      const v = JSON.parse(body)?.id;
-      if (typeof v === "number" || typeof v === "string") rpcId = v;
-    } catch {}
+    const rpcId = typeof message?.id === "number" || typeof message?.id === "string" ? message.id : null;
     return rpcError(401, -32001, "Your sign-in expired. Reconnect to continue.", rpcId, {
       "WWW-Authenticate":
         'Bearer error="invalid_token", error_description="The demo session expired"',

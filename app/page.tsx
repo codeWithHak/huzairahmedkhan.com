@@ -17,9 +17,9 @@ import "@/components/home/home.css";
 
 const grotesk = Space_Grotesk({ variable: "--font-grotesk", subsets: ["latin"] });
 
-const title = "MCP Apps and MCP Servers for Software Companies | Huzair Ahmed Khan";
+const title = "MCP Server and MCP Apps Developer for Claude and ChatGPT | Huzair Ahmed Khan";
 const description =
-  "I build the MCP App that puts your product inside Claude and ChatGPT. Working demo on day 5, live on day 10, fixed price.";
+  "I'm Huzair Ahmed Khan. I build the MCP server and MCP App that put your product inside Claude and ChatGPT. Try a live one on this page.";
 
 export const metadata: Metadata = {
   title,
@@ -49,12 +49,12 @@ export default function Home() {
       />
       <div className={`hz ${grotesk.variable}`}>
         <Header />
-        <main id="main">
+        <main id="main-content">
           <Hero />
           <Reach />
+          <Proof />
           <Journey />
           <Offer />
-          <Proof />
           <Faq />
           <Close />
         </main>

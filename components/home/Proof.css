@@ -1,127 +1,123 @@
-.hz .proof { padding-block: 112px 104px; }
+.hz .proof { padding-block: var(--gap) 0; }
 .hz .proof h2 { max-width: 15ch; }
 
-/* JJ Brain. --x0 and --x1 say which slice of the 980px screenshot is shown.
-   The beam runs from the real line in its last row to the enlarged copy below. */
-.hz .proof-jj { margin-top: 36px; }
-.hz .proof-jj h3 { font-size: 34px; letter-spacing: -0.035em; }
-.hz .proof-jj-client { margin-top: 4px; text-wrap: balance; color: var(--ink-3); }
-.hz .proof-jj-body { margin-top: 20px; font-size: 21px; line-height: 1.32; letter-spacing: -0.015em; text-wrap: pretty; }
-.hz .proof-jj-text .muted { margin-top: 14px; text-wrap: balance; }
-.hz .proof-shot { --x0: 2; --x1: 463; --t0: 266; --t1: 463; --shown: calc(var(--x1) - var(--x0)); margin: 36px calc(-1 * var(--gutter)) 0; }
-.hz .proof-shot-crop { overflow: hidden; aspect-ratio: calc(var(--x1) - var(--x0)) / 484; background: #1f1f1f; }
-.hz .proof-shot-crop img { display: block; height: auto; max-width: none; width: calc(980 / var(--shown) * 100%); margin-left: calc(-1 * var(--x0) / var(--shown) * 100%); }
-.hz .proof-beam { height: 48px; background: #1f1f1f; clip-path: polygon(calc((var(--t0) - var(--x0)) / var(--shown) * 100%) 0, calc((var(--t1) - var(--x0)) / var(--shown) * 100%) 0, 100% 100%, 0 100%); }
-.hz .proof-line { margin-top: -1px; background: #1f1f1f; padding-block: 8px 20px; overflow: hidden; }
-/* The phone shows the line up to its colon: 201 of the image's 514 source pixels. */
-.hz .proof-line img { display: block; height: auto; max-width: none; width: calc(514 / 201 * (100% - 16px)); clip-path: inset(0 calc(100% - 201 / 514 * 100%) 0 0); }
-.hz .proof-shot figcaption { padding: 24px var(--gutter) 0; display: grid; gap: 14px; }
-.hz .proof-point { font-size: 21px; line-height: 1.32; letter-spacing: -0.015em; text-wrap: pretty; }
-.hz .proof-point-wide { display: none; }
-.hz .proof-caption { color: var(--ink-3); font-size: 15px; }
+/* JJ Brain. Phones and tablets show a clean cut of the screenshot: the tool names, 270 of
+   its 980px. A bracket marks the five rows the quoted line comes from. */
+.hz .proof-shot { --cut: 270; margin: 36px 0 0; display: grid; grid-template-columns: minmax(0, 52fr) 18px minmax(0, 48fr); align-items: center; }
+.hz .proof-shot-crop { overflow: hidden; aspect-ratio: var(--cut) / 494; border-radius: var(--r-m); background: #1f1f1f; }
+.hz .proof-shot-crop img { display: block; height: auto; max-width: none; width: calc(980 / var(--cut) * 100%); }
+.hz .proof-rail { position: relative; align-self: stretch; }
+.hz .proof-rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.hz .proof-rail path { vector-effect: non-scaling-stroke; }
+.hz .proof-says { display: contents; }
+.hz .proof-shot blockquote { margin: 0; padding-left: 12px; font-size: 19px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.hz .proof-shot code { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.86em; font-weight: 500; letter-spacing: -0.04em; }
+.hz .proof-shot figcaption { grid-column: 1 / -1; margin-top: 14px; color: var(--ink-3); font-size: 14px; text-wrap: pretty; }
+.hz .proof-five { grid-column: 1 / -1; margin-top: 28px; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
 
-/* Before and after, on one scale. The notches along the long bar are real too:
-   --major and --minor are the shares of it taken by a week and a day, or an hour and a quarter. */
-.hz .proof-time { margin-top: 112px; }
-.hz .proof-pair h3 { font-size: 24px; line-height: 1.18; max-width: 22ch; }
-.hz .proof-bars { --h: 92px; margin-top: 24px; }
-.hz .proof-bars p { position: relative; height: var(--h); display: flex; align-items: center; }
-.hz .proof-bar { position: absolute; inset: 0 auto 0 0; width: 100%; transform-origin: 0 50%; }
-.hz .proof-before .proof-bar { background: var(--ink-3); }
-.hz .proof-before::after { content: ""; position: absolute; inset: 0; clip-path: inset(0 3px 0 0); background:
-  repeating-linear-gradient(90deg, transparent 0 calc(var(--major) - 2px), var(--bg) 0 var(--major)) 0 100% / 100% 38% no-repeat,
-  repeating-linear-gradient(90deg, transparent 0 calc(var(--minor) - 1px), var(--bg) 0 var(--minor)) 0 100% / 100% 18% no-repeat; }
-.hz .proof-before-label { position: absolute; left: 0; top: 14%; line-height: 1; padding-left: 14px; color: var(--bg); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
-.hz .proof-now { margin-top: 8px; }
-.hz .proof-now .proof-bar { width: calc(var(--share) * 100%); background: var(--ink); }
-.hz .proof-now-label { padding-left: calc(var(--share) * 100% + 16px); font-size: 82px; font-weight: 700; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
-.hz .proof-pair-small { margin-top: 64px; }
-.hz .proof-pair-small .proof-bars { --h: 64px; }
-.hz .proof-pair-small .proof-now-label { font-size: 48px; letter-spacing: -0.045em; }
-.hz .proof-pair-small .proof-before-label { font-size: 22px; }
-.hz .proof-note { margin-top: 24px; color: var(--ink-3); font-size: 15px; max-width: 52ch; text-wrap: pretty; }
+.hz .proof-jj { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line-2); display: grid; gap: 18px; }
+.hz .proof-jj h3 { font-size: 36px; letter-spacing: -0.04em; line-height: 1; }
+.hz .proof-jj-name p { margin-top: 6px; color: var(--ink-3); font-size: 16px; }
+.hz .proof-jj-body { font-size: 19px; line-height: 1.36; letter-spacing: -0.01em; text-wrap: pretty; }
+.hz .proof-jj-more { display: grid; gap: 12px; color: var(--ink-2); font-size: 16px; text-wrap: pretty; }
+.hz .proof-link { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--ink); font-size: 17px; font-weight: 600; letter-spacing: -0.01em; text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.hz .proof-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; transition: transform 0.2s var(--ease); }
+@media (hover: hover) { .hz .proof-link:hover { text-decoration-color: currentColor; } .hz .proof-link:hover svg { transform: translateX(4px); } }
 
-.hz .proof-bars[data-run] .proof-bar { animation: proof-grow 2.2s 0.3s linear backwards; }
-.hz .proof-bars[data-run] .proof-now .proof-bar { animation-duration: calc(2.2s * var(--share)); }
+/* The other work. Every bar is on one true scale: the muted one is the old time. */
+.hz .proof-also { margin-top: var(--gap); }
+.hz .proof-also h3 { font-size: 28px; letter-spacing: -0.035em; line-height: 1.05; max-width: 16ch; }
+.hz .proof-also h3 + .proof-pair { margin-top: 32px; }
+.hz .proof-pair + .proof-pair { margin-top: 40px; }
+.hz .proof-pair h4 { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; max-width: 30ch; }
+.hz .proof-before { position: relative; margin-top: 14px; padding-bottom: 20px; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.hz .proof-before .proof-bar { position: absolute; inset: auto 0 0; height: 14px; background: var(--ink-3); transform-origin: 0 50%; }
+.hz .proof-now { margin-top: 6px; display: flex; align-items: center; gap: 12px; }
+.hz .proof-now .proof-bar { flex: none; width: max(3px, calc(var(--share) * 100%)); height: 54px; background: var(--ink); }
+.hz .proof-now-label { font-size: clamp(48px, 15.4vw, 60px); font-weight: 700; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.hz .proof-note { margin-top: 16px; color: var(--ink-3); font-size: 14px; text-wrap: pretty; }
+
+.hz .proof-pair[data-state="armed"] .proof-before .proof-bar { transform: scaleX(0); }
+.hz .proof-pair[data-state="armed"] .proof-now { opacity: 0; }
+.hz .proof-pair[data-state="run"] .proof-before .proof-bar { animation: proof-grow 0.9s cubic-bezier(0.3, 0, 0.2, 1) backwards; }
+.hz .proof-pair[data-state="run"] .proof-now { animation: proof-snap 0.12s 0.9s linear backwards; }
 @keyframes proof-grow { from { transform: scaleX(0); } }
+@keyframes proof-snap { from { opacity: 0; } }
 
 /* The match. */
-.hz .proof-match { margin-top: 120px; }
-.hz .proof-match h3 { font-size: 24px; line-height: 1.2; font-weight: 500; }
-.hz .proof-match-value { display: block; font-size: min(34vw, 150px); font-weight: 700; letter-spacing: -0.045em; line-height: 0.85; margin: 0 0 24px -0.04em; }
-.hz .proof-match-text .muted { margin-top: 12px; text-wrap: balance; }
-.hz .proof-field { display: block; height: auto; }
-/* Whole device pixels per mark, so the field stays even. */
-.hz .proof-field-phone { margin-top: 28px; width: 100%; width: round(down, 100%, 38.6667px); }
-.hz .proof-field-wide { display: none; }
-.hz .proof-after { margin-top: 48px; font-size: 36px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
+.hz .proof-match { margin-top: 56px; }
+.hz .proof-match-value { font-size: min(33vw, 150px); font-weight: 700; letter-spacing: -0.055em; line-height: 0.8; margin-left: -0.04em; }
+.hz .proof-match-what { margin-top: 20px; color: var(--ink-2); font-size: 17px; max-width: 34ch; text-wrap: pretty; }
+.hz .proof-match-after { margin-top: 10px; font-size: 24px; font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.hz .proof-field { display: block; height: auto; margin-top: 24px; }
+/* Whole pixels per mark, so the field stays even. */
+.hz .proof-field-phone { display: none; width: 232px; }
+.hz .proof-field-wide { width: 290px; }
+@media (max-width: 339px) { .hz .proof-field-phone { display: block; } .hz .proof-field-wide { display: none; } }
+.hz .proof-field-cover { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+.hz .proof-match[data-state="armed"] .proof-field-cover { opacity: 1; }
+.hz .proof-match[data-state="armed"] .proof-field-gaps { opacity: 0; }
+.hz .proof-match[data-state="run"] .proof-field-cover { animation: proof-fill 1.05s steps(25, end) backwards; }
+.hz .proof-match[data-state="run"] .proof-field-gaps { animation: proof-snap 0.15s 1.1s linear backwards; }
+@keyframes proof-fill { from { opacity: 1; transform: none; } to { opacity: 1; transform: scaleY(0); } }
 
 @media (min-width: 600px) {
   .hz .proof h2 { max-width: 22ch; }
-  .hz .proof-shot { --x1: 776; --t1: 776; margin-inline: 0; }
-  .hz .proof-beam { height: 64px; }
-  .hz .proof-line { padding-block: 10px 22px; }
-  .hz .proof-line img { width: 100%; clip-path: none; }
-  .hz .proof-shot figcaption { padding-inline: 0; }
-  .hz .proof-bars { --h: 120px; }
-  .hz .proof-now-label { font-size: 120px; padding-left: calc(var(--share) * 100% + 24px); }
-  .hz .proof-before-label { font-size: 40px; padding-left: 24px; }
-  .hz .proof-pair h3 { font-size: 28px; max-width: 26ch; }
-  .hz .proof-pair-small .proof-bars { --h: 72px; }
-  .hz .proof-pair-small .proof-now-label { font-size: 72px; }
-  .hz .proof-match h3 { font-size: 28px; max-width: 24ch; }
-  .hz .proof-field-phone { display: none; }
-  .hz .proof-field-wide { display: block; margin-top: 36px; width: 580px; width: round(down, 100%, 72.5px); }
-  .hz .proof-after { font-size: 48px; }
+  .hz .proof-shot { grid-template-columns: 300px 28px minmax(0, 1fr); margin-top: 48px; }
+  .hz .proof-shot blockquote { padding-left: 24px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em; }
+  .hz .proof-five { max-width: 30ch; font-size: 24px; }
+  .hz .proof-jj { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 24px; }
+  .hz .proof-jj-name { grid-column: 1 / -1; }
+  .hz .proof-also h3 { font-size: 36px; max-width: none; }
+  .hz .proof-pair h4 { font-size: 19px; max-width: none; }
+  .hz .proof-before { margin-top: 12px; padding: 0; display: flex; align-items: center; height: 44px; color: var(--bg); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .hz .proof-before .proof-bar { inset: 0; height: auto; }
+  .hz .proof-before-label { position: relative; padding-left: 14px; }
+  .hz .proof-now { margin-top: 8px; gap: 18px; }
+  .hz .proof-now .proof-bar { height: 80px; }
+  .hz .proof-now-label { font-size: 88px; }
+  .hz .proof-pair + .proof-pair { margin-top: 48px; }
+  .hz .proof-match { margin-top: 72px; }
+  .hz .proof-match-value { font-size: 120px; }
+  .hz .proof-field-wide { width: 435px; }
 }
 
-@media (min-width: 1000px) {
-  .hz .proof { padding-block: 176px 160px; }
-  .hz .proof-jj { margin-top: 72px; }
-  .hz .proof-jj-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 40px; }
-  .hz .proof-jj-text > * { grid-column: 2; }
-  .hz .proof-jj-text h3, .hz .proof-jj-client { grid-column: 1; }
-  .hz .proof-jj-body { grid-area: 1 / 2 / span 2; margin-top: 0; }
-  .hz .proof-jj h3 { font-size: 44px; }
-  .hz .proof-jj-body { font-size: 22px; }
-  .hz .proof-jj-text .muted { font-size: 16px; }
-  .hz .proof-shot { --x0: 0; --x1: 980; margin-top: 56px; }
-  .hz .proof-beam { height: 80px; }
-  .hz .proof-line { padding-block: 14px 34px; }
-  .hz .proof-shot figcaption { grid-template-columns: minmax(0, 1fr) 240px; gap: 64px; padding-top: 32px; }
-  .hz .proof-point { font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; max-width: 34ch; }
-  .hz .proof-point-wide { display: inline; }
-  .hz .proof-caption { padding-top: 8px; }
-
-  .hz .proof-time { margin-top: 184px; }
-  .hz .proof-pair-big h3 { font-size: 36px; letter-spacing: -0.03em; max-width: 24ch; }
-  .hz .proof-pair-big .proof-bars { --h: clamp(140px, 12.5vw, 176px); margin-top: 32px; }
-  .hz .proof-pair-big .proof-now-label { font-size: clamp(136px, 13vw, 184px); padding-left: calc(var(--share) * 100% + 36px); }
-  .hz .proof-pair-big .proof-before-label { font-size: 56px; padding-left: 32px; }
-  .hz .proof-pair-small { margin-top: 104px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
-  .hz .proof-pair-small .proof-bars { margin-top: 0; }
-  .hz .proof-note { margin-top: 28px; margin-left: calc(5 / 12 * (100% - 40px) + 40px); }
-
-  .hz .proof-match { margin-top: 184px; display: grid; grid-template-columns: 580px minmax(0, 1fr); gap: 48px; align-items: end; }
-  .hz .proof-match-text { order: 2; }
-  .hz .proof-field-wide { margin-top: 0; width: 580px; }
-  .hz .proof-match-value { font-size: 128px; }
-  .hz .proof-after { margin-top: 80px; font-size: clamp(48px, 5.2vw, 72px); }
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hz .proof-match { display: grid; grid-template-columns: minmax(0, 1fr) 435px; column-gap: 40px; align-items: end; }
+  .hz .proof-match > * { grid-column: 1; }
+  .hz .proof-field-wide { grid-area: 1 / 2 / span 3; margin-top: 0; }
+  .hz .proof-match > .proof-note { grid-column: 2; }
 }
 
-@media (min-width: 1300px) {
-  .hz .proof-match { grid-template-columns: 725px minmax(0, 1fr); gap: 56px; }
-  .hz .proof-field-wide { width: 725px; }
-  .hz .proof-match-value { font-size: 172px; }
-}
-
-
-/* Room for the story beside the screenshot. */
+/* From here the whole screenshot fits at a readable size. */
 @media (min-width: 1200px) {
-  .hz .proof-jj { position: relative; --side: 27%; }
-  .hz .proof-jj-text { display: block; position: absolute; left: 0; top: 0; width: calc(var(--side) - 40px); }
-  .hz .proof-jj-body { margin-top: 20px; }
-  .hz .proof-shot { margin-top: 0; }
-  .hz .proof-shot-crop { margin-left: var(--side); }
-  .hz .proof-beam { height: 104px; clip-path: polygon(calc(27% + 73% * var(--t0) / 980) 0, calc(27% + 73% * var(--t1) / 980) 0, 100% 100%, 0 100%); }
+  .hz .proof-shot { --cut: 980; grid-template-columns: minmax(0, 8fr) 44px minmax(0, 4fr); margin-top: 64px; }
+  .hz .proof-says { display: block; padding-left: 28px; }
+  .hz .proof-shot blockquote { padding: 0; font-size: clamp(36px, 3vw, 46px); }
+  .hz .proof-five { margin-top: 24px; font-size: 19px; font-weight: 400; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-2); max-width: 32ch; }
+  .hz .proof-cropped { display: none; }
+  .hz .proof-jj { margin-top: 48px; padding-top: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; }
+  .hz .proof-jj-name { grid-column: auto; }
+  .hz .proof-link { grid-area: 2 / 1; align-self: end; }
+  .hz .proof-jj-body, .hz .proof-jj-more { grid-row: 1 / span 2; }
+  .hz .proof-jj h3 { font-size: 48px; }
+  .hz .proof-jj-body { font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+
+  .hz .proof-also h3 { font-size: 44px; }
+  .hz .proof-also h3 + .proof-pair { margin-top: 48px; }
+  .hz .proof-also-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 72px; align-items: start; }
+  .hz .proof-now .proof-bar { height: 96px; }
+  .hz .proof-now-label { font-size: 112px; }
+  .hz .proof-before { height: 48px; }
+  .hz .proof-pair + .proof-pair { margin-top: 72px; }
+  .hz .proof-match { margin-top: 0; display: block; }
+  .hz .proof-match-value { font-size: 144px; }
+  .hz .proof-match-after { font-size: 28px; }
+  .hz .proof-field-wide { margin-top: 32px; }
+}
+
+@media (min-width: 1700px) {
+  .hz .proof-field-wide { width: 580px; }
+  .hz .proof-now-label { font-size: 128px; }
+  .hz .proof-now .proof-bar { height: 108px; }
 }

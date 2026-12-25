@@ -1,6 +1,6 @@
-// What the Reach and Journey sections say about one question, per product kind.
-// Questions, answers and records come from the shared sample data, so every number matches the live app.
-// Maya is a made-up user. Only her role and what she may see are defined here.
+// What the Journey section says about one question, per product kind.
+// Questions and records come from the shared sample data, so every number matches the live app.
+// Maya is an example user. Only her role and what she may see are defined here.
 import { DEMO, DEFAULT_PRODUCT, inSentence, type Kind } from "@/lib/home/demo-data";
 
 export const TOOL = "list_attention";
@@ -14,8 +14,6 @@ const WHO: Record<Kind, { role: string; scope: string; others: string; path: str
   store: { role: "store manager", scope: "her store", others: "Other stores' products", path: "/products" },
   projects: { role: "project lead", scope: "her projects", others: "Other teams' tasks", path: "/tasks" },
 };
-
-const NUMBER = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
 export type Story = ReturnType<typeof storyFor>;
 
@@ -33,38 +31,27 @@ export function storyFor(kind: Kind, product: string) {
     p,
     named,
     question: d.question,
-    answer: d.answer(product),
     heading: d.heading,
     noun: d.noun,
     count,
-    countWord: NUMBER[count] ?? String(count),
     shown,
     more: count - shown.length,
     action: d.action.label,
     approve: d.action.approve,
-    draftOf: d.action.title.toLowerCase(),
     ...who,
-    get: `GET ${who.path}`,
+    get: `GET ${who.path}?owner=${USER.toLowerCase()}`,
     steps: [
       {
         title: "Your user asks",
-        body: `${USER} is a ${who.role}. She asks Claude or ChatGPT about ${p}, in her own words.`,
-      },
-      {
-        title: "The assistant calls your MCP server",
-        body: "The assistant picks one of your tools and sends the question as a short, exact request.",
+        body: "The assistant picks the right tool and sends it a request.",
       },
       {
         title: "Your server checks who's asking",
-        body: `${USER} signed in as herself, so the request can only reach ${who.scope}.`,
-      },
-      {
-        title: "Your API answers",
-        body: `It's the API you already have, unchanged. Her ${NUMBER[count]?.toLowerCase() ?? count} ${d.noun.many} come back. Everyone else's stay where they are.`,
+        body: `${USER} is signed in, so your API returns her ${d.noun.many} only. She can't see anyone else's.`,
       },
       {
         title: "Your screen opens in the chat",
-        body: `A click goes back the same way, and nothing is sent until ${USER} approves the draft.`,
+        body: `${USER} can act from the chat. Nothing is sent until she approves the draft.`,
       },
     ],
   };

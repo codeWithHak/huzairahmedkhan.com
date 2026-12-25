@@ -1,83 +1,127 @@
 "use client";
-// The visitor's brief: two fields they can edit, the lines the page filled in, and the three ways out.
-// Used on the closing sheet and in the phone sheet.
-import { useId, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
-import { WHATSAPP_URL } from "@/lib/home/content";
+// The visitor's brief: what they can fill in, the lines the page fills in for them, and the three ways out.
+// Used on the closing sheet ("close") and in the phone sheet ("sheet"). Empty parts are simply not shown.
+import { useRef } from "react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { KINDS, type Kind } from "@/lib/home/demo-data";
-import { MAX_NAME, useHome } from "../store";
+import { fmt, fmtLong, iso, plan } from "@/lib/home/dates";
+import { MAX_ASK, MAX_NAME, useHome } from "../store";
 import { briefPrompt } from "./prompt";
 import { useCopy } from "./useCopy";
 import "./brief.css";
 
-export function BriefFields() {
-  const { name, setName, kind, setKind } = useHome();
-  const id = useId();
+type Where = "close" | "sheet";
+
+// A realistic first question for each kind of product, shown until they type their own.
+const ASK_EXAMPLE: Record<Kind, string> = {
+  crm: "Which renewals are at risk this quarter?",
+  helpdesk: "Which customers have waited longest for a reply?",
+  store: "Which orders are stuck before shipping?",
+  projects: "What is blocking this week's release?",
+};
+
+const short = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const sentence = (xs: string[]) =>
+  xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+
+export function BriefFields({ at }: { at: Where }) {
+  const { name, setName, kind, setKind, ask, setAsk } = useHome();
+  const left = MAX_ASK - ask.length;
   return (
     <div className="brief-fields">
-      <label htmlFor={`${id}n`}>Product</label>
-      <input
-        id={`${id}n`}
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        placeholder="Your product's name"
-        maxLength={MAX_NAME}
-        autoComplete="off"
-        autoCapitalize="words"
-        spellCheck={false}
-        enterKeyHint="done"
-      />
-      <label htmlFor={`${id}k`}>Type</label>
-      <select id={`${id}k`} value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
-        {KINDS.map((k) => (
-          <option key={k.id} value={k.id}>
-            {k.label}
-          </option>
-        ))}
-      </select>
+      <div className="brief-f is-name">
+        <label htmlFor={`${at}-name`}>Product</label>
+        <input
+          id={`${at}-name`}
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Its name"
+          maxLength={MAX_NAME}
+          autoComplete="off"
+          autoCapitalize="words"
+          spellCheck={false}
+          enterKeyHint="done"
+        />
+      </div>
+      <div className="brief-f is-kind">
+        <label htmlFor={`${at}-kind`}>Type</label>
+        <select id={`${at}-kind`} value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
+          {KINDS.map((k) => (
+            <option key={k.id} value={k.id}>
+              {k.label}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="brief-f is-ask">
+        <label htmlFor={`${at}-ask`}>
+          What should your users be able to ask first? <span>Optional</span>
+        </label>
+        <textarea
+          id={`${at}-ask`}
+          rows={2}
+          value={ask}
+          onChange={(e) => setAsk(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), e.currentTarget.blur())}
+          placeholder={ASK_EXAMPLE[kind]}
+          maxLength={MAX_ASK}
+          enterKeyHint="done"
+          aria-describedby={`${at}-ask-left`}
+        />
+        <p id={`${at}-ask-left`} className="brief-left" aria-live="polite">
+          {left <= 30 ? `${left} left` : ""}
+        </p>
+      </div>
     </div>
   );
 }
 
-/** Everything in the brief after the product line, plus a nudge for each part still missing. */
-export function BriefLines({ onNavigate }: { onNavigate?: () => void }) {
-  const { brief, tried, startPicked } = useHome();
-  const lines = brief.slice(1).map((l) => {
-    const i = l.indexOf(": ");
-    return i < 0 ? { k: "", v: l } : { k: l.slice(0, i), v: l.slice(i + 2) };
-  });
+/** The three Mondays, and every line the page has filled in. Lines slide in as they appear. */
+export function BriefLines({ at }: { at: Where }) {
+  const { options, start, startPicked, setStart, tried } = useHome();
+  const reduce = useReducedMotion();
+  const live = start && startPicked ? plan(start).live : null;
+  const lines = [
+    ...(live ? [{ k: "live", text: <>MCP server live by <b><time dateTime={iso(live)} aria-label={fmtLong(live)}>{fmt(live)}</time></b></> }] : []),
+    ...(tried.length ? [{ k: "tried", text: <>In the live app you {sentence(tried)}</> }] : []),
+  ];
   return (
-    <ul className="brief-lines">
-      {lines.map((l) => (
-        <li key={l.k}>
-          <b>{l.k}</b>
-          <span>{l.v}</span>
-        </li>
-      ))}
-      {!tried.length && (
-        <li className="is-open">
-          <b>Tried on the page</b>
-          <span>
-            Nothing yet.{" "}
-            <a href="#hero" onClick={onNavigate}>
-              Try the live app
-            </a>
-          </span>
-        </li>
-      )}
-      {!startPicked && (
-        <li className="is-open">
-          <b>Preferred start</b>
-          <span>
-            Not picked yet.{" "}
-            <a href="#offer" onClick={onNavigate}>
-              Pick a Monday
-            </a>
-          </span>
-        </li>
-      )}
-    </ul>
+    <div className="brief-plan">
+      <fieldset className="brief-start">
+        <legend>Start on a Monday</legend>
+        <div className="brief-mondays">
+          {(options.length ? options : [null, null, null]).map((o, i) => (
+            <label key={i}>
+              <input
+                type="radio"
+                name={`${at}-start`}
+                className="vh"
+                disabled={!o}
+                checked={!!o && !!start && startPicked && iso(o) === iso(start)}
+                onChange={() => o && setStart(o)}
+              />
+              <span>{o ? short(o) : "\u00a0"}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <ul className="brief-lines" aria-live="polite">
+        <AnimatePresence initial={false}>
+          {lines.map((l) => (
+            <motion.li
+              key={l.k}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {l.text}
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+    </div>
   );
 }
 
@@ -94,39 +138,46 @@ function BookButton({ magnetic }: { magnetic?: boolean }) {
   const y = useSpring(ty, spring);
   const lx = useSpring(tlx, spring);
   const ly = useSpring(tly, spring);
-  const on = magnetic && !reduce;
 
-  // The one magnetic button on the page: it leans toward a mouse, and does nothing for touch.
+  // The one magnetic button on the page: it leans toward a mouse, and does nothing for touch or reduced motion.
+  // The style is always passed, so the server and the browser render the same thing.
   const move = (e: React.PointerEvent) => {
-    if (!on || e.pointerType !== "mouse" || !ref.current) return;
+    if (!magnetic || reduce || e.pointerType !== "mouse" || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
     const dx = e.clientX - (r.left + r.width / 2);
     const dy = e.clientY - (r.top + r.height / 2);
-    tx.set(dx * 0.12);
-    ty.set(dy * 0.3);
-    tlx.set(dx * 0.05);
+    tx.set(dx * 0.1);
+    ty.set(dy * 0.28);
+    tlx.set(dx * 0.04);
     tly.set(dy * 0.1);
   };
   const leave = () => [tx, ty, tlx, tly].forEach((v) => v.set(0));
 
+  if (!magnetic) {
+    return (
+      <a className="btn brief-book" href={bookingHref} target="_blank" rel="noopener">
+        Book a free 30-minute call
+      </a>
+    );
+  }
   return (
     <motion.a
       ref={ref}
-      className="brief-book"
+      className="btn brief-book"
       href={bookingHref}
       target="_blank"
       rel="noopener"
-      style={on ? { x, y } : undefined}
+      style={{ x, y }}
       onPointerMove={move}
       onPointerLeave={leave}
     >
-      <motion.span style={on ? { x: lx, y: ly } : undefined}>Book this call</motion.span>
+      <motion.span style={{ x: lx, y: ly }}>Book a free 30-minute call</motion.span>
     </motion.a>
   );
 }
 
 export function BriefActions({ magnetic }: { magnetic?: boolean }) {
-  const { named, product, kind, brief } = useHome();
+  const { named, product, kind, brief, whatsappHref } = useHome();
   const { state, copy } = useCopy();
   const label = KINDS.find((k) => k.id === kind)!.label;
   const prompt = briefPrompt({ named, product, label, brief });
@@ -136,15 +187,15 @@ export function BriefActions({ magnetic }: { magnetic?: boolean }) {
       <BookButton magnetic={magnetic} />
       <p className="brief-note">Your brief goes into the booking notes. You can edit it there.</p>
       <div className="brief-more">
-        <button type="button" className="brief-copy" onClick={() => copy(prompt)}>
-          Copy as a prompt
+        <button type="button" className="btn ghost brief-copy" onClick={() => copy(prompt)}>
+          Copy this brief for your own AI
         </button>
-        <a className="brief-wa" href={WHATSAPP_URL} target="_blank" rel="noopener">
+        <a className="brief-wa" href={whatsappHref} target="_blank" rel="noopener">
           Or message me on WhatsApp
         </a>
       </div>
       <p className="brief-status" role="status">
-        {state === "copied" && "Copied. Paste it into your own assistant to think through your first tools."}
+        {state === "copied" && "Copied. Paste it into your own AI to think through your first tools."}
         {state === "failed" && "Your browser blocked the copy. Select the text below and copy it."}
       </p>
       {state === "failed" && (

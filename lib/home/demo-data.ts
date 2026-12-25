@@ -65,8 +65,8 @@ export type DemoKind = {
   found: string;
   noun: { one: string; many: string };
   columns: { title: string; main: string; side: string };
-  /** How the header total reads: prefix + number + suffix. */
-  total: { prefix: string; suffix: string };
+  /** How the header total reads: prefix + number + suffix. `one` is the suffix after a 1. */
+  total: { prefix: string; suffix: string; one: string };
   /** Label of the quick filter that keeps the `hot` records. */
   hotLabel: string;
   sorts: [DemoSort, DemoSort];
@@ -85,14 +85,14 @@ export const AUDIT_LINE_EDITED =
 const CRM: DemoKind = {
   id: "crm",
   label: "CRM",
-  question: "Which deals over $10k went quiet this week?",
+  question: "Which deals over $10k have gone quiet?",
   answer: (p) =>
-    `Five deals in ${inSentence(p)} passed a week without a reply. They add up to $133,500. Marrowby Freight is the biggest and has been quiet the longest.`,
+    `Five deals in ${inSentence(p)} have had no reply for a week or more. They add up to $133,500. Marrowby Freight is the biggest and has been quiet the longest.`,
   heading: "Quiet deals",
   found: "Found 5 quiet deals",
   noun: { one: "deal", many: "deals" },
   columns: { title: "Company", main: "Value", side: "Quiet for" },
-  total: { prefix: "$", suffix: " in total" },
+  total: { prefix: "$", suffix: " in total", one: " in total" },
   hotLabel: "Over $20k",
   sorts: [
     { id: "wait", label: "Quiet longest", by: "sideNum", dir: -1 },
@@ -239,14 +239,14 @@ const CRM: DemoKind = {
     {
       id: "kestrel",
       title: "Kestrel Yard Builders",
-      sub: "Maya Trent",
+      sub: "Nora Trent",
       main: "$12,600",
       side: "7 days quiet",
       mainNum: 12600,
       sideNum: 7,
       amount: 12600,
       hot: false,
-      who: "Maya Trent, Office Manager",
+      who: "Nora Trent, Office Manager",
       fields: [
         { label: "Value", value: "$12,600 a year" },
         { label: "Stage", value: "Demo done" },
@@ -254,17 +254,17 @@ const CRM: DemoKind = {
         { label: "Size", value: "48 people" },
       ],
       history: [
-        { when: "8 days ago", what: "You gave Maya a demo" },
-        { when: "7 days ago", what: "Maya sent a payroll file to test" },
+        { when: "8 days ago", what: "You gave Nora a demo" },
+        { when: "7 days ago", what: "Nora sent a payroll file to test" },
         { when: "Yesterday", what: "The test import passed" },
       ],
       draft: {
         id: "draft-kestrel",
         lines: [
-          { label: "To", value: "Maya Trent" },
+          { label: "To", value: "Nora Trent" },
           { label: "Subject", value: "Your payroll file works" },
         ],
-        body: "Hi Maya,\n\nI tested the payroll file you sent. All 48 people came through with the right hours, and you don't need to change anything on your side.\n\nWould you like to see it with last month's numbers?",
+        body: "Hi Nora,\n\nI tested the payroll file you sent. All 48 people came through with the right hours, and you don't need to change anything on your side.\n\nWould you like to see it with last month's numbers?",
       },
       did: "the follow-up to Kestrel Yard Builders",
     },
@@ -274,14 +274,14 @@ const CRM: DemoKind = {
 const HELPDESK: DemoKind = {
   id: "helpdesk",
   label: "Helpdesk",
-  question: "Which tickets are about to miss our reply time?",
+  question: "Which tickets are about to miss our 4-hour reply time?",
   answer: (p) =>
-    `Five tickets in ${inSentence(p)} hit the 4-hour reply limit within two hours. Three have less than an hour left. Mina Farrow at Corriedale Books is first, with 18 minutes.`,
+    `Five tickets in ${inSentence(p)} will pass the 4-hour limit in the next two hours. Three have less than an hour left. The most urgent is from Mina Farrow at Corriedale Books, with 18 minutes left.`,
   heading: "Due for a reply",
   found: "Found 5 tickets due for a reply",
   noun: { one: "ticket", many: "tickets" },
   columns: { title: "Ticket", main: "Time left", side: "People affected" },
-  total: { prefix: "", suffix: " people affected" },
+  total: { prefix: "", suffix: " people affected", one: " person affected" },
   hotLabel: "Under 1 hour",
   sorts: [
     { id: "time", label: "Least time", by: "mainNum", dir: 1 },
@@ -465,12 +465,12 @@ const STORE: DemoKind = {
   label: "Online store",
   question: "What will sell out in the next 7 days?",
   answer: (p) =>
-    `Five products in ${inSentence(p)} will sell out within 7 days. The charcoal linen apron goes first, in 3 days. A month of stock for all five costs $6,390.`,
+    `At today's pace, five products in ${inSentence(p)} will sell out in the next 7 days. The charcoal linen apron goes first, in 3 days. Restocking all five for a month costs $6,390.`,
   heading: "Selling out",
   found: "Found 5 products selling out",
   noun: { one: "product", many: "products" },
   columns: { title: "Product", main: "Sells out in", side: "In stock" },
-  total: { prefix: "$", suffix: " to restock" },
+  total: { prefix: "$", suffix: " to restock", one: " to restock" },
   hotLabel: "Under 5 days",
   sorts: [
     { id: "days", label: "Soonest", by: "mainNum", dir: 1 },
@@ -652,14 +652,14 @@ const STORE: DemoKind = {
 const PROJECTS: DemoKind = {
   id: "projects",
   label: "Project tool",
-  question: "Which tasks are going to miss their due date?",
+  question: "Which tasks will miss their due date?",
   answer: (p) =>
-    `Five tasks in ${inSentence(p)} need more time than they have. “Import old invoices” is furthest behind, by 5 days. Together the five hold up 10 other tasks.`,
+    `Five tasks in ${inSentence(p)} will miss their due date. “Import old invoices” is the furthest behind, by 5 days. Together, the five hold up 10 other tasks.`,
   heading: "Running late",
   found: "Found 5 tasks running late",
   noun: { one: "task", many: "tasks" },
   columns: { title: "Task", main: "Late by", side: "Tasks held up" },
-  total: { prefix: "", suffix: " tasks held up" },
+  total: { prefix: "", suffix: " tasks held up", one: " task held up" },
   hotLabel: "Over 2 days",
   sorts: [
     { id: "late", label: "Latest first", by: "mainNum", dir: -1 },
@@ -848,9 +848,12 @@ export const DEMO: Record<Kind, DemoKind> = {
 export const findRecord = (kind: Kind, id: string) =>
   DEMO[kind].records.find((r) => r.id === id);
 
-/** "$133,500 in total" for whichever records are still open. */
-export const totalLine = (kind: Kind, records: DemoRecord[] = DEMO[kind].records) => {
-  const { prefix, suffix } = DEMO[kind].total;
+/** The list's total in two parts, so the figure can stand out: ["$133,500", " in total"]. */
+export const totalParts = (kind: Kind): [figure: string, rest: string] => {
+  const { records, total } = DEMO[kind];
   const sum = records.reduce((n, r) => n + r.amount, 0);
-  return `${prefix}${sum.toLocaleString("en-US")}${suffix}`;
+  return [`${total.prefix}${sum.toLocaleString("en-US")}`, sum === 1 ? total.one : total.suffix];
 };
+
+/** "$133,500 in total" */
+export const totalLine = (kind: Kind) => totalParts(kind).join("");

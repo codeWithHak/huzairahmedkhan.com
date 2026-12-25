@@ -1,12 +1,15 @@
 import { FAQ } from "@/lib/home/content";
 import "./Faq.css";
 
+const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const count = WORDS[FAQ.length] ?? String(FAQ.length);
+
 export function Faq() {
   return (
     <section id="faq" className="faq" aria-labelledby="faq-title">
       <div className="wrap faq-grid">
         <h2 id="faq-title">
-          Questions people ask <span className="lime">before booking.</span>
+          Before you book. <span className="lime">{count} straight answers.</span>
         </h2>
         <div className="faq-list">
           {FAQ.map(({ q, a }, i) => (

@@ -62,6 +62,8 @@ for (const kind of Object.keys(totals)) {
 
 const dirty = await c.callTool({ name: "list_attention", arguments: { kind: "crm", product: "<img src=x onerror=1>" } });
 assert.doesNotMatch(dirty.structuredContent.product, /[<>="]/);
+const thai = await c.callTool({ name: "list_attention", arguments: { kind: "crm", product: "ร้านน้ำ हिन्दी" } });
+assert.equal(thai.structuredContent.product, "ร้านน้ำ हिन्दी");
 const fails = async (name, args) => {
   try {
     return (await c.callTool({ name, arguments: args })).isError === true;
@@ -87,7 +89,19 @@ assert.equal(e.error.code, -32001);
 await assert.rejects(connect({ "x-demo-session": "expired" }));
 ok(`expired sign-in: 401, "${e.error.message}"`);
 
+const batch = await raw(Array.from({ length: 40 }, (_, id) => ({ jsonrpc: "2.0", id, method: "resources/read", params: { uri } })));
+assert.equal(batch.status, 400);
+const batchText = await batch.text();
+assert.equal(JSON.parse(batchText).error.code, -32600);
+assert.ok(batchText.length < 300);
+assert.equal((await raw([call], { "x-demo-session": "expired" })).status, 400);
+const broken = await raw("{");
+assert.equal(broken.status, 400);
+assert.equal((await broken.json()).error.code, -32700);
+ok("batches 400 with a short answer, broken JSON 400");
+
 assert.equal((await raw("x".repeat(9000))).status, 413);
+assert.equal((await raw(JSON.stringify("é".repeat(4500)))).status, 413);
 assert.equal((await raw(call, { origin: "https://example.com" })).status, 200);
 assert.equal((await fetch(url)).status, 405);
 ok("large bodies 413, other origins 200, GET 405");

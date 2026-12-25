@@ -1,19 +1,21 @@
-/* Header. Scrolls away on phones; stays on wider screens. */
+/* Header. Scrolls away on phones; stays on wider screens. Same edges as every section. */
 .hz .hdr { position: relative; z-index: 30; background: var(--bg); }
-.hz .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 60px; width: 100%; max-width: calc(1656px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-.hz .hdr-nav { display: flex; margin-left: -10px; min-width: 0; }
-.hz .hdr-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color 0.15s; }
-.hz .hdr-book { display: inline-flex; align-items: center; flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px var(--line-2); transition: background-color 0.15s, transform 0.18s var(--ease); }
-.hz .hdr-book:active { transform: scale(0.97); }
-@media (hover: hover) {
-  .hz .hdr-nav a:hover { color: var(--ink); }
-  .hz .hdr-book:hover { background: var(--surface); }
+.hz .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 60px; }
+.hz .hdr-nav { display: flex; margin-left: -8px; min-width: 0; }
+.hz .hdr-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 14px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color 0.15s; }
+/* On the narrowest phones the app is the next thing down anyway. */
+.hz .hdr-nav a:first-child { display: none; }
+.hz .btn.hdr-book { flex: none; min-height: 44px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
+@media (hover: hover) { .hz .hdr-nav a:hover { color: var(--ink); } }
+@media (min-width: 360px) {
+  .hz .hdr-nav a:first-child { display: inline-flex; }
 }
-.hz .hdr-skip { position: absolute; left: var(--gutter); top: 8px; z-index: 2; padding: 12px 16px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; text-decoration: none; }
-.hz .hdr-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 600px) {
+  .hz .hdr-nav { margin-left: -14px; }
+  .hz .hdr-nav a { padding: 0 14px; font-size: 16px; }
+  .hz .btn.hdr-book { min-height: 48px; padding: 0 20px; font-size: 16px; }
+}
 @media (min-width: 960px) {
   .hz .hdr { position: sticky; top: 0; }
   .hz .hdr-in { height: 64px; }
-  .hz .hdr-nav { margin-left: -14px; }
-  .hz .hdr-nav a { padding: 0 14px; }
 }

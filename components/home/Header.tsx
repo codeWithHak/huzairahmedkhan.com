@@ -13,10 +13,7 @@ export function Header() {
   const { bookingHref } = useHome();
   return (
     <header className="hdr">
-      <a className="hdr-skip" href="#main">
-        Skip to the content
-      </a>
-      <div className="hdr-in">
+      <div className="wrap hdr-in">
         <nav className="hdr-nav" aria-label="Sections">
           {LINKS.map((l) => (
             <a key={l.href} href={l.href}>
@@ -24,8 +21,8 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="hdr-book" href={bookingHref} target="_blank" rel="noopener">
-          Book a call
+        <a className="btn ghost hdr-book" href={bookingHref} target="_blank" rel="noopener">
+          Book a free call
         </a>
       </div>
     </header>

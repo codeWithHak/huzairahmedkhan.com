@@ -1,12 +1,11 @@
 "use client";
 // The cost of doing nothing: how many people are in the chat, who is already there,
-// and the same question asked with and without the visitor's MCP App.
+// and the same question answered without and with the visitor's MCP App, side by side.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import NumberFlow from "@number-flow/react";
 import { ALREADY_IN, REACH } from "@/lib/home/content";
-import { DEMO, inSentence, totalLine } from "@/lib/home/demo-data";
-import { MAX_NAME, useHome } from "./store";
-import { TOOL } from "./story/data";
+import { DEMO, inSentence } from "@/lib/home/demo-data";
+import { useHome } from "./store";
 import "./Reach.css";
 
 // Rough advance widths of Space Grotesk Bold in em, so the name is sized right before the browser
@@ -53,13 +52,14 @@ const breaksAfter = (ls: string[][]) => {
   return out;
 };
 
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function Reach() {
-  const { product, name, named, setName, kind } = useHome();
+  const { product, kind } = useHome();
   const demo = DEMO[kind];
   const p = inSentence(product);
-  const reduce = useReducedMotion();
 
   // The name, as big as the line allows.
   const fit = useMemo(() => {
@@ -77,7 +77,8 @@ export function Reach() {
       const el = nameEl.current;
       if (!el) return;
       const size = parseFloat(getComputedStyle(el).fontSize);
-      if (size > 0) setReal({ for: product, wide: mq.matches, w: el.getBoundingClientRect().width / size + 0.02 });
+      // offsetWidth, not the bounding box: the name may be mid-way through a size change.
+      if (size > 0) setReal({ for: product, wide: mq.matches, w: el.offsetWidth / size + 0.02 });
     };
     read();
     document.fonts?.ready.then(read).catch(() => {});
@@ -87,42 +88,31 @@ export function Reach() {
   const wp = real && real.for === product && !real.wide ? real.w : fit.wp;
   const ww = real && real.for === product && real.wide ? real.w : fit.ww;
 
-  // Keep the field in place once they start typing in it.
-  const [typedHere, setTypedHere] = useState(false);
-  const ask = !named || typedHere;
+  // When a letter changes the size, the name eases from the size it had to the size it now has.
+  // Only a transform moves, so nothing around it is laid out twice.
+  const last = useRef<{ size: number; text: string } | null>(null);
+  useIsoLayoutEffect(() => {
+    const el = nameEl.current;
+    if (!el) return;
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    const was = last.current;
+    last.current = { size, text: product };
+    if (!was || !size || !el.animate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const running = el.getAnimations().filter((a) => a.id === "rc-fit");
+    const m = running.length ? new DOMMatrixReadOnly(getComputedStyle(el).transform).a : 1;
+    const from = (was.size * m) / size;
+    if (Math.abs(from - 1) < 0.004) return;
+    running.forEach((a) => a.cancel());
+    const a = el.animate([{ transform: `scale(${from})` }, { transform: "none" }], { duration: 520, easing: EASE });
+    a.id = "rc-fit";
+  });
 
-  // Without or with: starts on "without", and shows the difference once when it scrolls into place.
-  const [on, setOn] = useState<"without" | "with">("without");
-  const chosen = useRef(false);
-  const chat = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = chat.current;
-    if (!el || reduce) return;
-    let t = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        t = window.setTimeout(() => {
-          if (!chosen.current) setOn("with");
-        }, 1600);
-      },
-      { threshold: 0.7 },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      window.clearTimeout(t);
-    };
-  }, [reduce]);
-  const pick = (v: "without" | "with") => {
-    chosen.current = true;
-    setOn(v);
-  };
-
-  const rows = demo.records.slice(0, 3);
-  const more = demo.records.length - rows.length;
+  const count = demo.records.length;
+  const sum = demo.records.reduce((n, r) => n + r.amount, 0);
+  const what = demo.found.replace(/^Found \d+ /, "");
   const others = `${ALREADY_IN.slice(0, -1).join(", ")} and ${ALREADY_IN[ALREADY_IN.length - 1]}`;
+  let n = 0;
 
   return (
     <section className="rc" id="reach" aria-labelledby="rc-h">
@@ -142,14 +132,23 @@ export function Reach() {
         <h2 className="rc-h" id="rc-h">
           <span className="rc-in">{others} are already in the chat.</span>{" "}
           <span className="lime rc-out">
+            <span className="vh">{product}</span>
             <span
               className="rc-name"
               ref={nameEl}
+              aria-hidden="true"
               style={{ ["--wp" as string]: wp.toFixed(3), ["--ww" as string]: ww.toFixed(3) }}
             >
               {fit.words.map((w, i) => (
                 <span key={i}>
-                  {w}
+                  {Array.from(w).map((c) => {
+                    const k = n++;
+                    return (
+                      <span className="rc-ch" key={`${k}${c}`}>
+                        {c}
+                      </span>
+                    );
+                  })}
                   {i < fit.words.length - 1 && (
                     <span className={`rc-gap${fit.phone.has(i) ? " p" : ""}${fit.wide.has(i) ? " w" : ""}`}> </span>
                   )}
@@ -160,85 +159,39 @@ export function Reach() {
           </span>
         </h2>
 
-        {ask && (
-          <label className="rc-ask">
-            <span className="vh">Your product&apos;s name</span>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setTypedHere(true);
-                setName(e.target.value);
-              }}
-              placeholder="Type your product's name"
-              maxLength={MAX_NAME}
-              autoComplete="off"
-              autoCapitalize="words"
-              spellCheck={false}
-              enterKeyHint="done"
-              onKeyDown={(e) => {
-                if (e.key === "Enter") e.currentTarget.blur();
-              }}
-            />
-          </label>
-        )}
-
         <div className="rc-vs">
-          <fieldset className="rc-tog">
-            <legend className="rc-leg">Ask the same question twice.</legend>
-            <div className="rc-opts">
-            <label className="rc-opt">
-              <input type="radio" name="rc-on" value="without" checked={on === "without"} onChange={() => pick("without")} />
-              <span className="rc-opt-t">Without your MCP App</span>
-              <span className="rc-opt-d">The assistant can&apos;t see inside {p}.</span>
-            </label>
-            <label className="rc-opt">
-              <input type="radio" name="rc-on" value="with" checked={on === "with"} onChange={() => pick("with")} />
-              <span className="rc-opt-t">With your MCP App</span>
-              <span className="rc-opt-d">It answers from {p}&apos;s own data, on your own screen.</span>
-            </label>
+          <h3 className="rc-vs-h">The same question, with and without your MCP App.</h3>
+          <div className="rc-two">
+            <div className="rc-side rc-no">
+              <p className="rc-tag">Without your MCP App</p>
+              <p className="rc-q">{demo.question}</p>
+              <p className="rc-say">
+                I can&apos;t see inside {p}, so I can&apos;t answer that. Export the {demo.noun.many}, paste them in, and I&apos;ll
+                go through them with you.
+              </p>
+              <p className="rc-act">The answer stays inside {p}.</p>
             </div>
-          </fieldset>
-
-          <div className="rc-chat" ref={chat}>
-            <p className="rc-user">{demo.question}</p>
-            <div className="rc-ans">
-              <div className="rc-a rc-a-without" aria-hidden={on !== "without"}>
-                <p>
-                  I can&apos;t see inside {p} from here, so I can&apos;t answer that. If you export the {demo.noun.many} and
-                  paste them in, I can go through them with you.
-                </p>
-                <p className="rc-none">{product} isn&apos;t connected</p>
-              </div>
-              <div className="rc-a rc-a-with" aria-hidden={on !== "with"}>
-                <p className="rc-tool">
-                  Asked <span className="lime">{p}</span> with <code>{TOOL}</code>
-                </p>
-                <p>{demo.answer(product)}</p>
-                <div className="rc-app">
-                  <p className="rc-app-h">
-                    <b>{demo.heading}</b>
-                    <span>{totalLine(kind)}</span>
-                  </p>
-                  {rows.map((r) => (
-                    <p className="rc-row" key={r.id}>
-                      <span>
-                        <b>{r.title}</b>
-                        <span>{r.sub}</span>
-                      </span>
-                      <span>
-                        <b>{r.main}</b>
-                        <span>{r.side}</span>
-                      </span>
-                    </p>
-                  ))}
-                  {more > 0 && (
-                    <p className="rc-more">
-                      and {more} more {demo.noun.many}
-                    </p>
-                  )}
-                </div>
-              </div>
+            <div className="rc-side rc-yes">
+              <p className="rc-tag">With your MCP App</p>
+              <p className="rc-q">{demo.question}</p>
+              <p className="rc-figs">
+                <span>
+                  <b>
+                    <NumberFlow value={count} />
+                  </b>{" "}
+                  {what}
+                </span>
+                <span>
+                  <b>
+                    <NumberFlow value={sum} prefix={demo.total.prefix} />
+                  </b>{" "}
+                  {demo.total.suffix.trim()}
+                </span>
+              </p>
+              <p className="rc-say">{demo.answer(product)}</p>
+              <p className="rc-act">
+                It opens on {p === product ? `${product}’s` : "your"} own screen. One click to {demo.action.label.toLowerCase()}.
+              </p>
             </div>
           </div>
         </div>

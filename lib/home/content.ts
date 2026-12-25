@@ -2,14 +2,20 @@
 // Do not add a number, client, price or quote without Huzair's word.
 
 export const BOOKING_URL = "https://cal.com/huzair/mcp-intro-call"; // 30 minutes, Google Meet
-export const WHATSAPP_URL = `https://wa.me/923313391666?text=${encodeURIComponent(
-  "Hi Huzair, I found your site. I'd like to talk about an MCP App for our product.",
-)}`;
+export const WHATSAPP_NUMBER = "923313391666";
+export const WHATSAPP_HELLO = "Hi Huzair, I found your site. I'd like to talk about an MCP App for our product.";
 
 export const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/huzair-ahmed-khan/" },
   { label: "GitHub", href: "https://github.com/codeWithHak" },
   { label: "Upwork", href: "https://www.upwork.com/freelancers/~01655224ec78cdc162" },
+];
+
+// The three pages that go deeper, for people and for search.
+export const PAGES = [
+  { label: "MCP server development", href: "/mcp-server-developer" },
+  { label: "MCP App development", href: "/mcp-apps-developer" },
+  { label: "JJ Brain case study", href: "/work/jj-brain" },
 ];
 
 export const REACH = {
@@ -24,13 +30,25 @@ export const REACH = {
 export const ALREADY_IN = ["Salesforce", "HubSpot", "Shopify"];
 
 // The offer. Days are working days counted from the kickoff (day 0).
+// The 10 days are promised for the MCP server. An MCP App's own screens get their date on the call.
 export const OFFER = {
   perMonth: 2,
+  nextOpening: "January",
   demoDay: 5,
   liveDay: 10,
   fixDays: 14, // calendar days after go-live
   needs: ["Your API docs", "A test account", "A 30-minute kickoff call"],
   price: "Fixed price, agreed on the call before we start.",
+  screens: "This date is for the MCP server. Your own screens get their date on the call.",
+  included: [
+    ["6 to 8 tools", "Built for the questions your users ask most."],
+    ["Sign-in as the user", "Each person sees only what your server lets them see."],
+    ["Drafts wait for approval", "A change is drafted first. A person approves it."],
+    ["An audit log", "Every change is logged."],
+    ["It runs in your cloud", "The code and the IP are yours from day one."],
+    ["Setup steps for your users", "Written so they can follow them alone."],
+    ["Two weeks of fixes", "If something I built breaks, I fix it."],
+  ],
   milestones: [
     {
       key: "kickoff",
@@ -57,11 +75,13 @@ export const OFFER = {
 
 export const PROOF = {
   jj: {
+    headline: ["11 department heads work through my MCP server.", "It's live in Claude today."],
     name: "JJ Brain",
     client: "Johnny & Jugnu, a restaurant chain",
     body: "Department heads tell Claude what needs doing. It becomes a tracked plan with an owner and a deadline.",
     build:
       "I built it alone: nine tools, Microsoft sign-in, access by role, and nothing saved until the person approves it. It's covered by 2,624 automated tests.",
+    screens: "JJ Brain answers in text. The app at the top of this page shows the kind of screens I build.",
   },
   // Bars are drawn to scale from these numbers.
   time: [
@@ -77,9 +97,9 @@ export const PROOF = {
 export const FAQ = [
   { q: "What is an MCP App?", a: "Your product inside Claude and ChatGPT. The assistant can use your data and actions, and your own screens, such as a table, a chart or a form, show up right in the conversation." },
   { q: "What is the MCP server part?", a: "The engine under the app. It speaks MCP, the open Model Context Protocol, and connects the assistant to your API with each user's own permissions. In Claude it shows up as a connector." },
-  { q: "Does it work in ChatGPT too?", a: "Yes. OpenAI built its Apps SDK for ChatGPT on MCP, so the same MCP App works there. The review steps differ, so we scope the ChatGPT part on the call." },
+  { q: "Does it work in ChatGPT too?", a: "Yes. OpenAI built its Apps SDK for ChatGPT on MCP, so the same MCP App works there. The review steps differ, so we plan the ChatGPT part on the call." },
   { q: "How do you keep our customers' data safe?", a: "Each user signs in as themselves, and your server decides what they can see. Writes are drafted first and need approval. Every change is logged. The server runs in your cloud." },
-  { q: "Why not build it ourselves?", a: "You can. Most teams have the skills and not the spare two weeks. You get a working demo on day 5, and your engineers stay on your roadmap." },
-  { q: "What does it cost?", a: "One fixed price, agreed on the call before we start. It depends on how many tools you need and whether they only read or also change data." },
+  { q: "Why not build it ourselves?", a: "You can. If your team has the time, do it. If not, I build it while they stay on your roadmap, and you can try the MCP server on day 5." },
+  { q: "What does it cost?", a: "One fixed price, agreed on the call before we start. It depends on how many tools you need, whether they only read or also change data, and how many screens you want in the chat." },
   { q: "Who owns the code?", a: "You do. The code, the IP and the deployment are yours from day one." },
 ];
