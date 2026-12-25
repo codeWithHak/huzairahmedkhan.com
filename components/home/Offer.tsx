@@ -257,7 +257,7 @@ export function Offer() {
               {startPicked && start ? `Book a call to start ${monthDay(start)}` : "Book a free 30-minute call"}
             </a>
             <p className="offer-cap">
-              {OFFER.price} {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
+              {OFFER.price} I take on {OFFER.perMonth} builds a month. Next opening: {OFFER.nextOpening}.
             </p>
           </div>
         </div>

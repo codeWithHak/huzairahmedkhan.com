@@ -394,7 +394,7 @@ export function Hero() {
                 Book a free 30-minute call
               </a>
               <p>
-                You leave the call with the first tools I&rsquo;d build, dates and a fixed price. I build {OFFER.perMonth} MCP Apps a month. Next opening: {OFFER.nextOpening}.
+                You leave the call with the first tools I&rsquo;d build, dates and a fixed price. I take on {OFFER.perMonth} builds a month. Next opening: {OFFER.nextOpening}.
               </p>
             </div>
 
