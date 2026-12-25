@@ -1,0 +1,43 @@
+/* Homepage tokens and shared pieces. Everything is scoped to .hz.
+   One colour rule: lime marks the visitor's own data, and the booking button. Nothing else. */
+.hz {
+  --bg: #0b0c09;
+  --bg-2: #11130d;
+  --surface: #171a12;
+  --surface-2: #1f2318;
+  --ink: #f2f4ec;
+  --ink-2: #b9beb0;
+  --ink-3: #8f9685;
+  --line: rgba(242, 244, 236, 0.12);
+  --line-2: rgba(242, 244, 236, 0.22);
+  --lime: #bfe600;
+  --on-lime: #0b0c09;
+  --warn: #fb8a4c;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wrap: 1240px;
+  --gutter: 20px;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+@media (min-width: 768px) { .hz { --gutter: 32px; } }
+.hz .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.hz h1, .hz h2, .hz h3 { font-family: inherit; font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; margin: 0; }
+.hz h2 { font-size: clamp(36px, 5.6vw, 76px); }
+.hz h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.15; }
+.hz p { margin: 0; }
+.hz .lime { color: var(--lime); }
+.hz .muted { color: var(--ink-2); }
+.hz a { color: inherit; }
+.hz :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+.hz .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 14px; background: var(--lime); color: var(--on-lime); font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; border: 0; cursor: pointer; transition: transform 0.18s var(--ease), background-color 0.18s; }
+.hz .btn:active { transform: scale(0.975); }
+@media (hover: hover) { .hz .btn:hover { background: #d1f520; } }
+.hz .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+@media (hover: hover) { .hz .btn.ghost:hover { background: var(--surface); } }
+.hz .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .hz *, .hz *::before, .hz *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

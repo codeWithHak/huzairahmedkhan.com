@@ -1,0 +1,33 @@
+/* Close: the last screen. Headline, Huzair, and the visitor's brief on a lime sheet in front of him. */
+.hz .close { padding-top: 104px; border-top: 1px solid var(--line); }
+.hz .close h2 { position: relative; z-index: 1; font-size: clamp(40px, 11.4vw, 60px); max-width: 11ch; }
+.hz .close-stage { position: relative; display: grid; margin-top: -6px; }
+.hz .close-me { justify-self: end; width: 82%; max-width: 380px; height: auto; aspect-ratio: 805 / 830; object-fit: cover; object-position: top; margin-right: -14px; user-select: none; pointer-events: none; }
+.hz .close-sheet { position: relative; margin: -52px calc(var(--gutter) * -1 + 8px) 0; padding: 26px 20px 22px; border-radius: 22px 22px 0 0; background: var(--lime); color: var(--on-lime); }
+.hz .close-sheet h3 { font-size: 30px; letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 14px; }
+.hz .close-promise { margin-top: 22px; font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+
+@media (min-width: 768px) {
+  .hz .close { padding-top: 136px; }
+  .hz .close h2 { font-size: 68px; max-width: 13ch; }
+  .hz .close-stage { margin-top: -28px; }
+  .hz .close-me { width: 400px; max-width: none; aspect-ratio: 805 / 1000; margin-right: -24px; }
+  .hz .close-sheet { margin: -210px 0 0; padding: 36px 36px 32px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 40px; }
+  .hz .close-sheet h3 { grid-column: 1 / -1; font-size: 36px; margin-bottom: 20px; }
+  .hz .close-sheet .brief-fields { grid-column: 1; align-content: start; }
+  .hz .close-sheet .brief-lines { grid-column: 1; }
+  .hz .close-promise { grid-column: 2; grid-row: 2; margin-top: 12px; font-size: 24px; }
+  .hz .close-sheet .brief-actions { grid-column: 2; grid-row: 3; margin-top: 22px; align-self: end; }
+}
+
+@media (min-width: 1024px) {
+  .hz .close { padding-top: 168px; }
+  .hz .close-in { display: grid; grid-template-columns: minmax(0, 1fr) 38%; }
+  .hz .close h2 { grid-column: 1; grid-row: 1; font-size: clamp(60px, 5.9vw, 88px); max-width: none; padding-bottom: 72px; }
+  .hz .close h2 .lime { display: block; }
+  .hz .close-stage { display: contents; }
+  .hz .close-me { grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: end; width: 100%; max-width: 560px; aspect-ratio: 805 / 1230; margin: 0 -28px 0 0; }
+  .hz .close-sheet { grid-column: 1 / -1; grid-row: 2; justify-self: start; width: 74%; max-width: 920px; margin: 0; padding: 44px 48px 40px; gap: 0 48px; }
+  .hz .close-sheet h3 { font-size: 40px; margin-bottom: 22px; }
+  .hz .close-promise { font-size: 26px; }
+}

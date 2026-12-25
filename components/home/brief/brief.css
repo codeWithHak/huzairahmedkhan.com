@@ -1,0 +1,30 @@
+/* The brief, wherever it is printed. It always sits on solid lime with dark ink. */
+.hz .brief-fields { display: grid; }
+.hz .brief-fields label { margin-top: 12px; font-size: 15px; font-weight: 500; line-height: 1.2; opacity: 0.72; }
+.hz .brief-fields label:first-child { margin-top: 0; }
+.hz .brief-fields input, .hz .brief-fields select { width: 100%; min-width: 0; height: 46px; margin: 0; padding: 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 23px; font-weight: 700; letter-spacing: -0.03em; appearance: none; }
+.hz .brief-fields input::placeholder { color: inherit; opacity: 0.42; font-weight: 600; }
+.hz .brief-fields select { padding-right: 28px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b0c09' stroke-width='2.2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center; }
+.hz .brief-fields input:focus-visible, .hz .brief-fields select:focus-visible { outline: 0; border-bottom-width: 4px; }
+
+.hz .brief-lines { margin: 22px 0 0; padding: 0; list-style: none; font-size: 17px; line-height: 1.4; }
+.hz .brief-lines li { display: grid; gap: 1px; padding: 12px 0; border-bottom: 1px solid rgba(11, 12, 9, 0.2); }
+.hz .brief-lines b { font-size: 15px; font-weight: 500; opacity: 0.72; }
+.hz .brief-lines span { font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.hz .brief-lines .is-open span { font-weight: 500; }
+.hz .brief-lines a { display: inline-block; padding: 11px 0; margin: -11px 0; font-weight: 700; text-underline-offset: 4px; }
+
+.hz .brief-actions { margin-top: 26px; }
+.hz .brief-book { display: flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 28px; border-radius: 16px; background: var(--on-lime); color: var(--lime); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; will-change: transform; }
+.hz .brief-book span { display: block; }
+.hz .brief-book:active { opacity: 0.86; }
+.hz .brief-book:focus-visible, .hz .brief-copy:focus-visible, .hz .brief-wa:focus-visible, .hz .brief-lines a:focus-visible { outline-color: var(--on-lime); }
+.hz .brief-note { margin-top: 12px; font-size: 15px; opacity: 0.78; }
+.hz .brief-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; margin-top: 16px; }
+.hz .brief-copy { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: none; box-shadow: inset 0 0 0 2px var(--on-lime); color: inherit; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.18s var(--ease); }
+.hz .brief-copy:active { transform: scale(0.97); }
+@media (hover: hover) { .hz .brief-copy:hover { background: rgba(11, 12, 9, 0.08); } }
+.hz .brief-wa { display: inline-flex; align-items: center; min-height: 48px; font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
+.hz .brief-status { min-height: 22px; margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 22px; }
+.hz .brief-status:empty { min-height: 0; margin: 0; }
+.hz .brief-manual { display: block; width: 100%; margin-top: 10px; padding: 12px; border: 2px solid var(--on-lime); border-radius: 10px; background: var(--ink); color: var(--on-lime); font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; }

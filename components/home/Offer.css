@@ -1,0 +1,148 @@
+/* Offer: the visitor's own dates. Phones get a timeline; from 1024px up a paper calendar joins it. */
+.hz .offer { padding-block: 96px 88px; }
+.hz .offer h2 { max-width: 15ch; min-height: 3.06em; }
+.hz .offer-plan { display: grid; gap: 40px; margin-top: 44px; }
+
+/* Start day */
+.hz .offer-pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.hz .offer-pick legend { float: left; width: 100%; margin: 0 0 12px; padding: 0; font-size: 17px; color: var(--ink-2); }
+.hz .offer-opts { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hz .offer-opt { display: block; -webkit-tap-highlight-color: transparent; }
+.hz .offer-opt > span { display: grid; align-content: center; gap: 3px; min-height: 88px; padding: 12px 14px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line-2); cursor: pointer; transition: transform 0.18s var(--ease); }
+.hz .offer-opt > span:active { transform: scale(0.97); }
+.hz .offer-opt small { font-size: 14px; line-height: 1.2; color: var(--ink-3); }
+.hz .offer-opt b { font-size: 25px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; white-space: nowrap; }
+.hz .offer-opt input:checked + span { background: var(--lime); color: var(--on-lime); box-shadow: none; }
+.hz .offer-opt input:checked + span small { color: inherit; opacity: 0.7; }
+.hz .offer-opt input:focus-visible + span { outline: 2px solid var(--lime); outline-offset: 3px; }
+.hz .offer-opt input:checked:focus-visible + span { outline-color: var(--ink); }
+
+.hz .offer-grid, .hz .offer-key { display: none; }
+
+/* Timeline */
+.hz .offer-steps { display: grid; margin: 0; padding: 0; list-style: none; }
+.hz .offer-step { position: relative; padding: 0 0 40px 30px; transition: opacity 0.2s; }
+.hz .offer-step:last-child { padding-bottom: 0; }
+.hz .offer-step::before { content: ""; position: absolute; left: 5px; top: 24px; bottom: -14px; width: 2px; background: var(--line-2); }
+.hz .offer-step:last-child::before { display: none; }
+.hz .offer-step::after { content: ""; position: absolute; left: 0; top: 13px; width: 12px; height: 12px; border-radius: 3px; background: var(--ink); }
+.hz .offer-step.is-fixes::after { background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink); }
+.hz .offer-when { display: flex; flex-direction: row-reverse; align-items: baseline; justify-content: space-between; gap: 12px; height: 40px; }
+.hz .offer-when time, .hz .offer-soon { font-size: 34px; font-weight: 700; letter-spacing: -0.04em; line-height: 40px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hz .offer-when number-flow-react { --number-flow-mask-height: 0.12em; }
+.hz .offer-tag { font-size: 15px; color: var(--ink-3); white-space: nowrap; }
+.hz .offer-step h3 { margin-top: 10px; }
+.hz .offer-body { margin-top: 6px; font-size: 16px; color: var(--ink-2); max-width: 44ch; text-wrap: pretty; }
+.hz .offer-gap { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; color: var(--ink-3); }
+.hz .offer-ticks { display: inline-flex; flex: none; gap: 3px; }
+.hz .offer-ticks i { width: 9px; height: 9px; border-radius: 2px; background: var(--ink-2); }
+.hz .offer-ticks i.is-off { background: none; box-shadow: inset 0 0 0 1px var(--line-2); }
+.hz .offer-ticks i.is-fix { width: 3px; border-radius: 1px; background: var(--ink-3); }
+.hz .offer-plain { margin-top: 32px; font-size: 15px; color: var(--ink-3); }
+
+/* What you get, what I need */
+.hz .offer-deal { display: grid; gap: 56px; margin-top: 80px; }
+.hz .offer-deal h3 { font-size: 26px; letter-spacing: -0.03em; }
+.hz .offer-in dl { margin: 20px 0 0; }
+.hz .offer-in dl > div { padding: 15px 0 16px; border-top: 1px solid var(--line); }
+.hz .offer-in dt { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.hz .offer-in dd { margin: 3px 0 0; font-size: 16px; color: var(--ink-2); }
+.hz .offer-ask ul { margin: 16px 0 0; padding: 0; list-style: none; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+.hz .offer-ask li { padding: 13px 0 14px; border-top: 1px solid var(--line); }
+.hz .offer-price { padding-top: 22px; border-top: 1px solid var(--line); font-size: 17px; color: var(--ink-2); }
+.hz .offer-ask .btn { width: 100%; margin-top: 22px; min-height: 58px; }
+.hz .offer-cap { margin-top: 14px; font-size: 15px; color: var(--ink-3); }
+
+@media (min-width: 768px) {
+  .hz .offer { padding-block: 128px 120px; }
+  .hz .offer-plan { margin-top: 56px; gap: 48px; }
+  .hz .offer-opts { max-width: 520px; }
+  .hz .offer-steps { max-width: 600px; }
+  .hz .offer-when time, .hz .offer-soon { font-size: 40px; line-height: 44px; }
+  .hz .offer-when { height: 44px; }
+  .hz .offer-step::after { top: 15px; }
+  .hz .offer-deal { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; margin-top: 96px; }
+  .hz .offer-ask .btn { width: auto; }
+}
+
+@media (min-width: 1024px) {
+  .hz .offer { padding-block: 168px 152px; }
+  .hz .offer h2 { max-width: 17ch; min-height: 2.04em; }
+  .hz .offer-plan { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; margin-top: 72px; }
+
+  .hz .offer-cal { --row: 64px; --pi: #0b0c09; padding: 18px 18px 14px; border-radius: 22px; background: var(--ink); color: var(--pi); }
+  .hz .offer-pick { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 2px 0 0 10px; }
+  .hz .offer-pick legend { width: auto; margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: inherit; }
+  .hz .offer-opts { clear: none; display: flex; gap: 6px; max-width: none; }
+  .hz .offer-opt > span { min-height: 54px; padding: 6px 16px 7px; gap: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(11, 12, 9, 0.22); }
+  .hz .offer-opt small { font-size: 12px; color: rgba(11, 12, 9, 0.6); }
+  .hz .offer-opt b { font-size: 19px; }
+  .hz .offer-opt input:checked + span { background: var(--pi); color: var(--ink); }
+  .hz .offer-opt input:focus-visible + span, .hz .offer-opt input:checked:focus-visible + span { outline-color: var(--pi); }
+  @media (hover: hover) { .hz .offer-opt input:not(:checked) + span:hover { background: rgba(11, 12, 9, 0.06); } }
+
+  .hz .offer-grid { display: block; margin-top: 20px; --cols: repeat(5, minmax(0, 1fr)) repeat(2, minmax(0, 0.44fr)); }
+  .hz .offer-head { display: grid; grid-template-columns: var(--cols); padding-bottom: 8px; font-size: 13px; color: rgba(11, 12, 9, 0.6); }
+  .hz .offer-head span { padding-left: 12px; }
+  .hz .offer-head .is-off { padding-left: 8px; }
+  .hz .offer-days { position: relative; isolation: isolate; display: grid; grid-template-columns: var(--cols); grid-auto-rows: var(--row); overflow: hidden; border-radius: 0 0 10px 10px; background: var(--ink); }
+  .hz .offer-day { display: flex; align-items: flex-start; gap: 7px; padding: 11px 12px 0; border-top: 1px solid rgba(11, 12, 9, 0.13); }
+  .hz .offer-day b { font-size: 24px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hz .offer-day i { padding-top: 9px; font-size: 13px; font-style: normal; font-weight: 500; line-height: 1; white-space: nowrap; }
+  .hz .offer-day.is-off { padding: 13px 8px 0; background: rgba(11, 12, 9, 0.055); }
+  .hz .offer-day.is-off b { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; opacity: 0.5; }
+  .hz .offer-day.is-past b { opacity: 0.32; }
+  .hz .offer-day.is-today b { display: grid; place-items: center; min-width: 38px; height: 38px; margin: -8px 0 0 -8px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--pi); opacity: 1; }
+  .hz .offer-day.is-today.is-off b { min-width: 28px; height: 28px; margin: -7px 0 0 -6px; }
+  .hz .offer-day.is-today.is-off i { display: none; }
+
+  .hz .offer-bands, .hz .offer-marks { position: absolute; inset: 0 0 auto; display: grid; grid-template-columns: var(--cols); grid-template-rows: repeat(var(--rows), var(--row)); transform: translateY(calc(var(--shift) * var(--row))); transition: transform 0.7s var(--ease); pointer-events: none; }
+  /* White with "difference" turns the paper black and the numerals under it light, so the band can slide over real dates. */
+  .hz .offer-bands { z-index: 1; mix-blend-mode: difference; }
+  .hz .offer-build { margin: 5px 3px 4px; border-radius: 11px; background: #fff; }
+  .hz .offer-fix { margin: 5px 3px 4px; border-radius: 11px; background: #2b2b2b; }
+  .hz .offer-marks { z-index: 2; }
+  .hz .offer-mark { display: flex; flex-direction: column; justify-content: space-between; margin: 5px 3px 4px; padding: 6px 9px 7px; border-radius: 11px; background: var(--lime); color: var(--on-lime); pointer-events: auto; cursor: default; transition: transform 0.25s var(--ease); }
+  .hz .offer-mark b { font-size: 24px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .hz .offer-mark number-flow-react { --number-flow-mask-height: 0.1em; display: block; margin: -0.05em 0; }
+  .hz .offer-mark i { font-size: 13px; font-style: normal; font-weight: 600; letter-spacing: -0.01em; line-height: 1; white-space: nowrap; }
+  .hz .offer-mark.is-fixes { background: var(--ink); box-shadow: inset 0 0 0 2px var(--pi); }
+  .hz .offer-mark.is-hot { transform: scale(1.08); box-shadow: 0 0 0 3px var(--pi); z-index: 1; }
+
+  .hz .offer-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; padding-left: 10px; font-size: 13px; color: rgba(11, 12, 9, 0.66); }
+  .hz .offer-key span { display: inline-flex; align-items: center; gap: 8px; }
+  .hz .offer-key span::before { content: ""; width: 16px; height: 10px; border-radius: 3px; background: var(--pi); }
+  .hz .offer-key .offer-key-off::before { background: rgba(11, 12, 9, 0.07); box-shadow: inset 0 0 0 1px rgba(11, 12, 9, 0.25); }
+  .hz .offer-key .offer-key-fix::before { background: rgba(11, 12, 9, 0.2); }
+
+  .hz .offer-steps { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; max-width: none; }
+  .hz .offer-step { padding: 16px 0 0; border-top: 1px solid var(--line-2); cursor: default; }
+  .hz .offer-step::before, .hz .offer-step::after, .hz .offer-gap { display: none; }
+  .hz .offer-steps[data-hot] .offer-step:not(.is-hot) { opacity: 0.4; }
+  .hz .offer-when time, .hz .offer-soon { font-size: 34px; line-height: 40px; }
+  .hz .offer-when { height: 40px; }
+  .hz .offer-step h3 { margin-top: 6px; }
+  .hz .offer-body { font-size: 15.5px; }
+  .hz .offer-step:focus-visible { outline-offset: 6px; }
+  .hz .offer-plain { margin-top: 22px; }
+
+  .hz .offer-deal { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; margin-top: 136px; align-items: start; }
+  .hz .offer-deal h3 { font-size: 34px; }
+  .hz .offer-in dl { margin-top: 28px; }
+  .hz .offer-in dl > div { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 19px 0 20px; }
+  .hz .offer-in dt { font-size: 23px; letter-spacing: -0.025em; }
+  .hz .offer-in dd { margin: 0; font-size: 17px; }
+  .hz .offer-ask { position: sticky; top: 104px; }
+  .hz .offer-ask ul { margin-top: 28px; }
+  .hz .offer-ask li { padding: 19px 0 20px; font-size: 20px; }
+  .hz .offer-ask .btn { width: 100%; }
+}
+@media (min-width: 1280px) {
+  .hz .offer-plan, .hz .offer-deal { gap: 72px; }
+  .hz .offer-cal { --row: 68px; padding: 22px 22px 16px; }
+  .hz .offer-day b, .hz .offer-mark b { font-size: 26px; }
+  .hz .offer-mark { padding: 7px 10px 8px; }
+  .hz .offer-day { padding-top: 12px; }
+  .hz .offer-when time, .hz .offer-soon { font-size: 40px; line-height: 44px; }
+  .hz .offer-when { height: 44px; }
+}

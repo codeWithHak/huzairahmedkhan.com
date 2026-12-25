@@ -1,0 +1,13 @@
+/* Footer. On phones the bottom padding leaves room for the booking bar. */
+.hz .foot { border-top: 1px solid var(--line); padding-block: 28px calc(60px + env(safe-area-inset-bottom, 0px) + 28px); font-size: 15px; color: var(--ink-3); }
+.hz .foot-in { display: grid; gap: 10px; }
+.hz .foot-who { color: var(--ink-2); }
+.hz .foot-nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-left: -2px; }
+.hz .foot-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--ink); font-weight: 500; text-decoration: none; }
+@media (hover: hover) { .hz .foot-nav a:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.hz .foot-legal { max-width: 52ch; font-size: 14px; text-wrap: pretty; }
+@media (min-width: 1024px) {
+  .hz .foot { padding-block: 26px 34px; }
+  .hz .foot-in { grid-template-columns: 1fr auto; align-items: center; gap: 4px 40px; }
+  .hz .foot-legal { grid-column: 1 / -1; max-width: none; }
+}

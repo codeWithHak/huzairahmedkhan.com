@@ -1,0 +1,85 @@
+// Every claim on the homepage lives here, so a fact is changed in one place.
+// Do not add a number, client, price or quote without Huzair's word.
+
+export const BOOKING_URL = "https://cal.com/huzair/mcp-intro-call"; // 30 minutes, Google Meet
+export const WHATSAPP_URL = `https://wa.me/923313391666?text=${encodeURIComponent(
+  "Hi Huzair, I found your site. I'd like to talk about an MCP App for our product.",
+)}`;
+
+export const LINKS = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/huzair-ahmed-khan/" },
+  { label: "GitHub", href: "https://github.com/codeWithHak" },
+  { label: "Upwork", href: "https://www.upwork.com/freelancers/~01655224ec78cdc162" },
+];
+
+export const REACH = {
+  value: 1.2,
+  unit: "billion",
+  line: "weekly users you can reach through ChatGPT.",
+  source: "OpenAI, September 2026",
+  href: "https://openai.com/index/devday-2026-recap/",
+};
+
+// Names that already work inside Claude or ChatGPT (connector directories, December 2026).
+export const ALREADY_IN = ["Salesforce", "HubSpot", "Shopify"];
+
+// The offer. Days are working days counted from the kickoff (day 0).
+export const OFFER = {
+  perMonth: 2,
+  demoDay: 5,
+  liveDay: 10,
+  fixDays: 14, // calendar days after go-live
+  needs: ["Your API docs", "A test account", "A 30-minute kickoff call"],
+  price: "Fixed price, agreed on the call before we start.",
+  milestones: [
+    {
+      key: "kickoff",
+      title: "Kickoff",
+      body: "We pick the questions your users ask most and the actions they need. That becomes 6 to 8 tools.",
+    },
+    {
+      key: "demo",
+      title: "You try it",
+      body: "You add it to your own Claude and use it on real questions, signed in as a real user.",
+    },
+    {
+      key: "live",
+      title: "It goes live",
+      body: "Approvals and the audit log are in. It runs in your cloud, and your users get setup steps they can follow.",
+    },
+    {
+      key: "fixes",
+      title: "I stay on",
+      body: "Two weeks of fixes. The code and the IP have been yours since day one.",
+    },
+  ],
+} as const;
+
+export const PROOF = {
+  jj: {
+    name: "JJ Brain",
+    client: "Johnny & Jugnu, a restaurant chain",
+    body: "Department heads tell Claude what needs doing. It becomes a tracked plan with an owner and a deadline.",
+    build:
+      "I built it alone: nine tools, Microsoft sign-in, access by role, and nothing saved until the person approves it. It's covered by 2,624 automated tests.",
+  },
+  // Bars are drawn to scale from these numbers.
+  time: [
+    { before: "2+ hours", beforeMinutes: 120, after: "15 minutes", afterMinutes: 15, what: "Finding the cause of an error in Salesforce logs, for Speridian." },
+    { before: "3 to 4 weeks", beforeMinutes: 3 * 5 * 8 * 60, after: "3 hours", afterMinutes: 180, what: "Loading fee sheets from Excel into Salesforce, for Speridian." },
+  ],
+  match: {
+    value: "99.7%",
+    what: "of about 14,500 members matched between HubSpot and Salesforce, for a US AI consultancy. The CEO then asked me to join the core team.",
+  },
+};
+
+export const FAQ = [
+  { q: "What is an MCP App?", a: "Your product inside Claude and ChatGPT. The assistant can use your data and actions, and your own screens, such as a table, a chart or a form, show up right in the conversation." },
+  { q: "What is the MCP server part?", a: "The engine under the app. It speaks MCP, the open Model Context Protocol, and connects the assistant to your API with each user's own permissions. In Claude it shows up as a connector." },
+  { q: "Does it work in ChatGPT too?", a: "Yes. OpenAI built its Apps SDK for ChatGPT on MCP, so the same MCP App works there. The review steps differ, so we scope the ChatGPT part on the call." },
+  { q: "How do you keep our customers' data safe?", a: "Each user signs in as themselves, and your server decides what they can see. Writes are drafted first and need approval. Every change is logged. The server runs in your cloud." },
+  { q: "Why not build it ourselves?", a: "You can. Most teams have the skills and not the spare two weeks. You get a working demo on day 5, and your engineers stay on your roadmap." },
+  { q: "What does it cost?", a: "One fixed price, agreed on the call before we start. It depends on how many tools you need and whether they only read or also change data." },
+  { q: "Who owns the code?", a: "You do. The code, the IP and the deployment are yours from day one." },
+];
