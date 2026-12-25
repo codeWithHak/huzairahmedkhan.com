@@ -6,7 +6,7 @@
 .close h2 .g{display:block;padding-bottom:.1em}
 .close p{margin-inline:auto}
 .close .close-p{margin-top:16px;margin-bottom:0;max-width:29em;text-wrap:balance}
-.close .slots{margin:16px auto 24px;color:var(--orange);font-weight:600}
+.close .close-p+.ctas{margin-top:30px}
 .close .ctas{justify-content:center;width:fit-content;margin-inline:auto}
 .close .btn.sec{background:#0B0C09}
 @supports (background-clip:text) or (-webkit-background-clip:text){
