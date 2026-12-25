@@ -1,6 +1,8 @@
 // Every claim on the homepage lives here, so a fact is changed in one place.
 // Do not add a number, client, price or quote without Huzair's word.
 
+import { MCP_SERVER_PRICE_FROM } from "@/lib/mcp-content";
+
 export const BOOKING_URL = "https://cal.com/huzair/mcp-intro-call"; // 30 minutes, Google Meet
 export const WHATSAPP_NUMBER = "923313391666";
 export const WHATSAPP_HELLO = "Hi Huzair, I found your site. I'd like to talk about an MCP App for our product.";
@@ -23,6 +25,7 @@ export const LINKS = [
 export const PAGES = [
   { label: "MCP server development", href: "/mcp-server-developer" },
   { label: "MCP App development", href: "/mcp-apps-developer" },
+  { label: "What an MCP server costs", href: "/mcp-server-cost" },
   { label: "JJ Brain case study", href: "/work/jj-brain" },
 ];
 
@@ -37,8 +40,8 @@ export const REACH = {
 // Names that already work inside Claude or ChatGPT (connector directories, December 2026).
 export const ALREADY_IN = ["Salesforce", "HubSpot", "Shopify"];
 
-// For an MCP server, in US dollars. Huzair set it on December 25, 2026. An MCP App's own screens are priced on the call.
-export const STARTING_PRICE = 999;
+// For the smallest build, a read-only server on one documented API. The build in OFFER below is quoted on the call.
+export const STARTING_PRICE = MCP_SERVER_PRICE_FROM;
 
 // The offer. Days are working days counted from the kickoff (day 0).
 // The 10 days are promised for the MCP server. An MCP App's own screens get their date on the call.
@@ -49,7 +52,7 @@ export const OFFER = {
   liveDay: 10,
   fixDays: 14, // calendar days after go-live
   needs: ["Your API docs", "A test account", "A 30-minute kickoff call"],
-  price: "One fixed price, agreed on the call before we start.",
+  price: "The smallest is a read-only server on one API. This build gets one fixed price on the call.",
   screens: "This date is for the MCP server. Your own screens get their date on the call.",
   included: [
     ["6 to 8 tools", "Built for the questions your users ask most."],
@@ -111,6 +114,6 @@ export const FAQ = [
   { q: "Does it work in ChatGPT too?", a: "Yes. OpenAI built its Apps SDK for ChatGPT on MCP, so the same MCP App works there. The review steps differ, so we plan the ChatGPT part on the call." },
   { q: "How do you keep our customers' data safe?", a: "Each user signs in as themselves, and your server decides what they can see. Writes are drafted first and need approval. Every change is logged. The server runs in your cloud." },
   { q: "Why not build it ourselves?", a: "You can. If your team has the time, do it. If not, I build it while they stay on your roadmap, and you can try the MCP server on day 5." },
-  { q: "What does it cost?", a: `An MCP server starts at $${STARTING_PRICE}. You get one fixed price on the call, before we start. It depends on how many tools you need, whether they only read or also change data, and how many screens you want in the chat.` },
+  { q: "What does it cost?", a: `MCP servers start at $${STARTING_PRICE}, for a read-only server on one documented API. You get one fixed price on the call, before we start. It depends on how many tools you need, whether they only read or also change data, and how many screens you want in the chat.` },
   { q: "Who owns the code?", a: "You do. The code, the IP and the deployment are yours from day one." },
 ];

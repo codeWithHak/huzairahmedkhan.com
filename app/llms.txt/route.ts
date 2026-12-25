@@ -2,7 +2,7 @@
 // (proposal at https://llmstxt.org). Google Search ignores it; it costs nothing and
 // helps agents that read it. Built from the same data the pages show.
 import { getAllProjects } from "@/lib/projects";
-import { JJ_BRAIN, SERVICE_PAGES } from "@/lib/mcp-content";
+import { JJ_BRAIN, MCP_COST_PAGE, SERVICE_PAGES } from "@/lib/mcp-content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { SAME_AS, SERVICES } from "@/lib/structured-data";
 
@@ -19,7 +19,7 @@ export function GET() {
     "",
     "## MCP servers and MCP Apps",
     "",
-    ...[...SERVICE_PAGES, JJ_BRAIN].map(
+    ...[...SERVICE_PAGES, MCP_COST_PAGE, JJ_BRAIN].map(
       (p) => `- [${p.name}](${absoluteUrl(p.path)}): ${p.lede}`
     ),
     "",
