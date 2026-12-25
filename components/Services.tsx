@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { Bot, Database, Zap, Rocket, ChevronDown } from "lucide-react";
 
 const services = [
@@ -124,6 +125,22 @@ export default function Services() {
             );
           })}
         </div>
+
+        <p className="mt-10 max-w-2xl text-lg leading-relaxed text-gray-300">
+          I also connect software to Claude and ChatGPT. See{" "}
+          <Link href="/mcp-server-developer" className="text-[#BFE600] underline underline-offset-4">
+            MCP server development
+          </Link>
+          ,{" "}
+          <Link href="/mcp-apps-developer" className="text-[#BFE600] underline underline-offset-4">
+            MCP App development
+          </Link>{" "}
+          and{" "}
+          <Link href="/work/jj-brain" className="text-[#BFE600] underline underline-offset-4">
+            the MCP server 11 department heads use
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

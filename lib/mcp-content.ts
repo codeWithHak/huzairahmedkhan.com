@@ -1,0 +1,176 @@
+// Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /work/jj-brain.
+// The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
+// markup never says more than the page shows.
+//
+// Facts about JJ Brain match the portfolio piece already public on Upwork.
+// Do not add a price, client or number here without Huzair's word.
+
+export type Faq = { q: string; a: string };
+export type Block = { heading: string; paragraphs?: string[]; bullets?: string[]; note?: string };
+
+export type ServicePage = {
+  path: string;
+  /** Name used in links, breadcrumbs and the Service markup. */
+  name: string;
+  metaTitle: string;
+  description: string;
+  /** The headline in two parts. The second part is set in lime. */
+  h1: [string, string];
+  /** Answer-first paragraph, readable on its own when an AI search quotes it. */
+  lede: string;
+  blocks: Block[];
+  faq: Faq[];
+};
+
+export const MCP_UPDATED = "2026-12-25";
+
+export const MCP_WHATSAPP = `https://wa.me/923313391666?text=${encodeURIComponent(
+  "Hi Huzair, I found your site. I need an MCP server for our product.",
+)}`;
+export const UPWORK_URL = "https://www.upwork.com/freelancers/~01655224ec78cdc162";
+
+export const MCP_SERVER_PAGE: ServicePage = {
+  path: "/mcp-server-developer",
+  name: "MCP server development",
+  metaTitle: "MCP Server Developer for Hire | Huzair Ahmed Khan",
+  description:
+    "I'm Huzair Ahmed Khan, an MCP server developer. I connect your software to Claude and ChatGPT with sign-in, permissions and approvals. Live in 10 days.",
+  h1: ["MCP server developer", "for Claude and ChatGPT"],
+  lede:
+    "I'm Huzair Ahmed Khan, a freelance MCP server developer in Lahore, Pakistan, working remotely with teams abroad. I connect your software to Claude and ChatGPT, so people can ask about their own data and act on it from the chat. You see a working demo on day 5, and the server is live in 10 working days.",
+  blocks: [
+    {
+      heading: "What you get in 10 working days",
+      bullets: [
+        "An MCP server with 6 to 8 tools, chosen from the questions your users ask most",
+        "Sign-in with each person's own account, through OAuth or Microsoft Entra",
+        "A draft to approve before anything is written back to your product",
+        "A log of every change and who made it",
+        "Hosting in your cloud, with the code and the IP in your name",
+        "14 days of fixes after it goes live",
+      ],
+      note: "To start I need your API docs, a test account and a 30-minute call.",
+    },
+    {
+      heading: "How I design an MCP server",
+      paragraphs: [
+        "Most of the work is deciding what the AI may do. Wrapping every API endpoint as a tool gives the model dozens of similar choices, and it often picks the wrong one. I start from the ten questions your users would type, then build the smallest set of tools that answers them.",
+        "Permissions live in the server, because a prompt can be talked around. The server checks who is signed in on every call and returns only what that person may see. Tools that change data show a draft first and save on the second call, after a yes.",
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "What does an MCP server developer do?",
+      a: "An MCP server developer builds the connection between an AI app and your software. MCP, the Model Context Protocol, is an open standard. The server lists the tools an AI may use, checks who is asking, calls your API and returns the answer.",
+    },
+    {
+      q: "Will one MCP server work in both Claude and ChatGPT?",
+      a: "Yes. Both support MCP, so one remote server can serve both. Sign-in and setup differ a little in each app, so I test the server in every app you name before launch.",
+    },
+    {
+      q: "How much does a custom MCP server cost?",
+      a: "I give a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A read-only server on one documented API is the smallest build.",
+    },
+    {
+      q: "How long does it take to build an MCP server?",
+      a: "Ten working days for 6 to 8 tools on one product with a documented API. You try a working demo in Claude on day 5.",
+    },
+    {
+      q: "We have no public API. Can you still build one?",
+      a: "Often, yes. JJ Brain works on SharePoint through Microsoft Graph, with no product API behind it. A database or an internal service can work too. I check this on the first call.",
+    },
+  ],
+};
+
+export const MCP_APPS_PAGE: ServicePage = {
+  path: "/mcp-apps-developer",
+  name: "MCP App development",
+  metaTitle: "MCP Apps Developer for Claude and ChatGPT | Huzair Ahmed Khan",
+  description:
+    "I build MCP Apps: your product's own screens, opening inside Claude and ChatGPT. What an MCP App is, when you need one, and how I build it.",
+  h1: ["MCP Apps developer", "for screens inside the chat"],
+  lede:
+    "I'm Huzair Ahmed Khan, a freelance MCP Apps developer for Claude and ChatGPT, working remotely from Lahore, Pakistan. An MCP App is an MCP server that also sends a screen. When someone asks about their orders, they get your order table in the conversation and can click it, where a plain server would return text.",
+  blocks: [
+    {
+      heading: "When a screen is worth building",
+      paragraphs: [
+        "Start with the server. Many questions need one line of text, and a screen slows them down. A screen earns its cost when people have to compare, pick or check something before they say yes.",
+      ],
+      bullets: [
+        "Choosing one item from many, such as a product, a time slot or a customer",
+        "Reading a chart or a table with more than a few rows",
+        "Checking a draft order or plan, then approving it with a button",
+        "Filling in a form that would take six messages to type",
+      ],
+    },
+    {
+      heading: "How I build an MCP App",
+      paragraphs: [
+        "The server comes first, with sign-in, permissions and tools that work as plain text. Then I add a screen to the tools that need one. MCP Apps are an official extension of the protocol: a tool points to an HTML page, and Claude or ChatGPT shows it in a sandboxed frame. An app without support for screens still gets the text answer.",
+        "My production MCP work so far is JJ Brain, a server that 11 department heads use in Claude. It answers in text. The sign-in, permissions and approval steps behind it are the same ones an MCP App needs.",
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "What is an MCP App?",
+      a: "An MCP App is an MCP server whose tools can return an interactive screen, such as a table, chart or form. The screen opens inside the conversation in Claude, ChatGPT and other apps that support the MCP Apps extension.",
+    },
+    {
+      q: "What is the difference between an MCP server and an MCP App?",
+      a: "An MCP server gives an AI app tools and data, and the answer comes back as text. An MCP App adds your own screen to those tools. Every MCP App has an MCP server underneath.",
+    },
+    {
+      q: "Which AI apps can show an MCP App?",
+      a: "Claude on web and desktop, ChatGPT, Visual Studio Code and Goose were named in the official launch in January 2026. Support changes, so I test in the apps your users have.",
+    },
+    {
+      q: "We already have an MCP server. Can you add screens to it?",
+      a: "Yes. The existing tools stay, and the ones that need a screen get one. I review the sign-in and permissions first, because a button makes it easier to change data.",
+    },
+    {
+      q: "How long does an MCP App take?",
+      a: "Longer than a server alone, because the screens need design and testing in each AI app. I give you a date and a fixed price after a 30-minute call.",
+    },
+  ],
+};
+
+export const SERVICE_PAGES = [MCP_SERVER_PAGE, MCP_APPS_PAGE];
+
+export const JJ_BRAIN = {
+  path: "/work/jj-brain",
+  name: "JJ Brain",
+  metaTitle: "JJ Brain: an MCP Server Used by 11 Departments | Huzair Ahmed Khan",
+  h1: ["An MCP server that 11 department heads", "use from Claude"] as [string, string],
+  description:
+    "Case study: JJ Brain, an MCP server that connects Claude to SharePoint for Johnny & Jugnu, with Microsoft sign-in, role-based access and approvals.",
+  lede:
+    "JJ Brain is an MCP server that connects Claude to SharePoint at Johnny & Jugnu, a restaurant chain in Pakistan with 7 branches. The heads of all 11 departments plan their work in it from their own Claude accounts. I designed and built it alone, as the company's forward deployed AI engineer.",
+  blocks: [
+    {
+      heading: "What the company needed",
+      paragraphs: [
+        "Each department head needed a simple way to turn a plan into tracked work, with an owner and a deadline for every step.",
+      ],
+    },
+    {
+      heading: "What I built",
+      paragraphs: [
+        "A head describes the work to Claude in plain words. Claude drafts the plan with owners and deadlines, the head approves it, and the server saves it to SharePoint.",
+      ],
+      bullets: [
+        "Nine tools: they start a piece of work, add tasks, update a task, record a value, show progress and find a person",
+        "Microsoft sign-in, so each person sees only what their role allows",
+        "A draft before every save, and a record of who made each change",
+      ],
+    },
+    {
+      heading: "What it runs on",
+      paragraphs: [
+        "Python and FastMCP for the server, Microsoft Graph for SharePoint, and Microsoft Entra ID for sign-in. People add it to Claude as a custom connector.",
+      ],
+    },
+  ] as Block[],
+};
