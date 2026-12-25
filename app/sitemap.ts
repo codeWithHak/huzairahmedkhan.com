@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
+import { JJ_BRAIN, MCP_UPDATED, SERVICE_PAGES } from "@/lib/mcp-content";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
@@ -12,6 +13,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(p.date),
     changeFrequency: "monthly",
     priority: 0.8,
+  }));
+
+  const mcpEntries: MetadataRoute.Sitemap = [...SERVICE_PAGES, JJ_BRAIN].map((page) => ({
+    url: `${BASE_URL}${page.path}`,
+    lastModified: new Date(MCP_UPDATED),
+    changeFrequency: "monthly",
+    priority: 0.9,
   }));
 
   return [
@@ -27,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...mcpEntries,
     ...projectEntries,
   ];
 }

@@ -1,0 +1,185 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  JJ_BRAIN,
+  MCP_UPDATED,
+  MCP_WHATSAPP,
+  SERVICE_PAGES,
+  UPWORK_URL,
+  type Block,
+  type ServicePage,
+} from "@/lib/mcp-content";
+
+// Server components only. The copy has to be in the HTML, because several AI
+// crawlers do not run JavaScript.
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+function Shell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen bg-black grid-bg">
+      <header className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6">
+        <Link href="/" className="font-semibold text-white hover:text-[#BFE600]">
+          Huzair Ahmed Khan
+        </Link>
+        <a href={MCP_WHATSAPP} {...external} className="text-sm font-medium text-[#BFE600] hover:underline">
+          Message me
+        </a>
+      </header>
+      <main id="main-content" className="mx-auto max-w-3xl px-6 pb-24 pt-10 md:pt-16">
+        {children}
+      </main>
+    </div>
+  );
+}
+
+function Headline({ parts }: { parts: [string, string] }) {
+  return (
+    <h1 className="mb-8 text-4xl font-bold leading-tight text-white md:text-6xl">
+      {parts[0]} <span className="text-[#BFE600]">{parts[1]}</span>
+    </h1>
+  );
+}
+
+function Actions() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a
+        href={MCP_WHATSAPP}
+        {...external}
+        className="clip-corner bg-[#BFE600] px-8 py-4 text-lg font-bold text-black transition-colors hover:bg-[#d4f520]"
+      >
+        Tell me what to connect
+      </a>
+      <a href={UPWORK_URL} {...external} className="font-medium text-white underline underline-offset-4 hover:text-[#BFE600]">
+        Hire me on Upwork
+      </a>
+    </div>
+  );
+}
+
+function Blocks({ blocks }: { blocks: Block[] }) {
+  return blocks.map((block) => (
+    <section key={block.heading} className="mt-16">
+      <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">{block.heading}</h2>
+      <div className="space-y-5 text-lg leading-relaxed text-gray-300">
+        {block.paragraphs?.map((text) => <p key={text}>{text}</p>)}
+        {block.bullets && (
+          <ul className="list-disc space-y-2 pl-5 marker:text-[#BFE600]">
+            {block.bullets.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
+        {block.note && <p>{block.note}</p>}
+      </div>
+    </section>
+  ));
+}
+
+function Updated() {
+  const date = new Date(`${MCP_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  return (
+    <p className="mt-16 border-t border-[#222] pt-6 text-sm text-gray-400">
+      Written by Huzair Ahmed Khan. Updated <time dateTime={MCP_UPDATED}>{date}</time>.
+    </p>
+  );
+}
+
+export function McpServicePage({ page }: { page: ServicePage }) {
+  const other = SERVICE_PAGES.find((p) => p.path !== page.path);
+  return (
+    <Shell>
+      <Headline parts={page.h1} />
+      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
+      <Actions />
+
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">
+          In production: 11 department heads plan their work in Claude
+        </h2>
+        <p className="text-lg leading-relaxed text-gray-300">
+          I built JJ Brain, an MCP server that connects Claude to SharePoint at Johnny &amp; Jugnu, a
+          restaurant chain with 7 branches. Everyone signs in with Microsoft and sees only what their
+          role allows.{" "}
+          <Link href={JJ_BRAIN.path} className="text-[#BFE600] underline underline-offset-4">
+            Read the JJ Brain case study
+          </Link>
+          .
+        </p>
+      </section>
+
+      <Blocks blocks={page.blocks} />
+
+      <section className="mt-16">
+        <h2 className="mb-8 text-2xl font-bold text-white md:text-3xl">Questions people ask</h2>
+        <dl className="space-y-8">
+          {page.faq.map((item) => (
+            <div key={item.q}>
+              <dt className="mb-2 text-lg font-semibold text-white">{item.q}</dt>
+              <dd className="text-lg leading-relaxed text-gray-300">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Tell me what you want to connect</h2>
+        <p className="mb-8 text-lg leading-relaxed text-gray-300">
+          Send the product and one question your users should be able to ask it. I&apos;ll tell you
+          whether MCP fits.
+          {other && (
+            <>
+              {" "}
+              You can also read about{" "}
+              <Link href={other.path} className="text-[#BFE600] underline underline-offset-4">
+                {other.name}
+              </Link>
+              .
+            </>
+          )}
+        </p>
+        <Actions />
+      </section>
+      <Updated />
+    </Shell>
+  );
+}
+
+export function JjBrainPage() {
+  return (
+    <Shell>
+      <Headline parts={JJ_BRAIN.h1} />
+      <p className="mb-10 text-xl leading-relaxed text-gray-200">{JJ_BRAIN.lede}</p>
+      <Image
+        src="/work/jj-brain-connector.webp"
+        alt="JJ Brain connected in Claude, with its nine tools listed and sign-in required"
+        width={1080}
+        height={498}
+        priority
+        sizes="(max-width: 768px) 100vw, 720px"
+        className="h-auto w-full border border-[#222]"
+      />
+      <Blocks blocks={JJ_BRAIN.blocks} />
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Want this for your own software?</h2>
+        <ul className="mb-8 space-y-2 text-lg">
+          {SERVICE_PAGES.map((page) => (
+            <li key={page.path}>
+              <Link href={page.path} className="text-[#BFE600] underline underline-offset-4">
+                {page.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Actions />
+      </section>
+      <Updated />
+    </Shell>
+  );
+}
