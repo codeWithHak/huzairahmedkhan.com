@@ -156,6 +156,7 @@ textarea:focus-visible{outline:none}
 .scroll{margin:0 -22px;padding:0 22px}
 textarea{font-size:15px;line-height:22px}
 .foot .btn{width:auto;min-height:46px;padding:0 22px}
+.scroll{flex:0 1 auto}
 .copy p{-webkit-line-clamp:11}
 .fields{margin-top:14px}.fields div{padding:11px 0 12px}.hist{padding-top:12px}.done{padding-top:14px}
 }

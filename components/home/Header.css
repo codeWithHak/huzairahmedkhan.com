@@ -7,7 +7,9 @@
 .hz .hdr-nav a:first-child { display: none; }
 .hz .btn.hdr-book { flex: none; min-height: 44px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
 /* On phones this is the one booking button on the first screen, so it is the lime one. */
-@media (max-width: 599.98px) { .hz .btn.ghost.hdr-book { background: var(--lime); color: var(--on-lime); box-shadow: none; } }
+.hz .btn.ghost.hdr-book { transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.16s; }
+.hz .btn.ghost.hdr-book.is-lime { background: var(--lime); color: var(--on-lime); box-shadow: none; }
+@media (max-width: 959.98px) { .hz .btn.ghost.hdr-book { background: var(--lime); color: var(--on-lime); box-shadow: none; } }
 @media (hover: hover) { .hz .hdr-nav a:hover { color: var(--ink); } }
 @media (min-width: 360px) {
   .hz .hdr-nav a:first-child { display: inline-flex; }

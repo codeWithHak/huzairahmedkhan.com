@@ -1,5 +1,7 @@
 /* Offer: the visitor's own dates, and what lands on each. Phones get a timeline; from 1024px a paper calendar joins it. */
 .hz .offer { padding-top: var(--gap); }
+/* On phones the story above ends with room for the booking bar already. */
+@media (max-width: 767.98px) { .hz .offer { padding-top: 32px; } }
 .hz .offer h2 { --fs: clamp(36px, 5.6vw, 76px); --avail: calc(min(100vw, var(--wrap) + 2 * var(--gutter)) - 2 * var(--gutter)); min-height: calc(var(--fs) * 3.06); font-size: min(calc(var(--fs) * var(--k, 1)), calc(var(--avail) / var(--w, 9) / 0.53)); }
 .hz .offer-plain { margin-top: 18px; max-width: 34ch; font-size: 18px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .hz .offer-plan { display: grid; gap: 44px; margin-top: 32px; }

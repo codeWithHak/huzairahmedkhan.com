@@ -1,5 +1,6 @@
 "use client";
 // The hero: a headline, a composer for the visitor's product name, and a chat with the real MCP App in it.
+import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowUp, Check, ChevronDown, CornerDownRight } from "lucide-react";
@@ -312,7 +313,7 @@ export function Hero() {
   const q = demo.question;
 
   return (
-    <section className="hero" id="hero" aria-labelledby="hero-h">
+    <section className={`hero${approved.length ? " has-approved" : ""}`} id="hero" aria-labelledby="hero-h">
       <div className="wrap">
         <div className="hero-head">
           <h1 id="hero-h">
@@ -323,8 +324,12 @@ export function Hero() {
         <div className="hero-grid">
           <div className="hero-left">
             <p className="hero-sub">
-              I&rsquo;m Huzair Ahmed Khan, an MCP server and MCP Apps developer. I put products like yours inside
-              Claude and ChatGPT. Type your product&rsquo;s name and try it.
+              {/* Decorative here: the name is in the sentence and the full portrait comes later. */}
+              <Image className="hero-face" src="/home/img/huzair-face.webp" alt="" width={56} height={56} unoptimized priority />
+              <span>
+                I&rsquo;m Huzair Ahmed Khan, an MCP server and MCP Apps developer. I put products like yours inside
+                Claude and ChatGPT. Type your product&rsquo;s name and try it.
+              </span>
             </p>
 
             <form className={`hero-comp${fly ? " is-flying" : ""}`} onSubmit={submit}>
@@ -436,6 +441,7 @@ export function Hero() {
                 {product}
               </span>
               <span className="hero-title-rest">, inside the chat</span>
+              {approved.length === 0 ? <span className={`hero-title-hint${named ? " is-named" : ""}`}>Open a {demo.noun.one}</span> : null}
             </p>
 
             <div className="hero-chat">

@@ -10,10 +10,10 @@
 .hz .proof-rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
 .hz .proof-rail path { vector-effect: non-scaling-stroke; }
 .hz .proof-says { display: contents; }
-.hz .proof-shot blockquote { margin: 0; padding-left: 12px; font-size: 19px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: anywhere; }
+.hz .proof-five { padding-left: 12px; font-size: 19px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; text-wrap: balance; }
 .hz .proof-shot code { font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.86em; font-weight: 500; letter-spacing: -0.04em; }
 .hz .proof-shot figcaption { grid-column: 1 / -1; margin-top: 14px; color: var(--ink-3); font-size: 14px; text-wrap: pretty; }
-.hz .proof-five { grid-column: 1 / -1; margin-top: 28px; font-size: 22px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
+.hz .proof-shot blockquote { grid-column: 1 / -1; margin: 24px 0 0; font-size: 17px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; overflow-wrap: anywhere; }
 
 .hz .proof-jj { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line-2); display: grid; gap: 18px; }
 .hz .proof-jj h3 { font-size: 36px; letter-spacing: -0.04em; line-height: 1; }
@@ -33,7 +33,7 @@
 .hz .proof-before { position: relative; margin-top: 14px; padding-bottom: 20px; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
 .hz .proof-before .proof-bar { position: absolute; inset: auto 0 0; height: 14px; background: var(--ink-3); transform-origin: 0 50%; }
 .hz .proof-now { margin-top: 6px; display: flex; align-items: center; gap: 12px; }
-.hz .proof-now .proof-bar { flex: none; width: max(3px, calc(var(--share) * 100%)); height: 54px; background: var(--ink); }
+.hz .proof-now .proof-bar { flex: none; width: max(4px, calc(var(--share) * 100%)); height: 54px; background: var(--lime); }
 .hz .proof-now-label { font-size: clamp(48px, 15.4vw, 60px); font-weight: 700; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
 .hz .proof-note { margin-top: 16px; color: var(--ink-3); font-size: 14px; text-wrap: pretty; }
 
@@ -64,8 +64,8 @@
 @media (min-width: 600px) {
   .hz .proof h2 { max-width: 22ch; }
   .hz .proof-shot { grid-template-columns: 300px 28px minmax(0, 1fr); margin-top: 48px; }
-  .hz .proof-shot blockquote { padding-left: 24px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em; }
-  .hz .proof-five { max-width: 30ch; font-size: 24px; }
+  .hz .proof-five { padding-left: 24px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.06; letter-spacing: -0.035em; }
+  .hz .proof-shot blockquote { max-width: 44ch; font-size: 19px; }
   .hz .proof-jj { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 24px; }
   .hz .proof-jj-name { grid-column: 1 / -1; }
   .hz .proof-also h3 { font-size: 36px; max-width: none; }
@@ -93,8 +93,8 @@
 @media (min-width: 1200px) {
   .hz .proof-shot { --cut: 980; grid-template-columns: minmax(0, 8fr) 44px minmax(0, 4fr); margin-top: 64px; }
   .hz .proof-says { display: block; padding-left: 28px; }
-  .hz .proof-shot blockquote { padding: 0; font-size: clamp(36px, 3vw, 46px); }
-  .hz .proof-five { margin-top: 24px; font-size: 19px; font-weight: 400; line-height: 1.4; letter-spacing: -0.01em; color: var(--ink-2); max-width: 32ch; }
+  .hz .proof-five { padding: 0; font-size: clamp(32px, 2.6vw, 42px); }
+  .hz .proof-shot blockquote { max-width: 32ch; font-size: 17px; }
   .hz .proof-cropped { display: none; }
   .hz .proof-jj { margin-top: 48px; padding-top: 32px; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 44px; }
   .hz .proof-jj-name { grid-column: auto; }

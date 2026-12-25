@@ -68,17 +68,14 @@ export function Proof() {
             </svg>
           </div>
           <div className="proof-says">
+            <p className="proof-five">Five of its nine tools can change data. Nothing is saved until the person approves.</p>
             <blockquote>
               &ldquo;Saves nothing the first time: it checks everything and returns <code>summary&hellip;</code>&rdquo;
             </blockquote>
-            <p className="proof-five">
-              Five of the nine tools can change data. Each one checks everything first and saves nothing until the
-              person approves.
-            </p>
           </div>
           <figcaption>
             A real screenshot of my connector in Claude<span className="proof-cropped">, cropped to the tool names</span>.
-            The line is quoted from the five marked rows.
+            The quote is from the five marked rows.
           </figcaption>
         </figure>
 
