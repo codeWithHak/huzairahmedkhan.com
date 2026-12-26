@@ -1,5 +1,6 @@
 // Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost,
-// /do-i-need-an-mcp-server, /work/jj-brain.
+// /do-i-need-an-mcp-server, /work/jj-brain. The guide /which-mcp-tools-to-build-first keeps
+// its text in content/ and only its title, address and summary here.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
 //
@@ -279,6 +280,21 @@ export const MCP_NEED_PAGE: ServicePage = {
       a: "No. Your team or your customers can add a custom server by its web address. A listing helps when you want strangers to find your product, and each directory reviews the server before it appears.",
     },
   ],
+  updated: "2026-12-26",
+};
+
+// Guide with its own drawings. The text is in content/which-mcp-tools-to-build-first.html.
+// Huzair approved the JJ Brain dates and facts in it on 2026-12-26.
+export const MCP_TOOLS_GUIDE = {
+  path: "/which-mcp-tools-to-build-first",
+  name: "Which MCP tools to build first",
+  metaTitle: "Which MCP Tools Should You Build First? | Huzair Ahmed Khan",
+  description:
+    "Start with about five tools, chosen from the questions your users already ask. How to pick, name and test them, with a real example and a prompt to copy.",
+  h1: ["Which MCP tools should you build first?", "Start with about five."] as [string, string],
+  lede:
+    "Start with about five tools. Choose them from the questions your users already ask, not from your API. Add the next tool when a real user gets stuck.",
+  image: "/home/guides/tools-first/og.jpg",
   updated: "2026-12-26",
 };
 

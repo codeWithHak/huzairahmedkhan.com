@@ -4,6 +4,7 @@ import {
   JJ_BRAIN,
   MCP_COST_PAGE,
   MCP_NEED_PAGE,
+  MCP_TOOLS_GUIDE,
   MCP_UPDATED,
   MCP_WHATSAPP,
   SERVICE_PAGES,
@@ -206,6 +207,10 @@ export function McpCostPage() {
               </Link>
             </span>
           ))}
+          , or see{" "}
+          <Link href={MCP_TOOLS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
+            which tools to build first
+          </Link>
           .
         </p>
         <Actions />
@@ -231,6 +236,10 @@ export function McpNeedPage() {
           does the job, I&apos;ll tell you which one. You can also read{" "}
           <Link href={MCP_COST_PAGE.path} className={link}>
             what an MCP server costs
+          </Link>
+          ,{" "}
+          <Link href={MCP_TOOLS_GUIDE.path} className={link}>
+            which tools to build first
           </Link>
           ,{" "}
           <Link href={SERVICE_PAGES[0].path} className={link}>
