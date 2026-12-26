@@ -72,20 +72,6 @@ export default function Contact() {
             </Link>
           </div>
         </motion.div>
-
-        {/* Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-24 border-t border-[#222] pt-8"
-        >
-          <p className="text-sm text-gray-500 font-[family-name:var(--font-mono)]">
-            &copy; {new Date().getFullYear()} Huzair Ahmed Khan. Built with Next.js &
-            Tailwind CSS.
-          </p>
-        </motion.div>
       </div>
     </section>
   );

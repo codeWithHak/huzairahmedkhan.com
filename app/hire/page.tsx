@@ -6,6 +6,7 @@ import Projects from "@/components/Projects";
 import TechStack from "@/components/TechStack";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
+import SiteFooter from "@/components/SiteFooter";
 import { getFeaturedProjects, getProjectCount } from "@/lib/projects";
 import { hireJsonLd } from "@/lib/structured-data";
 
@@ -36,18 +37,21 @@ export default function Hire() {
   const totalCount = getProjectCount();
 
   return (
-    <main id="main-content" className="min-h-screen bg-black grid-bg">
-      <Hero />
-      <About />
-      <Services />
-      <Projects projects={featuredProjects} totalCount={totalCount} />
-      <TechStack />
-      <Process />
-      <Contact />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(hireJsonLd()) }}
-      />
-    </main>
+    <>
+      <main id="main-content" className="min-h-screen bg-black grid-bg">
+        <Hero />
+        <About />
+        <Services />
+        <Projects projects={featuredProjects} totalCount={totalCount} />
+        <TechStack />
+        <Process />
+        <Contact />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(hireJsonLd()) }}
+        />
+      </main>
+      <SiteFooter />
+    </>
   );
 }

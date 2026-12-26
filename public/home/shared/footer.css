@@ -5,7 +5,7 @@
 .fc-me b{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:#F2F4EC}
 .fc-me p{margin:8px 0 0;max-width:19em;font-size:17px;text-wrap:balance}
 .fc-me small{margin-top:auto;padding-top:28px;font-size:15px}
-.fc h2{margin:0 0 8px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:0;color:#F2F4EC;max-width:none}
+.fc h2{margin:0 0 8px;font-family:inherit;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:0;color:#F2F4EC;max-width:none}
 .fc ul{list-style:none;margin:0;padding:0}
 .fc li{margin:0;padding:0}
 .fc a{display:inline-flex;align-items:center;min-height:34px;color:inherit;text-decoration:none;transition:color .15s}
