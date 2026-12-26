@@ -44,9 +44,9 @@ export const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Huzair Ahmed Khan",
-  jobTitle: "Agentic AI Developer",
+  jobTitle: "MCP Server and AI Agent Developer",
   description:
-    "Agentic AI developer who builds MCP servers, autonomous AI agents, RAG systems, and AI automation for businesses.",
+    "MCP server and AI agent developer who connects software to Claude and ChatGPT, and builds AI agents and automation for businesses.",
   url: SITE_URL,
   image: absoluteUrl("/profile.png"),
   address: {

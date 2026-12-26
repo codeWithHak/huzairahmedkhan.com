@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JJ_BRAIN, MCP_COST_PAGE, MCP_UPDATED, type ServicePage } from "@/lib/mcp-content";
+import { JJ_BRAIN, MCP_UPDATED, type ServicePage } from "@/lib/mcp-content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { PERSON_ID, WEBSITE_ID, person } from "@/lib/structured-data";
 
@@ -91,24 +91,26 @@ export function serviceJsonLd(page: ServicePage) {
   };
 }
 
-export function costJsonLd() {
-  const url = absoluteUrl(MCP_COST_PAGE.path);
+/** For the pages that answer a question: what it costs, and whether you need one. */
+export function guideJsonLd(page: ServicePage) {
+  const url = absoluteUrl(page.path);
+  const updated = page.updated ?? MCP_UPDATED;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Article",
         "@id": url,
-        headline: MCP_COST_PAGE.h1[0],
-        description: MCP_COST_PAGE.description,
+        headline: page.h1[0],
+        description: page.description,
         url,
-        datePublished: MCP_UPDATED,
-        dateModified: MCP_UPDATED,
+        datePublished: updated,
+        dateModified: updated,
         author: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
       },
       person,
-      breadcrumb(MCP_COST_PAGE.name, url),
+      breadcrumb(page.name, url),
     ],
   };
 }

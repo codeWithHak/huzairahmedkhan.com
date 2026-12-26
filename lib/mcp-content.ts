@@ -1,4 +1,5 @@
-// Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost, /work/jj-brain.
+// Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost,
+// /do-i-need-an-mcp-server, /work/jj-brain.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
 //
@@ -6,7 +7,14 @@
 // Do not add a price, client or number here without Huzair's word.
 
 export type Faq = { q: string; a: string };
-export type Block = { heading: string; paragraphs?: string[]; bullets?: string[]; note?: string };
+export type Block = {
+  heading: string;
+  paragraphs?: string[];
+  bullets?: string[];
+  note?: string;
+  /** Pages the block relies on, linked under it. */
+  sources?: { label: string; href: string }[];
+};
 
 export type ServicePage = {
   path: string;
@@ -22,6 +30,8 @@ export type ServicePage = {
   faq: Faq[];
   /** Starting price in US dollars, for the Offer markup. */
   priceFrom?: number;
+  /** When this page last changed, if it is not MCP_UPDATED. */
+  updated?: string;
 };
 
 export const MCP_UPDATED = "2026-12-25";
@@ -198,6 +208,78 @@ export const MCP_COST_PAGE: ServicePage = {
       a: "Yes. The official MCP libraries are free and open source, and a first tool can work the same day. Most of the time goes into choosing the tools, sign-in and permissions, so start there when you compare the cost of your team's hours with a quote.",
     },
   ],
+};
+
+// Claude's connector rules were read in Anthropic's own docs on 2026-12-26 (linked
+// on the page). Read them again before changing the date.
+export const MCP_NEED_PAGE: ServicePage = {
+  path: "/do-i-need-an-mcp-server",
+  name: "Do you need an MCP server?",
+  metaTitle: "Do I Need an MCP Server? How to Decide | Huzair Ahmed Khan",
+  description:
+    "You need your own MCP server when people want your product or data in Claude or ChatGPT and no ready connector does the job. How to check, with examples.",
+  h1: ["Do you need an MCP server?", "Often you don't"],
+  lede:
+    "You need your own MCP server when people want to use your product or your company's data from Claude or ChatGPT, and no ready-made connector does the job. If a connector already exists, try that first. I'm Huzair Ahmed Khan and I build MCP servers. This is how I would check before paying anyone, me included.",
+  blocks: [
+    {
+      heading: "When you don't need your own MCP server",
+      bullets: [
+        "A connector already exists. Search the directory in Claude or ChatGPT for the tool you use. Microsoft 365 is one example: Claude's own connector searches SharePoint, Outlook and Teams, and it can change files if your admin allows it.",
+        "The steps never change. If a new order should always create an invoice, an automation in Zapier, Make or n8n is usually simpler and cheaper.",
+        "The AI lives only inside your own app. Your app can call your own code directly, with no MCP in between.",
+        "Nobody has asked for it. Ask five customers what they would want to do from Claude or ChatGPT. If they have no answer, wait.",
+      ],
+      sources: [
+        { label: "What Claude's Microsoft 365 connector can do", href: "https://claude.com/docs/connectors/microsoft/365" },
+      ],
+    },
+    {
+      heading: "When you do need one",
+      bullets: [
+        "You sell software, and customers want to use it from Claude or ChatGPT. One MCP server can serve both apps.",
+        "Your data sits in a system no connector covers, such as an internal tool, a private API or an older database.",
+        "A connector exists but knows nothing about your rules: who may see what, which fields are required, and who has to approve a change.",
+      ],
+    },
+    {
+      heading: "An example: SharePoint has a connector, and JJ Brain still has a job",
+      paragraphs: [
+        "I built JJ Brain for Johnny & Jugnu, a restaurant chain with 7 branches. It saves to SharePoint, which Claude can already search with the ready-made connector.",
+        "The ready connector works with files. JJ Brain works with plans. A department head describes the work, Claude drafts a plan with owners and deadlines, and the server saves it after the head says yes. Each person sees only what their role allows. If the company had only wanted to find documents, the ready connector would have been the right answer.",
+      ],
+    },
+    {
+      heading: "What to check before you pay for one",
+      bullets: [
+        "Can the AI app reach your system? Claude connects from Anthropic's cloud, so the server needs a public HTTPS address. A server behind a VPN won't connect unless you let Anthropic's addresses through your firewall or, on an Enterprise plan, use a tunnel.",
+        "Which Claude plan do people have? Custom connectors work on every plan, and a Free account can add one. On Team and Enterprise plans, someone with owner or connector rights has to add it for everyone.",
+        "Do you have an API with documentation? If not, reaching the data is the first piece of work, and often the biggest.",
+        "Which ten questions will people ask? Write them down. If you can't get to ten, the project is probably too early.",
+      ],
+      sources: [
+        {
+          label: "Anthropic's guide to custom connectors",
+          href: "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "We already have an API. Do we still need an MCP server?",
+      a: "Only if you want AI apps to use it. Claude and ChatGPT need to know which actions exist, when to use each one and who is asking. An MCP server tells them that, and calls the API you already have.",
+    },
+    {
+      q: "Can Claude connect to a database on our own network?",
+      a: "Yes, through an MCP server that can reach the database. The usual setup is read-only access to a few approved tables or views. Claude talks to the server and never gets the database password.",
+    },
+    {
+      q: "Do we have to be listed in the Claude or ChatGPT directory?",
+      a: "No. Your team or your customers can add a custom server by its web address. A listing helps when you want strangers to find your product, and each directory reviews the server before it appears.",
+    },
+  ],
+  updated: "2026-12-26",
 };
 
 export const SERVICE_PAGES = [MCP_SERVER_PAGE, MCP_APPS_PAGE];
