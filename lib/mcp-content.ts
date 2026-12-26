@@ -1,6 +1,7 @@
 // Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost,
-// /do-i-need-an-mcp-server, /work/jj-brain. The guide /which-mcp-tools-to-build-first keeps
-// its text in content/ and only its title, address and summary here.
+// /do-i-need-an-mcp-server, /work/jj-brain. The guides /what-is-an-mcp-server and
+// /which-mcp-tools-to-build-first keep their text in content/ and only the title, address
+// and summary here.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
 //
@@ -280,6 +281,20 @@ export const MCP_NEED_PAGE: ServicePage = {
       a: "No. Your team or your customers can add a custom server by its web address. A listing helps when you want strangers to find your product, and each directory reviews the server before it appears.",
     },
   ],
+  updated: "2026-12-26",
+};
+
+// Guide with its own drawings. The text is in content/what-is-an-mcp-server.html.
+export const MCP_WHAT_GUIDE = {
+  path: "/what-is-an-mcp-server",
+  name: "What is an MCP server?",
+  metaTitle: "What Is an MCP Server? A Guide for Product Owners",
+  description:
+    "An MCP server is a small program that lets Claude and ChatGPT use your product. See one question go through it, what you decide, and how people connect it.",
+  h1: ["What is an MCP server?", "A service window for AI."] as [string, string],
+  lede:
+    "An MCP server is a small program that lets AI apps such as Claude and ChatGPT use your product. It checks who is asking, gets the answer from your product and sends it back.",
+  image: "/home/guides/what-is/og.jpg",
   updated: "2026-12-26",
 };
 
