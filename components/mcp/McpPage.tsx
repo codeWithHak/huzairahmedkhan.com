@@ -4,6 +4,7 @@ import {
   JJ_BRAIN,
   MCP_COST_PAGE,
   MCP_NEED_PAGE,
+  MCP_SAAS_GUIDE,
   MCP_SAVING_GUIDE,
   MCP_TOOLS_GUIDE,
   MCP_UPDATED,
@@ -210,6 +211,10 @@ export function McpCostPage() {
             </span>
           ))}
           , see{" "}
+          <Link href={MCP_SAAS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
+            if your SaaS should have a server
+          </Link>
+          ,{" "}
           <Link href={MCP_WHAT_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
             what an MCP server is
           </Link>
@@ -243,7 +248,11 @@ export function McpNeedPage() {
         <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Still not sure? Ask me</h2>
         <p className="mb-8 text-lg leading-relaxed text-gray-300">
           Send me the product and one question people should be able to ask it. If a ready connector
-          does the job, I&apos;ll tell you which one. You can also read{" "}
+          does the job, I&apos;ll tell you which one. If you sell software, start with{" "}
+          <Link href={MCP_SAAS_GUIDE.path} className={link}>
+            should your SaaS have an MCP server
+          </Link>
+          . You can also read{" "}
           <Link href={MCP_WHAT_GUIDE.path} className={link}>
             what an MCP server is
           </Link>

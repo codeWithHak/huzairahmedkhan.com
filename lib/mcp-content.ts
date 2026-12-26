@@ -1,6 +1,7 @@
 // Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost,
 // /do-i-need-an-mcp-server, /work/jj-brain. The guides /what-is-an-mcp-server,
-// /which-mcp-tools-to-build-first and /how-to-stop-ai-from-saving-wrong-data keep their text in content/ and only the title, address
+// /which-mcp-tools-to-build-first, /how-to-stop-ai-from-saving-wrong-data and
+// /should-your-saas-have-an-mcp-server keep their text in content/ and only the title, address
 // and summary here.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
@@ -309,6 +310,20 @@ export const MCP_SAVING_GUIDE = {
   lede:
     "Don't let the AI save on the first try. Make it show a short draft. Save only after a person says yes. Then let your server refuse anything that doesn't match that draft.",
   image: "/home/guides/safe-saving/og.jpg",
+  updated: "2026-12-26",
+};
+
+// Guide with its own drawings. The text is in content/should-your-saas-have-an-mcp-server.html.
+export const MCP_SAAS_GUIDE = {
+  path: "/should-your-saas-have-an-mcp-server",
+  name: "Should your SaaS have an MCP server?",
+  metaTitle: "Should Your SaaS Have an MCP Server? How to Decide",
+  description:
+    "Yes, if customers already copy your data into Claude or ChatGPT. Five things to count, real results, a small calculator and a prompt to help you decide.",
+  h1: ["Should your SaaS have an MCP server?", "Count who is waiting."] as [string, string],
+  lede:
+    "Yes, if your customers already carry your data into Claude or ChatGPT by hand. Then start with a small, read-only server. If nobody does that, wait and count again in three months.",
+  image: "/home/guides/saas/og.jpg",
   updated: "2026-12-26",
 };
 
