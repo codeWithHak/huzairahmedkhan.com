@@ -118,7 +118,7 @@ export function hireJsonLd() {
         "@type": "ProfilePage",
         "@id": `${absoluteUrl("/hire")}#profilepage`,
         url: absoluteUrl("/hire"),
-        name: "Huzair Ahmed Khan | Agentic AI Developer",
+        name: "Huzair Ahmed Khan | MCP Server and AI Agent Developer",
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
       },

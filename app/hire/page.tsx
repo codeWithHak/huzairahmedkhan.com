@@ -14,8 +14,8 @@ import { hireJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = {
   alternates: { canonical: "/hire" },
   openGraph: {
-    title: "Huzair Ahmed Khan | Agentic AI Developer",
-    description: "I don't build chatbots. I build AI employees.",
+    title: "Huzair Ahmed Khan | MCP Server and AI Agent Developer",
+    description: "I build MCP servers and MCP Apps that put your product inside Claude and ChatGPT.",
     type: "profile",
     url: "/hire",
     siteName: "Huzair Ahmed Khan",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Huzair Ahmed Khan — Agentic AI Developer",
+        alt: "Huzair Ahmed Khan — MCP Server and AI Agent Developer",
       },
     ],
   },

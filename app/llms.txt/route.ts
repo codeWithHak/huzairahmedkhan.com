@@ -13,7 +13,7 @@ export function GET() {
   const lines = [
     "# Huzair Ahmed Khan",
     "",
-    "> Agentic AI developer. I build MCP servers and MCP Apps for Claude and ChatGPT, autonomous AI agents, RAG systems, and AI automation that reason, plan, and execute workflows for businesses.",
+    "> MCP server and AI agent developer in Lahore, Pakistan, working worldwide. I build MCP servers and MCP Apps that put a company's software inside Claude and ChatGPT.",
     "",
     `Website: ${SITE_URL}`,
     "",
@@ -23,7 +23,7 @@ export function GET() {
       (p) => `- [${p.name}](${absoluteUrl(p.path)}): ${p.lede}`
     ),
     "",
-    "## Services",
+    "## Other services",
     "",
     ...SERVICES.map((s) => `- ${s.name}: ${s.description}`),
     "",
