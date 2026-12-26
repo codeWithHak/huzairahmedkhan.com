@@ -4,6 +4,7 @@ import {
   JJ_BRAIN,
   MCP_COST_PAGE,
   MCP_NEED_PAGE,
+  MCP_SAVING_GUIDE,
   MCP_TOOLS_GUIDE,
   MCP_UPDATED,
   MCP_WHAT_GUIDE,
@@ -212,9 +213,13 @@ export function McpCostPage() {
           <Link href={MCP_WHAT_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
             what an MCP server is
           </Link>
-          , or see{" "}
+          ,{" "}
           <Link href={MCP_TOOLS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
             which tools to build first
+          </Link>
+          , or{" "}
+          <Link href={MCP_SAVING_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
+            how to stop AI from saving wrong data
           </Link>
           .
         </p>

@@ -1,6 +1,6 @@
 // Copy for the MCP pages: /mcp-server-developer, /mcp-apps-developer, /mcp-server-cost,
-// /do-i-need-an-mcp-server, /work/jj-brain. The guides /what-is-an-mcp-server and
-// /which-mcp-tools-to-build-first keep their text in content/ and only the title, address
+// /do-i-need-an-mcp-server, /work/jj-brain. The guides /what-is-an-mcp-server,
+// /which-mcp-tools-to-build-first and /how-to-stop-ai-from-saving-wrong-data keep their text in content/ and only the title, address
 // and summary here.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
@@ -295,6 +295,20 @@ export const MCP_WHAT_GUIDE = {
   lede:
     "An MCP server is a small program that lets AI apps such as Claude and ChatGPT use your product. It checks who is asking, gets the answer from your product and sends it back.",
   image: "/home/guides/what-is/og.jpg",
+  updated: "2026-12-26",
+};
+
+// Guide with its own drawings. The text is in content/how-to-stop-ai-from-saving-wrong-data.html.
+export const MCP_SAVING_GUIDE = {
+  path: "/how-to-stop-ai-from-saving-wrong-data",
+  name: "How to stop AI from saving wrong data",
+  metaTitle: "How to Stop AI From Saving Wrong Data in Your Product",
+  description:
+    "Make the AI show a draft, save only after a yes, and let your MCP server refuse the rest. Five common mistakes, a check for each one, and a prompt to test it.",
+  h1: ["How to stop AI from saving wrong data.", "Let it write in pencil."] as [string, string],
+  lede:
+    "Don't let the AI save on the first try. Make it show a short draft. Save only after a person says yes. Then let your server refuse anything that doesn't match that draft.",
+  image: "/home/guides/safe-saving/og.jpg",
   updated: "2026-12-26",
 };
 
