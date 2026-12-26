@@ -91,8 +91,10 @@ export function serviceJsonLd(page: ServicePage) {
   };
 }
 
-/** For the pages that answer a question: what it costs, and whether you need one. */
-export function guideJsonLd(page: ServicePage) {
+/** For the pages that answer a question, such as what it costs or which tools come first. */
+type Guide = Pick<ServicePage, "path" | "name" | "description" | "h1" | "updated"> & { image?: string };
+
+export function guideJsonLd(page: Guide) {
   const url = absoluteUrl(page.path);
   const updated = page.updated ?? MCP_UPDATED;
   return {
@@ -104,6 +106,7 @@ export function guideJsonLd(page: ServicePage) {
         headline: page.h1[0],
         description: page.description,
         url,
+        ...(page.image && { image: absoluteUrl(page.image) }),
         datePublished: updated,
         dateModified: updated,
         author: { "@id": PERSON_ID },
