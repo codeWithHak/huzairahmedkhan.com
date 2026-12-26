@@ -128,12 +128,12 @@ export default function Services() {
 
         <p className="mt-10 max-w-2xl text-lg leading-relaxed text-gray-300">
           I also connect software to Claude and ChatGPT. See{" "}
-          <Link href="/mcp-server-developer" className="text-[#BFE600] underline underline-offset-4">
-            MCP server development
+          <Link href="/what-is-an-mcp-server" className="text-[#BFE600] underline underline-offset-4">
+            what an MCP server is
           </Link>
           ,{" "}
-          <Link href="/mcp-apps-developer" className="text-[#BFE600] underline underline-offset-4">
-            MCP App development
+          <Link href="/mcp-server-cost" className="text-[#BFE600] underline underline-offset-4">
+            what it costs
           </Link>{" "}
           and{" "}
           <Link href="/work/jj-brain" className="text-[#BFE600] underline underline-offset-4">

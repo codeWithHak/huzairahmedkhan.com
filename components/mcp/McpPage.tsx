@@ -3,18 +3,12 @@ import Link from "next/link";
 import {
   JJ_BRAIN,
   MCP_COST_PAGE,
-  MCP_NEED_PAGE,
-  MCP_SAAS_GUIDE,
   MCP_SAVING_GUIDE,
-  MCP_TOOLS_GUIDE,
   MCP_UPDATED,
   MCP_WHAT_GUIDE,
   MCP_WHATSAPP,
-  SERVICE_PAGES,
   UPWORK_URL,
   type Block,
-  type Faq,
-  type ServicePage,
 } from "@/lib/mcp-content";
 import { BOOKING_URL } from "@/lib/site";
 
@@ -106,22 +100,6 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   ));
 }
 
-function Questions({ faq }: { faq: Faq[] }) {
-  return (
-    <section className="mt-16">
-      <h2 className="mb-8 text-2xl font-bold text-white md:text-3xl">Questions people ask</h2>
-      <dl className="space-y-8">
-        {faq.map((item) => (
-          <div key={item.q}>
-            <dt className="mb-2 text-lg font-semibold text-white">{item.q}</dt>
-            <dd className="text-lg leading-relaxed text-gray-300">{item.a}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
 function Updated({ on = MCP_UPDATED }: { on?: string }) {
   const date = new Date(`${on}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
@@ -133,114 +111,6 @@ function Updated({ on = MCP_UPDATED }: { on?: string }) {
     <p className="mt-16 border-t border-[#222] pt-6 text-sm text-gray-400">
       Written by Huzair Ahmed Khan. Updated <time dateTime={on}>{date}</time>.
     </p>
-  );
-}
-
-export function McpServicePage({ page }: { page: ServicePage }) {
-  const other = SERVICE_PAGES.find((p) => p.path !== page.path);
-  return (
-    <Shell>
-      <Headline parts={page.h1} />
-      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
-      <Actions />
-
-      <section className="mt-16">
-        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">
-          In production: 11 department heads plan their work in Claude
-        </h2>
-        <p className="text-lg leading-relaxed text-gray-300">
-          I built JJ Brain, an MCP server that connects Claude to SharePoint at Johnny &amp; Jugnu, a
-          restaurant chain with 7 branches. Everyone signs in with Microsoft and sees only what their
-          role allows.{" "}
-          <Link href={JJ_BRAIN.path} className="text-[#BFE600] underline underline-offset-4">
-            Read the JJ Brain case study
-          </Link>
-          .
-        </p>
-      </section>
-
-      <Blocks blocks={page.blocks} />
-
-      <Questions faq={page.faq} />
-
-      <section className="mt-16">
-        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Tell me what you want to connect</h2>
-        <p className="mb-8 text-lg leading-relaxed text-gray-300">
-          Send the product and one question your users should be able to ask it. I&apos;ll tell you
-          whether MCP fits.
-          {other && (
-            <>
-              {" "}
-              You can also read about{" "}
-              <Link href={other.path} className="text-[#BFE600] underline underline-offset-4">
-                {other.name}
-              </Link>{" "}
-              or see{" "}
-              <Link href={MCP_COST_PAGE.path} className="text-[#BFE600] underline underline-offset-4">
-                what an MCP server costs
-              </Link>
-              . Not sure yet?{" "}
-              <Link href={MCP_NEED_PAGE.path} className="text-[#BFE600] underline underline-offset-4">
-                Check if you need one
-              </Link>
-              .
-            </>
-          )}
-        </p>
-        <Actions />
-      </section>
-      <Updated on={page.updated} />
-    </Shell>
-  );
-}
-
-export function McpNeedPage() {
-  const page = MCP_NEED_PAGE;
-  const link = "text-[#BFE600] underline underline-offset-4";
-  return (
-    <Shell>
-      <Headline parts={page.h1} />
-      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
-      <Blocks blocks={page.blocks} />
-      <Questions faq={page.faq} />
-      <section className="mt-16">
-        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Still not sure? Ask me</h2>
-        <p className="mb-8 text-lg leading-relaxed text-gray-300">
-          Send me the product and one question people should be able to ask it. If a ready connector
-          does the job, I&apos;ll tell you which one. If you sell software, start with{" "}
-          <Link href={MCP_SAAS_GUIDE.path} className={link}>
-            should your SaaS have an MCP server
-          </Link>
-          . You can also read{" "}
-          <Link href={MCP_WHAT_GUIDE.path} className={link}>
-            what an MCP server is
-          </Link>
-          ,{" "}
-          <Link href={MCP_COST_PAGE.path} className={link}>
-            what an MCP server costs
-          </Link>
-          ,{" "}
-          <Link href={MCP_TOOLS_GUIDE.path} className={link}>
-            which tools to build first
-          </Link>
-          ,{" "}
-          <Link href={MCP_SAVING_GUIDE.path} className={link}>
-            how to stop AI from saving wrong data
-          </Link>
-          ,{" "}
-          <Link href={SERVICE_PAGES[0].path} className={link}>
-            how I build one
-          </Link>{" "}
-          or the{" "}
-          <Link href={JJ_BRAIN.path} className={link}>
-            JJ Brain case study
-          </Link>
-          .
-        </p>
-        <Actions />
-      </section>
-      <Updated on={page.updated} />
-    </Shell>
   );
 }
 
@@ -262,7 +132,7 @@ export function JjBrainPage() {
       <section className="mt-16">
         <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Want this for your own software?</h2>
         <ul className="mb-8 space-y-2 text-lg">
-          {SERVICE_PAGES.map((page) => (
+          {[MCP_COST_PAGE, MCP_WHAT_GUIDE, MCP_SAVING_GUIDE].map((page) => (
             <li key={page.path}>
               <Link href={page.path} className="text-[#BFE600] underline underline-offset-4">
                 {page.name}

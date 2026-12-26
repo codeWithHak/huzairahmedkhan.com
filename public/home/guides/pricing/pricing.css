@@ -185,3 +185,7 @@ html:not(.js) .box{grid-template-columns:minmax(0,1fr)}html:not(.js) .plate{disp
 .skip{position:absolute;left:-999px;top:12px;z-index:30;padding:12px 20px;border-radius:999px;background:var(--lime);color:#0B0C09;font-weight:600}.skip:focus{left:16px}
 
 #prices{scroll-margin-top:240px}#faq{scroll-margin-top:100px}
+
+/* guides row in the footer */
+footer .gl{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 24px;margin-bottom:18px}.gl b{font-weight:600;color:var(--ink)}.gl a{text-decoration:none}.gl a:hover{color:var(--ink)}
+@media(max-width:620px){footer .gl{flex-direction:column;gap:0}.gl a{display:inline-flex;align-items:center;min-height:44px}}
