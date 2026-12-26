@@ -6,6 +6,7 @@ import {
   MCP_NEED_PAGE,
   MCP_TOOLS_GUIDE,
   MCP_UPDATED,
+  MCP_WHAT_GUIDE,
   MCP_WHATSAPP,
   SERVICE_PAGES,
   UPWORK_URL,
@@ -207,6 +208,10 @@ export function McpCostPage() {
               </Link>
             </span>
           ))}
+          , see{" "}
+          <Link href={MCP_WHAT_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
+            what an MCP server is
+          </Link>
           , or see{" "}
           <Link href={MCP_TOOLS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
             which tools to build first
@@ -234,6 +239,10 @@ export function McpNeedPage() {
         <p className="mb-8 text-lg leading-relaxed text-gray-300">
           Send me the product and one question people should be able to ask it. If a ready connector
           does the job, I&apos;ll tell you which one. You can also read{" "}
+          <Link href={MCP_WHAT_GUIDE.path} className={link}>
+            what an MCP server is
+          </Link>
+          ,{" "}
           <Link href={MCP_COST_PAGE.path} className={link}>
             what an MCP server costs
           </Link>
