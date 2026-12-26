@@ -56,7 +56,7 @@ export default async function ProjectPage({
   });
 
   return (
-    <main className="min-h-screen bg-black grid-bg">
+    <main id="main-content" className="min-h-screen bg-black grid-bg">
       <article className="relative w-full px-6 py-16 md:px-12 md:py-24">
         <div className="mx-auto max-w-4xl">
           <Link

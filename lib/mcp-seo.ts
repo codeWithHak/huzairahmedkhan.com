@@ -51,50 +51,6 @@ function faqPage(url: string, faq: Faq[]) {
   };
 }
 
-export function serviceJsonLd(page: ServicePage) {
-  const url = absoluteUrl(page.path);
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": url,
-        url,
-        name: page.metaTitle,
-        description: page.description,
-        dateModified: page.updated ?? MCP_UPDATED,
-        author: { "@id": PERSON_ID },
-        isPartOf: { "@id": WEBSITE_ID },
-        mainEntity: { "@id": `${url}#service` },
-      },
-      {
-        "@type": "Service",
-        "@id": `${url}#service`,
-        name: page.name,
-        serviceType: page.name,
-        description: page.description,
-        provider: { "@id": PERSON_ID },
-        areaServed: "Worldwide",
-        url,
-        ...(page.priceFrom && {
-          offers: {
-            "@type": "Offer",
-            url,
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              minPrice: page.priceFrom,
-              priceCurrency: "USD",
-            },
-          },
-        }),
-      },
-      faqPage(url, page.faq),
-      person,
-      breadcrumb(page.name, url),
-    ],
-  };
-}
-
 /** The three packages on /mcp-server-cost. "From" prices are given as a minimum. */
 export function pricingJsonLd() {
   const page = MCP_COST_PAGE;

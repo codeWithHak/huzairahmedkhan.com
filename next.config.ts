@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         destination: "https://www.huzair.si/:path*",
         permanent: true,
       },
+      // Old text pages, replaced by the homepage and the guides
+      { source: "/mcp-server-developer", destination: "/", permanent: true },
+      { source: "/mcp-apps-developer", destination: "/", permanent: true },
+      { source: "/do-i-need-an-mcp-server", destination: "/should-your-saas-have-an-mcp-server", permanent: true },
     ];
   },
   async headers() {

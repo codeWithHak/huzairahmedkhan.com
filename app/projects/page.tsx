@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <main className="min-h-screen bg-black grid-bg">
+    <main id="main-content" className="min-h-screen bg-black grid-bg">
       <section className="relative w-full px-6 py-24 md:px-12">
         <div className="mx-auto max-w-6xl">
           <Link

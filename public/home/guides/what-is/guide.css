@@ -136,3 +136,6 @@ h1{font-size:clamp(42px,5.2vw,70px)}
 }
 @media(prefers-reduced-motion:reduce){.js .lanes:not(.in) li{opacity:1;transform:none}.js .lanes:not(.in)>svg{clip-path:none}}
 .skip{position:absolute;left:-999px;top:12px;z-index:9;padding:12px 20px;border-radius:999px;background:var(--lime);color:#0B0C09;font-weight:600}.skip:focus{left:16px}
+
+/* links to the other guides */
+.src{margin-bottom:56px}.next{padding-block:28px 72px;border-top:1px solid #39402C;font-size:17px}.next nav{display:flex;flex-wrap:wrap;gap:4px 26px}.next b{flex-basis:100%;font-weight:600}.next a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:var(--lime);text-decoration-thickness:2px}

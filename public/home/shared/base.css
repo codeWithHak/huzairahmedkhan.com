@@ -210,3 +210,7 @@ details p{padding:0 50px 22px 0;color:var(--t2);font-size:16.5px}
 /* shared additions */
 .foot .wrap{align-items:center}.foot span{margin-left:0}.foot .fl{display:flex;gap:16px;margin-left:auto}.foot .fn{flex-basis:100%;font-size:12.5px;opacity:.85}
 .tick,.day:nth-child(3) .n,.steps button.on,.ticket .th,details[open] summary .pl,.call,.btn.pri{color:var(--on-accent)}
+
+/* guides row in the footer */
+.foot .gl{gap:6px 24px;margin-bottom:18px}.foot .gl b{font-weight:600;color:var(--inv-ink)}
+@media (max-width:700px){.foot .wrap.gl{gap:0;margin-bottom:14px}.foot .gl b{margin-bottom:4px}.foot .gl a{display:inline-flex;align-items:center;min-height:44px}}
