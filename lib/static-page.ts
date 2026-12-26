@@ -11,9 +11,11 @@ function versioned(path: string) {
   return `${path}?v=${createHash("sha256").update(file).digest("hex").slice(0, 8)}`;
 }
 
-/** Reads content/<file> and fills in its __NAME__ placeholders. */
+/** Reads content/<file> and fills in the footer and its __NAME__ placeholders. */
 export function staticPage(file: string, jsonLd: object, values: Record<string, string> = {}) {
-  let html = readFileSync(join(process.cwd(), "content", file), "utf8").replace(
+  const read = (name: string) => readFileSync(join(process.cwd(), "content", name), "utf8");
+  // Every page has the same footer.
+  let html = read(file).replace("__FOOTER__", () => read("footer.html")).replace(
     /(?<=(?:href|src)=")\/home\/(?:m1|shared|guides)\/[^"]+/g,
     versioned,
   );

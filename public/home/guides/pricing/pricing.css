@@ -138,9 +138,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:16px;height:16px;background:linear-gradient(var(--lime),var(--lime)) center/16px 2.5px no-repeat,linear-gradient(var(--lime),var(--lime)) center/2.5px 16px no-repeat}
 details[open] summary::after{background:linear-gradient(var(--lime),var(--lime)) center/16px 2.5px no-repeat}
 details p{padding:0 36px 22px 0;max-width:62ch;text-wrap:pretty}
-footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:16px;color:var(--t3)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
-.fl{display:flex;flex-wrap:wrap;gap:6px 22px}.fl a{text-decoration:none}.fl a:hover{color:var(--ink)}
 
 
 
@@ -186,6 +183,3 @@ html:not(.js) .box{grid-template-columns:minmax(0,1fr)}html:not(.js) .plate{disp
 
 #prices{scroll-margin-top:240px}#faq{scroll-margin-top:100px}
 
-/* guides row in the footer */
-footer .gl{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px 24px;margin-bottom:18px}.gl b{font-weight:600;color:var(--ink)}.gl a{text-decoration:none}.gl a:hover{color:var(--ink)}
-@media(max-width:620px){footer .gl{flex-direction:column;gap:0}.gl a{display:inline-flex;align-items:center;min-height:44px}}

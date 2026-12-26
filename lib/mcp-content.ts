@@ -1,7 +1,5 @@
-// Copy for /work/jj-brain, and the title, address and summary of /mcp-server-cost. The guides /what-is-an-mcp-server,
-// /which-mcp-tools-to-build-first, /how-to-stop-ai-from-saving-wrong-data and
-// /should-your-saas-have-an-mcp-server keep their text in content/ and only the title, address
-// and summary here.
+// Title, address and summary of Pricing, the four guides and the JJ Brain case study.
+// Their text is in content/.
 // The pages, the JSON-LD, the sitemap and llms.txt all read from here, so the
 // markup never says more than the page shows.
 //
@@ -9,15 +7,6 @@
 // Do not add a price, client or number here without Huzair's word.
 
 export type Faq = { q: string; a: string };
-export type Block = {
-  heading: string;
-  paragraphs?: string[];
-  bullets?: string[];
-  note?: string;
-  /** Pages the block relies on, linked under it. */
-  sources?: { label: string; href: string }[];
-};
-
 export type ServicePage = {
   path: string;
   /** Name used in links, breadcrumbs and the Service markup. */
@@ -28,7 +17,6 @@ export type ServicePage = {
   h1: [string, string];
   /** Answer-first paragraph, readable on its own when an AI search quotes it. */
   lede: string;
-  blocks: Block[];
   faq: Faq[];
   /** Starting price in US dollars, for the Offer markup. */
   priceFrom?: number;
@@ -52,11 +40,6 @@ export const PACKAGES = [
   { name: "Server", price: 1990, fixed: false, days: 21, includes: "6 to 8 tools that read and change data. Each user signs in, and every change needs a yes. Tested in Claude and ChatGPT." },
   { name: "MCP App", price: 3490, fixed: false, days: 30, includes: "Everything in Server, plus up to 3 screens inside the chat and the files to apply to the Claude and ChatGPT directories." },
 ];
-
-export const MCP_WHATSAPP = `https://wa.me/923313391666?text=${encodeURIComponent(
-  "Hi Huzair, I found your site. I need an MCP server for our product.",
-)}`;
-export const UPWORK_URL = "https://www.upwork.com/freelancers/~01655224ec78cdc162";
 
 // Prices. The text is in content/mcp-server-cost.html; keep it, PACKAGES and the questions here the same.
 export const MCP_COST_PAGE = {
@@ -142,38 +125,17 @@ export const MCP_TOOLS_GUIDE = {
   updated: "2026-12-26",
 };
 
+// Case study with its own drawings. The text is in content/jj-brain.html.
+// Huzair confirmed on 2026-12-26 that all 11 heads use it from their own Claude accounts.
 export const JJ_BRAIN = {
   path: "/work/jj-brain",
   name: "JJ Brain",
   metaTitle: "JJ Brain: an MCP Server Used by 11 Departments | Huzair Ahmed Khan",
-  h1: ["An MCP server that 11 department heads", "use from Claude"] as [string, string],
+  h1: ["How 11 department heads plan their work.", "Inside Claude."] as [string, string],
   description:
     "Case study: JJ Brain, an MCP server that connects Claude to SharePoint for Johnny & Jugnu, with Microsoft sign-in, role-based access and approvals.",
   lede:
     "JJ Brain is an MCP server that connects Claude to SharePoint at Johnny & Jugnu, a restaurant chain in Pakistan with 7 branches. The heads of all 11 departments plan their work in it from their own Claude accounts. I designed and built it alone, as the company's forward deployed AI engineer.",
-  blocks: [
-    {
-      heading: "What the company needed",
-      paragraphs: [
-        "Each department head needed a simple way to turn a plan into tracked work, with an owner and a deadline for every step.",
-      ],
-    },
-    {
-      heading: "What I built",
-      paragraphs: [
-        "A head describes the work to Claude in plain words. Claude drafts the plan with owners and deadlines, the head approves it, and the server saves it to SharePoint.",
-      ],
-      bullets: [
-        "Nine tools: they start a piece of work, add tasks, update a task, record a value, show progress and find a person",
-        "Microsoft sign-in, so each person sees only what their role allows",
-        "A draft before every save, and a record of who made each change",
-      ],
-    },
-    {
-      heading: "What it runs on",
-      paragraphs: [
-        "Python and FastMCP for the server, Microsoft Graph for SharePoint, and Microsoft Entra ID for sign-in. People add it to Claude as a custom connector.",
-      ],
-    },
-  ] as Block[],
+  image: "/home/guides/jj-brain/og.jpg",
+  updated: "2026-12-26",
 };

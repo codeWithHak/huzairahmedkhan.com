@@ -1,0 +1,26 @@
+/* The footer on the homepage, Pricing, the guides and the case study. Its HTML is content/footer.html: who I am, and three short lists. Nothing else. */
+.fc{position:relative;z-index:2;background:#10120C;border-top:1px solid rgba(242,244,236,.14);color:#A9B09B;font:400 16px/1.5 "Space Grotesk",system-ui,sans-serif;text-align:left}
+.fc-in{width:min(1240px,100% - 72px);margin-inline:auto;padding:52px 0 44px;display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,auto);column-gap:clamp(36px,6vw,92px)}
+.fc-me{display:flex;flex-direction:column}
+.fc-me b{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em;color:#F2F4EC}
+.fc-me p{margin:8px 0 0;max-width:19em;font-size:17px;text-wrap:balance}
+.fc-me small{margin-top:auto;padding-top:28px;font-size:15px}
+.fc h2{margin:0 0 8px;font-size:16px;line-height:1.5;font-weight:600;letter-spacing:0;color:#F2F4EC;max-width:none}
+.fc ul{list-style:none;margin:0;padding:0}
+.fc li{margin:0;padding:0}
+.fc a{display:inline-flex;align-items:center;min-height:34px;color:inherit;text-decoration:none;transition:color .15s}
+.fc a:hover{color:#BFE600}
+.fc a:focus-visible{outline:2px solid #BFE600;outline-offset:3px;border-radius:3px}
+
+@media (max-width:1000px){
+ .fc-in{grid-template-columns:repeat(3,auto);justify-content:space-between;row-gap:36px}
+ .fc-me{grid-column:1/-1}.fc-me p{max-width:none}.fc-me small{display:none}
+}
+.fc-c{display:none}
+@media (max-width:1000px){.fc-c{display:block;grid-column:1/-1;font-size:15px}}
+@media (max-width:700px){
+ .fc-in{width:calc(100% - 40px);padding:36px 0 28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:26px;justify-content:stretch}
+ .fc-g{grid-column:1/-1}
+ .fc h2{margin-bottom:2px}
+ .fc a{min-height:44px}
+}

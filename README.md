@@ -19,12 +19,13 @@ Before a release: `npx tsc --noEmit`, `npx eslint app lib components`, `npx next
 | `/` | `content/home.html` | `public/home/m1`, `public/home/shared` |
 | `/mcp-server-cost` (Pricing) | `content/mcp-server-cost.html` | `public/home/guides/pricing` |
 | The four guides | `content/<address>.html` | `public/home/guides/*` |
-| `/work/jj-brain` | `lib/mcp-content.ts` | `components/mcp/McpPage.tsx` |
+| `/work/jj-brain` | `content/jj-brain.html` | `public/home/guides/jj-brain` |
 | `/hire`, `/projects` | `components`, `content/projects` | Tailwind |
 
-- The homepage, Pricing and the guides are plain HTML. `lib/static-page.ts` serves them without React.
+- The homepage, Pricing, the guides and the case study are plain HTML. `lib/static-page.ts` serves them without React.
 - Page titles, descriptions and prices are in `lib/mcp-content.ts`. If a price changes, change it there, in
   `content/mcp-server-cost.html`, in `content/home.html` and in the guides.
+- All of them share one footer: `content/footer.html`, styles in `public/home/shared/footer.css`.
 - Old addresses are redirected in `next.config.ts`.
 
 ## Release

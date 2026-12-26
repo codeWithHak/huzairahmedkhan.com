@@ -2,7 +2,6 @@
 .reach.opp .big .count small{font-family:var(--sans)}
 .start small{text-align:center;line-height:1.5}
 .start small b{display:block;font-size:17px;color:var(--ink)}
-.foot .fl{flex-wrap:wrap}
 .hero.hc .lede,.s .sub,.reach .big .lead,.start small{text-wrap:balance}
 @media (max-width:700px){
  /* the menu stays at the top of the page instead of covering what you read */
@@ -27,10 +26,6 @@
  /* show the tool names at a readable size; the rest of the real screenshot runs off the edge */
  .case picture{display:block}
  .case img{width:138%;max-width:none}
- .foot .wrap{flex-direction:column;align-items:flex-start;gap:6px}
- .foot .fl{margin-left:0;column-gap:22px;row-gap:0}
- .foot .fl a{display:inline-flex;align-items:center;min-height:44px}
- .foot{padding-bottom:28px}
  /* the page fades out behind the booking bar, so text never runs into it */
  .mbar::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:-34px;bottom:-12px;background:linear-gradient(transparent,rgba(5,6,4,.94) 46%);pointer-events:none}
  .mbar .btn.pri{box-shadow:none}
