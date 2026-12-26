@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { JJ_BRAIN, MCP_UPDATED, type ServicePage } from "@/lib/mcp-content";
+import { JJ_BRAIN, MCP_COST_PAGE, MCP_UPDATED, PACKAGES, type Faq, type ServicePage } from "@/lib/mcp-content";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { PERSON_ID, WEBSITE_ID, person } from "@/lib/structured-data";
 
@@ -39,6 +39,18 @@ function breadcrumb(name: string, url: string) {
   };
 }
 
+function faqPage(url: string, faq: Faq[]) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
 export function serviceJsonLd(page: ServicePage) {
   const url = absoluteUrl(page.path);
   return {
@@ -50,7 +62,7 @@ export function serviceJsonLd(page: ServicePage) {
         url,
         name: page.metaTitle,
         description: page.description,
-        dateModified: MCP_UPDATED,
+        dateModified: page.updated ?? MCP_UPDATED,
         author: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": `${url}#service` },
@@ -76,15 +88,54 @@ export function serviceJsonLd(page: ServicePage) {
           },
         }),
       },
+      faqPage(url, page.faq),
+      person,
+      breadcrumb(page.name, url),
+    ],
+  };
+}
+
+/** The three packages on /mcp-server-cost. "From" prices are given as a minimum. */
+export function pricingJsonLd() {
+  const page = MCP_COST_PAGE;
+  const url = absoluteUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: page.faq.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: page.metaTitle,
+        description: page.description,
+        image: absoluteUrl(page.image),
+        dateModified: page.updated,
+        author: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        mainEntity: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: "MCP server development",
+        serviceType: "MCP server development",
+        description: page.description,
+        provider: { "@id": PERSON_ID },
+        areaServed: "Worldwide",
+        url,
+        offers: PACKAGES.map((item) => ({
+          "@type": "Offer",
+          name: item.name,
+          description: item.includes,
+          url,
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            ...(item.fixed ? { price: item.price } : { minPrice: item.price }),
+            priceCurrency: "USD",
+          },
         })),
       },
+      faqPage(url, page.faq),
       person,
       breadcrumb(page.name, url),
     ],

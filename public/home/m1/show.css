@@ -58,6 +58,8 @@
 .get .bill-f{font-size:20px;color:var(--ink);max-width:none}
 .get .bill-f b{margin-left:8px;font-size:54px;line-height:1;letter-spacing:-.045em;font-weight:700;color:var(--accent)}
 .get .bill-n{margin-top:8px!important;max-width:40em;font-size:16px;line-height:1.5;text-wrap:pretty}
+.get .bill-n a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.get .bill-n a:hover{color:var(--accent)}
 .get .bill-c small{max-width:24em;font-size:15px;text-align:center;text-wrap:balance}
 .get .bill-c .btn{min-height:58px;padding:0 30px;font-size:18px}
 #offer{padding-bottom:84px;overflow-x:clip}

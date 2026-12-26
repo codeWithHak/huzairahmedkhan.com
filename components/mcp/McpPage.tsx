@@ -30,9 +30,14 @@ function Shell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="font-semibold text-white hover:text-[#BFE600]">
           Huzair Ahmed Khan
         </Link>
-        <a href={MCP_WHATSAPP} {...external} className="text-sm font-medium text-[#BFE600] hover:underline">
-          Message me
-        </a>
+        <nav aria-label="Site" className="flex gap-6 text-sm font-medium">
+          <Link href={MCP_COST_PAGE.path} className="text-white hover:text-[#BFE600]">
+            Pricing
+          </Link>
+          <a href={MCP_WHATSAPP} {...external} className="text-[#BFE600] hover:underline">
+            Message me
+          </a>
+        </nav>
       </header>
       <main id="main-content" className="mx-auto max-w-3xl px-6 pb-24 pt-10 md:pt-16">
         {children}
@@ -184,53 +189,7 @@ export function McpServicePage({ page }: { page: ServicePage }) {
         </p>
         <Actions />
       </section>
-      <Updated />
-    </Shell>
-  );
-}
-
-export function McpCostPage() {
-  const page = MCP_COST_PAGE;
-  return (
-    <Shell>
-      <Headline parts={page.h1} />
-      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
-      <Actions />
-      <Blocks blocks={page.blocks} />
-      <Questions faq={page.faq} />
-      <section className="mt-16">
-        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Get a fixed price for yours</h2>
-        <p className="mb-8 text-lg leading-relaxed text-gray-300">
-          Send the product and one question your users should be able to ask it. You can also read about{" "}
-          {SERVICE_PAGES.map((service, i) => (
-            <span key={service.path}>
-              {i > 0 && " and "}
-              <Link href={service.path} className="text-[#BFE600] underline underline-offset-4">
-                {service.name}
-              </Link>
-            </span>
-          ))}
-          , see{" "}
-          <Link href={MCP_SAAS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
-            if your SaaS should have a server
-          </Link>
-          ,{" "}
-          <Link href={MCP_WHAT_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
-            what an MCP server is
-          </Link>
-          ,{" "}
-          <Link href={MCP_TOOLS_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
-            which tools to build first
-          </Link>
-          , or{" "}
-          <Link href={MCP_SAVING_GUIDE.path} className="text-[#BFE600] underline underline-offset-4">
-            how to stop AI from saving wrong data
-          </Link>
-          .
-        </p>
-        <Actions />
-      </section>
-      <Updated />
+      <Updated on={page.updated} />
     </Shell>
   );
 }
@@ -263,6 +222,10 @@ export function McpNeedPage() {
           ,{" "}
           <Link href={MCP_TOOLS_GUIDE.path} className={link}>
             which tools to build first
+          </Link>
+          ,{" "}
+          <Link href={MCP_SAVING_GUIDE.path} className={link}>
+            how to stop AI from saving wrong data
           </Link>
           ,{" "}
           <Link href={SERVICE_PAGES[0].path} className={link}>

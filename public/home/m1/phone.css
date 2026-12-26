@@ -40,3 +40,6 @@
  .sy-tabs button{font-size:13.5px}
  .hero.hc .ctas .btn,.close .btn{padding:0 14px;min-height:56px;font-size:16px;white-space:nowrap}
 }
+
+/* four links have to fit on the smallest phones */
+@media (max-width:360px){.cap-nav a{padding:0 11px}}

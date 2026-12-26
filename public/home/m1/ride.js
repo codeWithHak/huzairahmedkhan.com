@@ -1,4 +1,4 @@
-/* The plug ride: the visitor's product (the plug) travels sideways along the ten days and plugs into Claude and ChatGPT.
+/* The plug ride: the visitor's product (the plug) travels sideways along the 21 days and plugs into Claude and ChatGPT.
    The section stays in place and the normal page scroll moves it, on every screen size.
    Only when the visitor has turned motion off does it become a row to swipe.
    Everything is worked out from one number, X: how far along the world the plug's centre has come. */
