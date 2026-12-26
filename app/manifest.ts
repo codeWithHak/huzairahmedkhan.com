@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Huzair Ahmed Khan | Agentic AI Developer",
+    name: "Huzair Ahmed Khan | MCP Server and AI Agent Developer",
     short_name: "HAK",
     description:
       "I build MCP servers and MCP Apps that put your product inside Claude and ChatGPT.",

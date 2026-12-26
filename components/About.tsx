@@ -40,8 +40,8 @@ export default function About() {
             <div className="space-y-5">
               <p className="text-lg leading-relaxed text-gray-300">
                 I&apos;m <span className="text-white font-semibold">Huzair Ahmed Khan</span>,
-                an Agentic AI Developer based in Lahore, Pakistan. I specialize in building
-                autonomous AI systems that don&apos;t just respond — they <span className="text-[#BFE600]">reason, plan,
+                an MCP server and AI agent developer based in Lahore, Pakistan. I connect software
+                to Claude and ChatGPT, and I build autonomous AI systems that don&apos;t just respond — they <span className="text-[#BFE600]">reason, plan,
                 and execute</span> complex workflows independently.
               </p>
 
