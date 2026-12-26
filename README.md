@@ -25,7 +25,7 @@ Before a release: `npx tsc --noEmit`, `npx eslint app lib components`, `npx next
 - The homepage, Pricing, the guides and the case study are plain HTML. `lib/static-page.ts` serves them without React.
 - Page titles, descriptions and prices are in `lib/mcp-content.ts`. If a price changes, change it there, in
   `content/mcp-server-cost.html`, in `content/home.html` and in the guides.
-- All of them share one footer: `content/footer.html`, styles in `public/home/shared/footer.css`.
+- Every page has the same footer: `content/footer.html` (`components/SiteFooter.tsx` puts it on `/hire` and `/projects`), styles in `public/home/shared/footer.css`.
 - Old addresses are redirected in `next.config.ts`.
 
 ## Release
