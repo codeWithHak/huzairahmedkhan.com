@@ -66,7 +66,7 @@ export const MCP_SERVER_PAGE: ServicePage = {
         "Hosting in your cloud, with the code and the IP in your name",
         "14 days of fixes after it goes live",
       ],
-      note: "To start I need your API docs, a test account and a 30-minute call.",
+      note: "To start I need a test account and a 30-minute call.",
     },
     {
       heading: "How I design an MCP server",
@@ -79,7 +79,7 @@ export const MCP_SERVER_PAGE: ServicePage = {
   faq: [
     {
       q: "What does an MCP server developer do?",
-      a: "An MCP server developer builds the connection between an AI app and your software. MCP, the Model Context Protocol, is an open standard. The server lists the tools an AI may use, checks who is asking, calls your API and returns the answer.",
+      a: "An MCP server developer builds the connection between an AI app and your software. MCP, the Model Context Protocol, is an open standard. The server lists the tools an AI may use, checks who is asking, gets the data from your product and returns the answer.",
     },
     {
       q: "Will one MCP server work in both Claude and ChatGPT?",
@@ -87,11 +87,11 @@ export const MCP_SERVER_PAGE: ServicePage = {
     },
     {
       q: "How much does a custom MCP server cost?",
-      a: `Prices start at ${PRICE}, and you get a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A read-only server on one documented API is the smallest build.`,
+      a: `Prices start at ${PRICE}, and you get a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A small read-only server for one product is the smallest build.`,
     },
     {
       q: "How long does it take to build an MCP server?",
-      a: "Ten working days for 6 to 8 tools on one product with a documented API. You try a working demo in Claude on day 5.",
+      a: "Ten working days for 6 to 8 tools on one product. If your product has no API, I check how to reach the data first and confirm the date on the call. You try a working demo in Claude on day 5.",
     },
     {
       q: "We have no public API. Can you still build one?",
@@ -197,7 +197,7 @@ export const MCP_COST_PAGE: ServicePage = {
   faq: [
     {
       q: `What does ${PRICE} cover?`,
-      a: "The smallest build: a read-only server on one documented API. A server with 6 to 8 tools, sign-in and approvals costs more, and I quote it after a 30-minute call.",
+      a: "A small read-only server for one product. A server with 6 to 8 tools, sign-in and approvals costs more, and I quote it after a 30-minute call.",
     },
     {
       q: "Does an MCP App cost more than an MCP server?",

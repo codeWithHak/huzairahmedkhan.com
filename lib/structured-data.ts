@@ -95,7 +95,7 @@ export function homeJsonLd() {
         description:
           "An MCP App that puts your product inside Claude and ChatGPT, with sign-in as the user, approvals before anything is written, and an audit log.",
         provider: { "@id": PERSON_ID },
-        audience: { "@type": "BusinessAudience", name: "Software companies with an API" },
+        audience: { "@type": "BusinessAudience", name: "Software companies" },
         areaServed: "Worldwide",
         url: SITE_URL,
         offers: {
