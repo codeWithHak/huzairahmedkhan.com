@@ -1,41 +1,44 @@
-/* The planet scene. The section stays in place while the normal page scroll plays it (world.js). */
-.reach.opp.world{padding:0;height:270vh;background:#050604;overflow:visible}
-.world-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--stat:1;--up:0px;--say:0;--ask:0;--sub:0;--fill:0%;--lit:0;--slot-y:56%}
-.world-pin canvas{position:absolute;inset:0;width:100%;height:100%}
-.world.opp .world-stat{display:block;margin:0;text-align:center;position:absolute;left:0;right:0;top:clamp(84px,14vh,150px);padding:0 24px;opacity:var(--stat);transform:translateY(var(--up));pointer-events:none}
-.world.opp .count{justify-content:center;font-size:clamp(112px,min(19vw,34vh),300px);letter-spacing:-.06em}
+/* The planet scene: one screen, no locked scroll. Real apps stand on the planet, one place is empty: yours (world.js). */
+.reach.opp.world{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding:0;background:linear-gradient(#050604 70%,#0B0C09);--tile:70px;--you:98px}
+.world canvas{position:absolute;z-index:-2;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 calc(100% - 200px),transparent)}
+.world-in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(76px,10vh,112px) 24px clamp(40px,8vh,88px);text-align:center}
+.world.opp .world-stat{display:block;order:0;margin:0;padding:0;text-align:center}
+.world.opp .count{justify-content:center;font-size:clamp(104px,min(17vw,25vh),260px);letter-spacing:-.06em;line-height:.9}
+.world.opp .count .t-reel{height:.98em}
 .world.opp .count .t-reel-digit,.world.opp .count .t-reel-sep{color:var(--accent)}
 .world.opp .count small{font-size:.5em;color:var(--accent);letter-spacing:-.04em;margin-left:.02em}
-.world.opp .lead{font-size:clamp(21px,2.1vw,32px);font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--ink);margin:0 auto;max-width:22em;text-wrap:balance}
-.world.opp .src{display:block;margin-top:12px;font-size:15px;color:var(--t2)}
-.world-say{position:absolute;left:0;right:0;top:clamp(76px,10.5vh,112px);padding:0 24px;text-align:center;opacity:var(--say);transform:translateY(calc((1 - var(--say))*26px));pointer-events:none}
-.world-say h2{font-size:clamp(28px,min(3.3vw,5.6vh),50px);line-height:1.08;letter-spacing:-.035em;max-width:17em;margin:0 auto;text-wrap:balance}
-.world-say h2 .g{display:block;color:var(--accent);opacity:var(--ask);transform:translateY(calc((1 - var(--ask))*14px))}
-.world-slot{position:absolute;left:50%;top:var(--slot-y);transform:translate(-50%,-50%) scale(calc(.94 + .06*var(--ask) + .04*var(--lit)));opacity:var(--ask);padding:.12em .1em;font-size:clamp(46px,min(7.6vw,13vh),112px);font-weight:700;letter-spacing:-.045em;line-height:1.05;white-space:nowrap;pointer-events:none}
-.world-slot b{position:relative;display:inline-block;font-weight:700;color:transparent;-webkit-text-stroke:1.6px rgba(205,240,40,.9);filter:drop-shadow(0 0 calc(34px*var(--lit)) rgba(191,230,0,.55))}
-/* the same words, filled in as the lights arrive */
-.world-slot b::after{content:attr(data-t);position:absolute;inset:0;color:#CDF01E;-webkit-text-stroke:0;clip-path:inset(-10% calc(100% - var(--fill)) -10% -2%)}
-.world-foot{position:absolute;left:0;right:0;bottom:clamp(26px,6vh,64px);display:grid;justify-items:center;padding:0 24px;text-align:center}
-.world-foot>*{grid-area:1/1;align-self:center}
-.world.opp .sub{margin:0;max-width:34em;font-size:clamp(18px,1.5vw,22px);color:var(--ink);opacity:var(--sub);text-wrap:balance}
-.world.opp .slot-cta{margin:0;display:none}
-.world .got .slot-cta{display:flex;animation:cta-in .55s var(--ease-out)}
-@keyframes cta-in{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.world.opp .lead{font-size:clamp(20px,min(2vw,3.2vh),30px);font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--ink);margin:0 auto;max-width:22em;text-wrap:balance}
+.world.opp .src{display:block;margin-top:6px;font-size:14px;color:var(--t2)}
+.world-gap{flex:1 0 auto;height:calc(var(--you) + 118px);max-height:calc(var(--you) + 150px)}
+.world-say{padding-top:clamp(34px,6.5vh,72px)}
+.world-say h2{font-size:clamp(28px,min(3.3vw,5.6vh),52px);line-height:1.08;letter-spacing:-.035em;margin:0 auto;text-wrap:balance}
+.world-say h2 .g{display:block;color:var(--accent)}
+.world.opp .slot-cta{margin:clamp(18px,3.2vh,32px) 0 0}
 .world .slot-cta .btn{min-height:60px;padding:0 30px;font-size:18px}
-@media (max-width:999px){
- .world-say{top:92px}
- .world-say h2{font-size:clamp(27px,min(7.2vw,4.6vh),44px)}
- .world-foot{bottom:92px}
+/* the apps: moved into place by world.js */
+.world-apps{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.w-app{position:absolute;left:0;top:0;width:var(--tile);height:var(--tile);margin:calc(var(--tile)/-2) 0 0 calc(var(--tile)/-2);opacity:0;will-change:transform}
+.w-app i{display:grid;place-items:center;width:100%;height:100%;border-radius:27%;background:linear-gradient(160deg,#2B3120,#15180F);box-shadow:inset 0 0 0 1px rgba(214,245,90,.26),inset 0 1px 0 rgba(255,255,255,.16),0 14px 30px -10px #000;color:#F4F7EA}
+.w-app svg{width:56%;height:56%}
+.w-app b{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);font-size:15px;font-weight:600;line-height:1;white-space:nowrap;color:#D9DECB}
+.w-app.you{--tile:var(--you);--lit:0}
+.w-app.you b{bottom:calc(100% + 11px);font-size:clamp(18px,1.6vw,23px);font-weight:700;letter-spacing:-.02em;color:var(--accent)}
+.w-app.you i{position:relative;background:rgba(9,11,5,.72);box-shadow:none;border:2px dashed rgba(205,240,40,.75)}
+.w-app.you i::before{content:"";position:absolute;inset:-2px;border-radius:inherit;background:linear-gradient(160deg,#DDF95A,#BFE600 55%,#9CBF00);box-shadow:0 0 70px rgba(191,230,0,.75),0 0 18px rgba(214,245,90,.8);opacity:var(--lit)}
+/* a question mark while the place is empty, the visitor's logo when it lights up */
+.w-app.you q,.w-app.you em{grid-area:1/1;position:relative;font-style:normal;font-weight:700;quotes:none}
+.w-app.you q{font-size:calc(var(--you)*.58);line-height:1;letter-spacing:-.04em;color:#CDF01E;opacity:calc(1 - var(--lit)*2.4);transform:scale(calc(1 + var(--lit)*.5))}
+.w-app.you em{font-size:calc(var(--you)*.25);line-height:1;letter-spacing:-.045em;text-align:center;color:#0B0C09;opacity:calc(var(--lit)*2 - 1);transform:scale(calc(.7 + var(--lit)*.3))}
+@media (max-width:999px){.reach.opp.world{--tile:52px;--you:80px}}
+@media (max-width:700px){
+ .reach.opp.world{--tile:42px;--you:68px}
+ .world-in{padding:88px 16px 96px}
+ .world.opp .count{font-size:clamp(92px,min(32vw,17vh),150px)}
+ .w-app b{font-size:12.5px;bottom:calc(100% + 5px)}.w-app.you b{font-size:17px;bottom:calc(100% + 8px)}
+ .world-gap{height:calc(var(--you) + 88px)}
+ .world-say{padding-top:44px}
 }
-@media (max-width:700px){.world-foot{bottom:84px}.world .got .slot-cta{bottom:0}.world-slot{font-size:clamp(40px,12.6vw,56px)}.world.opp .world-stat{top:104px}}
-@media (min-width:701px) and (max-width:999px){.world-foot{bottom:44px}}
-/* a phone turned sideways */
-@media (max-height:480px){.world-say{top:76px}.world-say h2{font-size:21px}.world-slot{font-size:44px}.world-foot{bottom:14px}.world .slot-cta .btn{min-height:46px;font-size:16px}.world.opp .world-stat{top:66px}}
-/* motion turned off: the number first, then the finished scene, nothing moves */
-.reach.opp.world.still{height:auto}
-.world.still .world-pin{position:relative}
-.world.still .world-stat{position:relative;top:auto;padding-top:110px;opacity:1;transform:none}
-.world.still .slot-cta{animation:none}
-html:not(.js) .reach.opp.world{height:auto}
-html:not(.js) .world-pin{--say:1;--ask:1;--fill:100%;--stat:0}
-html:not(.js) .world .slot-cta{display:flex}
+@media (max-height:719px) and (min-width:701px){.reach.opp.world{--tile:48px;--you:68px}.world-gap{height:calc(var(--you) + 84px)}.world .slot-cta .btn{min-height:54px}.world.opp .count{font-size:clamp(96px,min(17vw,22vh),260px)}.world-say{padding-top:44px}}
+@media (max-width:360px){.reach.opp.world{--tile:36px;--you:60px}.w-app b{font-size:11.5px}.world-say h2{font-size:25px}}
+html:not(.js) .world-apps{display:none}
+html:not(.js) .world-gap{height:40px}
