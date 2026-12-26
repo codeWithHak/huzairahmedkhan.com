@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   JJ_BRAIN,
   MCP_COST_PAGE,
+  MCP_NEED_PAGE,
   MCP_UPDATED,
   MCP_WHATSAPP,
   SERVICE_PAGES,
@@ -78,6 +79,19 @@ function Blocks({ blocks }: { blocks: Block[] }) {
           </ul>
         )}
         {block.note && <p>{block.note}</p>}
+        {block.sources && (
+          <p className="text-base text-gray-400">
+            Source:{" "}
+            {block.sources.map((source, i) => (
+              <span key={source.href}>
+                {i > 0 && ", "}
+                <a href={source.href} {...external} className="underline underline-offset-4 hover:text-[#BFE600]">
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     </section>
   ));
@@ -99,8 +113,8 @@ function Questions({ faq }: { faq: Faq[] }) {
   );
 }
 
-function Updated() {
-  const date = new Date(`${MCP_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", {
+function Updated({ on = MCP_UPDATED }: { on?: string }) {
+  const date = new Date(`${on}T00:00:00Z`).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -108,7 +122,7 @@ function Updated() {
   });
   return (
     <p className="mt-16 border-t border-[#222] pt-6 text-sm text-gray-400">
-      Written by Huzair Ahmed Khan. Updated <time dateTime={MCP_UPDATED}>{date}</time>.
+      Written by Huzair Ahmed Khan. Updated <time dateTime={on}>{date}</time>.
     </p>
   );
 }
@@ -156,6 +170,10 @@ export function McpServicePage({ page }: { page: ServicePage }) {
               <Link href={MCP_COST_PAGE.path} className="text-[#BFE600] underline underline-offset-4">
                 what an MCP server costs
               </Link>
+              . Not sure yet?{" "}
+              <Link href={MCP_NEED_PAGE.path} className="text-[#BFE600] underline underline-offset-4">
+                Check if you need one
+              </Link>
               .
             </>
           )}
@@ -193,6 +211,40 @@ export function McpCostPage() {
         <Actions />
       </section>
       <Updated />
+    </Shell>
+  );
+}
+
+export function McpNeedPage() {
+  const page = MCP_NEED_PAGE;
+  const link = "text-[#BFE600] underline underline-offset-4";
+  return (
+    <Shell>
+      <Headline parts={page.h1} />
+      <p className="mb-10 text-xl leading-relaxed text-gray-200">{page.lede}</p>
+      <Blocks blocks={page.blocks} />
+      <Questions faq={page.faq} />
+      <section className="mt-16">
+        <h2 className="mb-5 text-2xl font-bold text-white md:text-3xl">Still not sure? Ask me</h2>
+        <p className="mb-8 text-lg leading-relaxed text-gray-300">
+          Send me the product and one question people should be able to ask it. If a ready connector
+          does the job, I&apos;ll tell you which one. You can also read{" "}
+          <Link href={MCP_COST_PAGE.path} className={link}>
+            what an MCP server costs
+          </Link>
+          ,{" "}
+          <Link href={SERVICE_PAGES[0].path} className={link}>
+            how I build one
+          </Link>{" "}
+          or the{" "}
+          <Link href={JJ_BRAIN.path} className={link}>
+            JJ Brain case study
+          </Link>
+          .
+        </p>
+        <Actions />
+      </section>
+      <Updated on={page.updated} />
     </Shell>
   );
 }
