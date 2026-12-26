@@ -39,9 +39,20 @@ export type ServicePage = {
 
 export const MCP_UPDATED = "2026-12-25";
 
-/** Set by Huzair on 2026-12-25, for MCP servers. MCP Apps have no public price. */
+/** The three packages, agreed with Huzair on 2026-12-26. Days are calendar days.
+ *  $999: read-only, up to 5 tools, 10 days. $1,990: 6 to 8 tools, sign-in and
+ *  approvals, 21 days. $3,490: MCP App with up to 3 screens, 30 days. */
 export const MCP_SERVER_PRICE_FROM = 999;
 const PRICE = `$${MCP_SERVER_PRICE_FROM}`;
+const FULL_SERVER_PRICE = "from $1,990";
+const MCP_APP_PRICE = "from $3,490";
+
+/** Shown on /mcp-server-cost and in its data for search engines. */
+export const PACKAGES = [
+  { name: "Starter", price: 999, fixed: true, days: 10, includes: "Up to 5 tools that only read data, for one product. One shared key for your team. Tested in Claude." },
+  { name: "Server", price: 1990, fixed: false, days: 21, includes: "6 to 8 tools that read and change data. Each user signs in, and every change needs a yes. Tested in Claude and ChatGPT." },
+  { name: "MCP App", price: 3490, fixed: false, days: 30, includes: "Everything in Server, plus up to 3 screens inside the chat and the files to apply to the Claude and ChatGPT directories." },
+];
 
 export const MCP_WHATSAPP = `https://wa.me/923313391666?text=${encodeURIComponent(
   "Hi Huzair, I found your site. I need an MCP server for our product.",
@@ -50,6 +61,7 @@ export const UPWORK_URL = "https://www.upwork.com/freelancers/~01655224ec78cdc16
 
 export const MCP_SERVER_PAGE: ServicePage = {
   path: "/mcp-server-developer",
+  updated: "2026-12-26",
   name: "MCP server development",
   metaTitle: "MCP Server Developer for Hire | Huzair Ahmed Khan",
   description:
@@ -57,17 +69,17 @@ export const MCP_SERVER_PAGE: ServicePage = {
   priceFrom: MCP_SERVER_PRICE_FROM,
   h1: ["MCP server developer", "for Claude and ChatGPT"],
   lede:
-    `I'm Huzair Ahmed Khan, a freelance MCP server developer in Lahore, Pakistan, working remotely with teams abroad. I connect your software to Claude and ChatGPT, so people can ask about their own data and act on it from the chat. You see a working demo on day 5, and the server is live in 10 working days. Prices start at ${PRICE}.`,
+    `I'm Huzair Ahmed Khan, a freelance MCP server developer in Lahore, Pakistan, working remotely with teams abroad. I connect your software to Claude and ChatGPT, so people can ask about their own data and act on it from the chat. Prices start at ${PRICE} for a small read-only server. A server with 6 to 8 tools is ${FULL_SERVER_PRICE}, with a working demo on day 5, and it is live in 21 days.`,
   blocks: [
     {
-      heading: "What you get in 10 working days",
+      heading: "What you get in 21 days",
       bullets: [
         "An MCP server with 6 to 8 tools, chosen from the questions your users ask most",
         "Sign-in with each person's own account, through OAuth or Microsoft Entra",
         "A draft to approve before anything is written back to your product",
         "A log of every change and who made it",
         "Hosting in your cloud, with the code and the IP in your name",
-        "14 days of fixes after it goes live",
+        "Two weeks of feedback and improvements after it goes live",
       ],
       note: "To start I need a test account and a 30-minute call.",
     },
@@ -90,11 +102,11 @@ export const MCP_SERVER_PAGE: ServicePage = {
     },
     {
       q: "How much does a custom MCP server cost?",
-      a: `Prices start at ${PRICE}, and you get a fixed price before work starts. It depends on how many tools you need, whether they only read or also change data, and how your users sign in. A small read-only server for one product is the smallest build.`,
+      a: `A small read-only server with up to 5 tools for one product is ${PRICE}. A server with 6 to 8 tools, user sign-in and approvals is ${FULL_SERVER_PRICE}. An MCP App with up to 3 screens is ${MCP_APP_PRICE}. You get one fixed price in writing before work starts.`,
     },
     {
       q: "How long does it take to build an MCP server?",
-      a: "Ten working days for 6 to 8 tools on one product. If your product has no API, I check how to reach the data first and confirm the date on the call. You try a working demo in Claude on day 5.",
+      a: "10 days for a small read-only server, and 21 days for 6 to 8 tools on one product. If your product has no API, I check how to reach the data first and confirm the date on the call. With the bigger server, you try a working demo in Claude on day 5.",
     },
     {
       q: "We have no public API. Can you still build one?",
@@ -105,6 +117,7 @@ export const MCP_SERVER_PAGE: ServicePage = {
 
 export const MCP_APPS_PAGE: ServicePage = {
   path: "/mcp-apps-developer",
+  updated: "2026-12-26",
   name: "MCP App development",
   metaTitle: "MCP Apps Developer for Claude and ChatGPT | Huzair Ahmed Khan",
   description:
@@ -152,65 +165,36 @@ export const MCP_APPS_PAGE: ServicePage = {
     },
     {
       q: "How long does an MCP App take?",
-      a: "Longer than a server alone, because the screens need design and testing in each AI app. I give you a date and a fixed price after a 30-minute call.",
+      a: `30 days for a server with up to 3 screens. Prices start ${MCP_APP_PRICE}. It takes longer than a server alone, because the screens need design and testing in each AI app.`,
     },
   ],
 };
 
-// Market prices: six solo developers who publish prices, read on 2026-12-25.
-// Small read-only builds: $350, $400, $499. Fuller builds: $900 to $2,900.
-// Specialist production build: from $7,500. Read them again before changing the date.
-export const MCP_COST_PAGE: ServicePage = {
+// Prices. The text is in content/mcp-server-cost.html; keep it, PACKAGES and the questions here the same.
+export const MCP_COST_PAGE = {
   path: "/mcp-server-cost",
   name: "What an MCP server costs",
-  metaTitle: "How Much Does an MCP Server Cost in 2026? | Huzair Ahmed Khan",
+  metaTitle: "How Much Does an MCP Server Cost? Prices From $999",
   description:
-    `A custom MCP server from me starts at ${PRICE}. See what other solo developers charge, what moves the price up, and what you pay after launch.`,
-  h1: ["How much does an MCP server cost?", `From ${PRICE}`],
+    "A small read-only MCP server is $999. A server with sign-in and 6 to 8 tools is from $1,990. An MCP App with your own screens is from $3,490. See what each includes.",
   lede:
-    `I'm Huzair Ahmed Khan, an MCP server developer, and my custom MCP servers start at ${PRICE}. You get a fixed price before work starts. Other solo developers publish prices from $350 for a small read-only server to $7,500 and up for a specialist production build.`,
-  blocks: [
-    {
-      heading: "What solo developers charge for an MCP server",
-      paragraphs: ["On December 25, 2026, I read the price pages of six solo developers who publish their prices in US dollars."],
-      bullets: [
-        "$350 to $499 for a small read-only server. The cheapest has three tools and runs on your own computer.",
-        "$900 to $2,900 for a fuller server. Depending on the developer, that adds more tools, sign-in, hosting or the ability to change data.",
-        "From $7,500 for a production server built by a specialist in one industry.",
-      ],
-    },
-    {
-      heading: "What moves the price up",
-      bullets: [
-        "Changing data. Each of those tools needs a permission check, a draft to approve and a record of who changed what.",
-        "Sign-in. One shared key is quick to set up. Letting every user sign in with their own account takes longer to build and test.",
-        "The number of tools. Each one has to be designed, described for the AI and tested with real questions.",
-        "Your API. If it is undocumented or missing, someone has to work out how to reach the data first.",
-        "Screens. An MCP App adds tables, forms or charts inside the chat, and each needs design and testing.",
-      ],
-    },
-    {
-      heading: "What you pay after launch",
-      paragraphs: [
-        "You pay for hosting in your own cloud account. The AI usage is normally covered by each person's Claude or ChatGPT plan, because the server answers the AI app and doesn't run a model itself.",
-        "Plan for some upkeep too. When your API changes, the tools that use it need to change with it.",
-      ],
-    },
-  ],
+    `A small read-only MCP server is ${PRICE}, live in 10 days. A server with 6 to 8 tools, user sign-in and approvals is ${FULL_SERVER_PRICE}, live in 21 days. An MCP App with up to 3 screens is ${MCP_APP_PRICE}, live in 30 days. You get one fixed price in writing before work starts.`,
+  image: "/home/guides/pricing/og.jpg",
+  updated: "2026-12-26",
   faq: [
     {
-      q: `What does ${PRICE} cover?`,
-      a: "A small read-only server for one product. A server with 6 to 8 tools, sign-in and approvals costs more, and I quote it after a 30-minute call.",
+      q: "What do I pay after launch?",
+      a: "You pay for hosting in your own cloud account. Each person’s Claude or ChatGPT plan normally covers the AI use. If your API changes later, the tools that use it need a change too.",
     },
     {
-      q: "Does an MCP App cost more than an MCP server?",
-      a: "Yes. An MCP App has a server underneath, plus screens that need design and testing in each AI app. I give a fixed price once we agree which screens you need.",
+      q: "We have no API. Can you still build it?",
+      a: "Often, yes. I can use your app’s private API or your database. I check this on the first call.",
     },
     {
-      q: "Can our own team build an MCP server?",
-      a: "Yes. The official MCP libraries are free and open source, and a first tool can work the same day. Most of the time goes into choosing the tools, sign-in and permissions, so start there when you compare the cost of your team's hours with a quote.",
+      q: "Why can’t customers use Starter?",
+      a: "Starter has one shared key, so the server can’t tell people apart. That is fine for your own team. Your customers need their own sign-in, and that comes with Server.",
     },
-  ],
+  ] as Faq[],
 };
 
 // Claude's connector rules were read in Anthropic's own docs on 2026-12-26 (linked
