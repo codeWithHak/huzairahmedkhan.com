@@ -1,5 +1,5 @@
 /* Small interactions (alive.js) */
-main .wrap,.foot .wrap{position:relative;z-index:1}
+main .wrap{position:relative;z-index:1}
 .wall{z-index:1}
 /* a signal has reached the button */
 .btn{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s,translate .35s var(--ease)}

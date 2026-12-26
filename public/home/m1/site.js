@@ -30,7 +30,7 @@ const mbar=$(".mbar"),state=new Map();
 const bar=new IntersectionObserver(es=>{es.forEach(e=>state.set(e.target,e.isIntersecting));mbar.classList.toggle("show",![...state.values()].some(Boolean))});
 /* the fade behind the bar is light while the light section is under it */
 new IntersectionObserver(es=>es.forEach(e=>mbar.classList.toggle("on-light",e.isIntersecting)),{rootMargin:"-88% 0px 0px 0px"}).observe($("#proof"));
-[$(".hero"),$(".slot-cta"),$("#find"),$(".start"),$(".close"),$(".foot")].forEach(s=>bar.observe(s));
+[$(".hero"),$(".slot-cta"),$("#find"),$(".start"),$(".close"),$(".fc")].forEach(s=>bar.observe(s));
 
 /* one booking button at a time on the first screen */
 new IntersectionObserver(([e])=>document.documentElement.classList.toggle("at-top",e.isIntersecting)).observe($(".hero .ctas"));
