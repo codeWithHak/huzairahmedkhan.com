@@ -4,10 +4,22 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // PostHog's addresses end in a slash, so Next's own slash redirect is off. The first
+  // redirect below does the same job for every other page.
+  skipTrailingSlashRedirect: true,
+  // PostHog runs through our own domain, so ad blockers do not hide visits.
+  async rewrites() {
+    return [
+      { source: "/ingest/static/:path*", destination: "https://eu-assets.i.posthog.com/static/:path*" },
+      { source: "/ingest/array/:path*", destination: "https://eu-assets.i.posthog.com/array/:path*" },
+      { source: "/ingest/:path*", destination: "https://eu.i.posthog.com/:path*" },
+    ];
+  },
   // Send visitors and crawlers on the old Vercel address to the real domain,
   // so Google and AI search only ever index www.huzair.si.
   async redirects() {
     return [
+      { source: "/:path((?!ingest/).+)/", destination: "/:path", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "huzairahmedkhan.vercel.app" }],

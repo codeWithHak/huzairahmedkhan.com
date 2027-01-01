@@ -3,6 +3,7 @@ import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, absoluteUrl } from "@/lib/site";
 import { VercelAnalytics } from "@/components/VercelAnalytics";
+import { tracking } from "@/lib/tracking";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -102,6 +103,7 @@ export default function RootLayout({
         </a>
         {children}
         <VercelAnalytics />
+        {tracking && <script defer src={tracking.src} data-token={tracking.token} />}
       </body>
     </html>
   );
